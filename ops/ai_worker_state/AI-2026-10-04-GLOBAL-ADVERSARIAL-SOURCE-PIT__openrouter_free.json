@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "18d8d23cf1400ed1b7061a831bf4c979cb4f275c927689acde28afd448ae2b43",
   "context_fingerprint": "21b09ed5e0acf42b25403dd2963bcae798ddd104089622bbf9e10f9b62a084d2",
-  "observed_at_utc": "2026-11-28T20:34:36.795477Z",
+  "observed_at_utc": "2026-11-29T07:57:36.596626Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,35 +42,11 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "SUCCESS",
-  "returncode": 0,
-  "duration_seconds": 49.967,
-  "stdout": "# Adversarial Source/PIT Readiness Review: Q202-Q204 + Q205\n**Task:** `AI-2026-10-04-GLOBAL-ADVERSARIAL-SOURCE-PIT`  \n**Role:** Independent adversarial second opinion (worker material only)  \n**Status:** `REVIEW_COMPLETE_ON_EMBEDDED_ARTIFACTS` — no promotion, no performance claims, no gate changes\n\n---\n\n## 1. Executive Findings\n\n| Candidate Family | Source Readiness Class | Primary Block | Missing Durable Artifact |\n|------------------|------------------------|---------------|--------------------------|\n| **Q202-Q204** (information-timing: absence, financing transmission, public-information latency) | `PROVISIONAL_LIVE_PROBE_ONLY` | No immutable historical snapshot bound to receipt `q202_q204_information_timing_feasibility_latest.json` | Dated vintage/snapshot SHA-256 of the *exact* SEC EDGAR / FINRA / Treasury source corpus used for feasibility, with frozen entity→issuer mapping |\n| **Q205** (NLRB labor-representation certification) | `NON_SOURCE_READY_STATE` (discovery-only) | No source-feasibility receipt exists; no PIT clock defined | NLRB case-data vintage (e.g., `NLRB_CASES_YYYYMMDD.zip` with SHA-256), frozen employer→CIK mapping, public-observation timestamp discipline |\n\n**Core finding (consistent with Grok Q194-Q201):** Current endpoint reachability, live API responses, documentation pages, and content hashes are **not** durable historical PIT proof. All readiness claims for Q202-Q204 remain provisional until bound to an immutable dated snapshot/vintage. Q205 has not even entered source-feasibility discovery.\n\n---\n\n## 2. Attack Surface by Vector\n\n### (1) Current-Endpoint Drift & Retrospective Source-Readiness Changes\n- **Q202-Q204:** The feasibility receipt likely cites live SEC EDGAR bulk-index availability, FINRA TRACE/ATS endpoints, or Treasury auction results pages. These endpoints change schema, deprecate fields, and retroactively restate history (e.g., SEC 13F bulk data readme explicitly warns discrepancies with full filings). A probe today ≠ proof that the same fields existed with the same semantics on 2020-08-07.\n- **Q205:** NLRB public data portal (`data.nlrb.gov`) has undergone API version changes (v1→v2) and case-numbering schema revisions. No snapshot vintage cited.\n\n**Falsifier:** Re-run the exact discovery queries against a **frozen archive snapshot** (e.g., SEC EDGAR monthly bulk ZIP `2020-08.tar.gz` with known SHA-256). If field names, record counts, or join keys differ, the live-probe feasibility is invalid.\n\n**Missing artifact:** `q202_q204_information_timing_feasibility_latest.json` must embed `historical_snapshot_sha256` + `archive_contract.vintage_sha256` for each source corpus.\n\n---\n\n### (2) Historical Observation/Publication Timestamps\n- **Q202 (information absence):** \"Absence\" is only observable at a **publication boundary** (e.g., next 13F filing date, next N-PORT filing date). Using the *occurrence* date (e.g., portfolio date) leaks forward information.\n- **Q203 (financing transmission):** Transmission clock = public dissemination of 8-K/SC-13D/Schedule 13G amendment, not the transaction date. SEC EDGAR `ACCEPTANCE-DATETIME` in SGML header is the only defensible clock; the `<FILING-DATE>` tag can differ by 1 business day (per CURRENT_STATUS.md residual lineage run).\n- **Q204 (public-information latency):** Latency = `public_observation_ts - event_occurrence_ts`. Both timestamps must be historically frozen. If only a *date* is available, the contract mandates `next regular trading-session boundary` — no intraday inference.\n- **Q205:** NLRB certification election results have three dates: `election_date`, `certification_date`, `public_posting_date`. Only the last is a valid public-observation clock. Current discovery likely conflates them.\n\n**Falsifier:** For each candidate, construct a **synthetic mutation** where the public-observation timestamp is shifted forward by 1–5 sessions while holding the calendar fixed. If the signal persists, the clock discipline is broken.\n\n**Missing artifact:** Candidate-specific `event_clock_definition.json` with immutable `public_observation_boundary` rule and provenance chain to frozen source fields.\n\n---\n\n### (3) Revision/Amendment/Correction/QC/Prosecution Lineage\n- **Q202-Q204:** SEC filings are amended (8-K/A, 13D/A, 13G/A), restated (13F restatements), or corrected (XBRL calculation corrections). FINRA ATS/TRACE data has late corrections. Treasury auction results are revised (e.g., WI vs. final). No receipt documents a **revision lineage** (original → amendment → correction) with frozen timestamps.\n- **Q205:** NLRB cases have `objections`, `rerun_elections`, `certification_amendments`. The certification record can be withdrawn or modified post-publication. No lineage captured.\n\n**Falsifier:** Take a known amended filing (e.g., 13D/A filed 5 days after 13D) and verify the feasibility logic uses the *amendment's* `ACCEPTANCE-DATETIME`, not the original. If it uses the original, PIT is violated.\n\n**Missing artifact:** `revision_lineage_catalog.json` per source corpus, mapping each record to its amendment/correction chain with frozen timestamps.\n\n---\n\n### (4) Frozen Pre-Event Entity/Exposure Mappings\n- **Q202-Q204:** The shared contract requires `exposure_mapping: frozen before outcome observation`. Current receipts show no evidence of a **frozen issuer→CIK→ticker mapping** vintage-dated prior to the earliest event in the trial universe. CIK↔ticker mappings change (mergers, ticker reassignments, delistings).\n- **Q205:** NLRB employer name/address → CIK/ticker mapping is many-to-many and time-varying (subsidiaries, name changes). No frozen mapping artifact exists.\n\n**Falsifier:** Apply the candidate logic to a **shuffled mapping** (permute issuer↔CIK within the frozen universe). If performance/signal persists, the mapping is not the true transmission channel.\n\n**Missing artifact:** `frozen_entity_mapping_YYYYMMDD.json` with SHA-256, dated before the trial's first event date, covering all entities in the research universe.\n\n---\n\n### (5) Same-Day/Date-Only Leakage\n- **Q202-Q204:** If the source only provides a *date* (e.g., 13F `FILING-DATE`), the contract mandates `next regular trading-session boundary`. Current feasibility may implicitly assume same-day close or pre-market observation.\n- **Q205:** NLRB `certification_date` is a calendar date. Using same-session close leaks the certification outcome.\n\n**Falsifier:** Re-run with **strict next-session-open entry** (no same-day fill). If the candidate degrades materially, date-only leakage was present.\n\n**Missing artifact:** Explicit `decision_boundary` implementation test log showing next-session-open vs. same-day-close comparison on frozen data.\n\n---\n\n### (6) Cross-Candidate Overlap/Confounding & Convergence\n- **Q202-Q204 overlap:** All three draw from SEC EDGAR filings (13F, 8-K, 13D/G, N-PORT). The *same* filing can trigger multiple candidates (e.g., an 8-K announcing financing *and* a material deficiency → Q203 + Q202). No receipt documents **event-level deduplication** or **orthogonality proof**.\n- **Q205 vs. Q194-Q201:** NLRB certification may correlate with FDA shortage events (Q194) or inspection escalations (Q195) for the same issuer. No confounding analysis.\n- **Convergence risk:** The anti-convergence rule (critical_research_quality_control.json) requires each candidate to declare its **information source class** and **mechanism lineage**. Q202-Q204 all declare \"SEC filing-arrival / information-timing\" — high convergence risk.\n\n**Falsifier:** Compute **event-level Jaccard overlap** across Q202, Q203, Q204 on frozen trial universe. If > 0.15, candidates are not orthogonal.\n\n**Missing artifact:** `cross_candidate_overlap_matrix.json`",
-  "stderr": "",
+  "status": "FAILED_PROVIDER",
+  "returncode": null,
+  "duration_seconds": 10.898,
+  "stdout": "",
+  "stderr": "OpenRouterFreeError: OpenRouter response contains no textual content.",
   "command_binary": "https-openrouter",
-  "api_model": "openrouter/free",
-  "response_id": "gen-1795898077-zTjaatJ5Cvc6WgZcM4AF",
-  "usage": {
-    "prompt_tokens": 6002,
-    "completion_tokens": 3200,
-    "total_tokens": 9202,
-    "cost": 0,
-    "is_byok": false,
-    "prompt_tokens_details": {
-      "cached_tokens": 0,
-      "cache_write_tokens": 0,
-      "audio_tokens": 0,
-      "video_tokens": 0
-    },
-    "cost_details": {
-      "upstream_inference_cost": 0,
-      "upstream_inference_prompt_cost": 0,
-      "upstream_inference_completions_cost": 0
-    },
-    "completion_tokens_details": {
-      "reasoning_tokens": 1179,
-      "image_tokens": 0,
-      "audio_tokens": 0
-    }
-  }
+  "api_model": "openrouter/free"
 }
