@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "18d8d23cf1400ed1b7061a831bf4c979cb4f275c927689acde28afd448ae2b43",
   "context_fingerprint": "21b09ed5e0acf42b25403dd2963bcae798ddd104089622bbf9e10f9b62a084d2",
-  "observed_at_utc": "2026-11-29T20:53:30.475612Z",
+  "observed_at_utc": "2026-11-30T08:59:39.077726Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,35 +42,11 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "SUCCESS",
-  "returncode": 0,
-  "duration_seconds": 14.935,
-  "stdout": "# WORKER HANDOFF — AI-2026-10-04-GLOBAL-ADVERSARIAL-SOURCE-PIT\n\n**Material type:** independent adversarial methods review (worker material only). Not scientific evidence. No deterministic compute, backtest, holdout inspection, ranking, tuning, gate change, promotion, or live action was performed or is authorized. Invariants preserved: PAPER_ONLY=True, LIVE_TRADING_ENABLED=False, ORDERS_ENABLED=False, AUTOMATIC_PROMOTION=False.\n\n**Inspected (embedded only):** task JSON, `docs/CURRENT_STATUS.md` (truncated), `critical_research_quality_control.json` (truncated), `orthogonal_candidate_specs_2026-10-04.json` (truncated), `source_readiness_snapshot_guard.py` (truncated), `orthogonal_pit_next_gate.py` (truncated), Grok Q194-Q201 review (truncated). Full receipts were **not** visible; findings about their contents are therefore provisional.\n\n---\n\n## Findings (attack → steelman → residual disagreement)\n\n**F1 — Shared receipt cannot underwrite three distinct clocks (Q202-Q204).**\nAll three map to one file `q202_q204_information_timing_feasibility_latest.json` and all sit at `IMMUTABLE_HISTORICAL_SNAPSHOT_REQUIRED_BEFORE_PIT`. *Attack:* one endpoint's current reachability cannot certify information-absence, financing-transmission, and public-latency clocks separately; shared receipt = shared failure mode. *Steelman:* a shared source family may legitimately share a receipt if each candidate binds its own dated vintage. *Residual:* shared receipt with no per-candidate durable binding is not per-candidate readiness. **Disagreement preserved.**\n\n**F2 — The durability guard is name-based, not content-based.**\n`has_durable_binding()` returns True if any `DURABLE_KEYS` field is merely truthy. *Attack:* a `snapshot_sha256` populated from a probe taken today satisfies the guard without proving the snapshot is dated, pre-event, or immutable-addressed. *Steelman:* the guard is fail-closed by default and only a floor. *Residual:* floor is necessary, not sufficient; a self-declared field can be gamed. **Disagreement preserved.**\n\n**F3 — Q205 is outside machine-enforced quarantine.**\nQ205 (NLRB labor-representation certification) appears in neither `RECEIPTS` map. *Attack:* \"discovery-only\" is asserted in prose, not enforced; absence from the gate map creates a path for informal readiness claims. *Steelman:* omission may be deliberate quarantine. *Residual:* quarantine should be a machine-visible `NON_SOURCE_READY_STATE`/`DISCOVERY_ONLY` entry, not silence.\n\n**F4 — Spec lineage drift.**\nCompiler points at `orthogonal_candidate_specs_2026-10-05.json`; the reviewed contract is `2026-10-04`. *Attack:* the frozen mappings actually compiled may not be the mappings under review. *Steelman:* 10-05 may be a later frozen revision. *Residual:* unresolved which file is authoritative; must be pinned by content hash.\n\n**F5 — Asymmetric receipt lineage across Q197/Q198/Q199.**\nQ198 uses `q198_pit_clock_census_latest.json` (a clock census) while Q197/Q199 share a feasibility receipt. *Attack:* treating them as a uniform block is apples-to-oranges; cross-candidate confounding. *Steelman:* a different artifact class may suit a different mechanism. *Residual:* do not aggregate readiness across this trio.\n\n**F6 — Date-only leakage is structurally live in-repo.**\n`CURRENT_STATUS.md` documents an unresolved 1-day conflict (SEC 13F `SUBMISSION.FILING_DATE` vs EDGAR header date; 2015-02-18 vs 2015-02-17; 2020-08",
-  "stderr": "",
+  "status": "FAILED_PROVIDER",
+  "returncode": null,
+  "duration_seconds": 20.323,
+  "stdout": "",
+  "stderr": "OpenRouterFreeError: OpenRouter response contains no textual content.",
   "command_binary": "https-openrouter",
-  "api_model": "openrouter/free",
-  "response_id": "gen-1795985610-Ym5jB4DoBbf7tzVBwnT3",
-  "usage": {
-    "prompt_tokens": 5078,
-    "completion_tokens": 3200,
-    "total_tokens": 8278,
-    "cost": 0,
-    "is_byok": false,
-    "prompt_tokens_details": {
-      "cached_tokens": 0,
-      "cache_write_tokens": 0,
-      "audio_tokens": 0,
-      "video_tokens": 0
-    },
-    "cost_details": {
-      "upstream_inference_cost": 0,
-      "upstream_inference_prompt_cost": 0,
-      "upstream_inference_completions_cost": 0
-    },
-    "completion_tokens_details": {
-      "reasoning_tokens": 2404,
-      "image_tokens": 0,
-      "audio_tokens": 0
-    }
-  }
+  "api_model": "openrouter/free"
 }
