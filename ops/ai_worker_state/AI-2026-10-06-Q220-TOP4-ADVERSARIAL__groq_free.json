@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "d419c9dfdfd290b5574db61163ea3c4da86a8a5ab026c6958457871df92a30ee",
   "context_fingerprint": "b6ec90d2fba4a37601738ad0a398b1f9a40520899b55dc3d6bb53635b341f4cf",
-  "observed_at_utc": "2026-11-29T20:24:40.168978Z",
+  "observed_at_utc": "2026-11-30T07:57:41.608945Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,24 +42,22 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "SUCCESS",
-  "returncode": 0,
-  "duration_seconds": 4.026,
-  "stdout": "**Worker Handoff – Q220 Methods Review**  \n*(All findings are purely observational; no performance claims are made.)*\n\n| # | Failure Mode | Minimal Deterministic Falsifier | Exact Artifact Needed | Counter‑argument | Concrete Next Action | Uncertainty |\n|---|--------------|---------------------------------|-----------------------|------------------|----------------------|-------------|\n| 1 | **XBRL Text‑Block ↔ Presentation‑Role Mapping** | An XBRL file in the archive whose `<text>` element refers to a presentation‑role URI that is *not* present in the base taxonomy. | • Path to the XBRL file (e.g., `sub.txt` line that lists the file)  <br>• The presentation‑role URI referenced in the `<text>` element  <br>• The taxonomy file that should contain that role | The archive may only contain XBRL that has already passed a validation step; missing roles could be rare. | 1. Pull the file from the archive.  <br>2. Parse the `<text>` element.  <br>3. Resolve the role URI against the taxonomy; flag any missing role. | Whether the taxonomy used by the archive is the same as the one the system expects. |\n| 2 | **Taxonomy‑Extension Changes & Custom Namespaces** | An XBRL file that declares a namespace URI not present in the base taxonomy. | • XBRL file path  <br>• Namespace URI declared in the `<xbrl>` element  <br>• Base taxonomy file | Custom namespaces may be intentional extensions that the system is designed to ignore. | 1. Extract all namespace declarations.  <br>2. Compare against the base taxonomy’s namespace list.  <br>3. Verify that the system either ignores or correctly processes facts using the custom namespace. | Whether the system has a fallback for unknown namespaces. |\n| 3 | **Section Identity & Narrative Tokenization** | A narrative section whose tokenization (e.g., punctuation removal, case folding) differs from the system’s reference tokenization. | • XBRL file  <br>• Narrative text (e.g., `<text>` element)  <br>• The tokenization algorithm used by the system (code or spec) | Tokenization differences may be cosmetic if the text is only displayed. | 1. Run the system’s tokenization on the narrative.  <br>2. Compare to a reference tokenization (e.g., simple whitespace split).  <br>3. Flag",
-  "stderr": "",
+  "status": "RATE_LIMITED",
+  "returncode": 429,
+  "duration_seconds": 0.345,
+  "stdout": "",
+  "stderr": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5253, Requested 5846. Please try again in 23.2425s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n",
   "command_binary": "https-groq",
   "api_model": "openai/gpt-oss-20b",
-  "response_id": "chatcmpl-59f223b6-c671-4c98-8fc6-0f6535ed6a87",
-  "usage": {
-    "queue_time": 0.221385257,
-    "prompt_tokens": 5093,
-    "prompt_time": 0.273903432,
-    "completion_tokens": 3200,
-    "completion_time": 3.330604855,
-    "total_tokens": 8293,
-    "total_time": 3.604508287,
-    "completion_tokens_details": {
-      "reasoning_tokens": 2663
-    }
+  "response_id": null,
+  "usage": null,
+  "quota_block": {
+    "schema_version": 1,
+    "provider": "groq_free",
+    "blocked_at_utc": "2026-11-30T07:57:41.954546Z",
+    "blocked_until_utc": "2026-11-30T08:57:41.954546Z",
+    "reset_seconds": 3600,
+    "reason": "RESOURCE_EXHAUSTED",
+    "raw_error": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5253, Requested 5846. Please try again in 23.2425s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
   }
 }\n
