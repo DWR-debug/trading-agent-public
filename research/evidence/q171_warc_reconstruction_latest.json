@@ -1,30 +1,14 @@
 {
-  "coverage_receipt_fingerprint": "f4bb1321a8b1a9776154310016557c779d97fa89c2deadb677596fbb7d930d09",
-  "receipt_fingerprint": "1bd50f1811decc193f8336198e7468bca8c4c7089cdfeffcf4e9e1ded144e7bd",
+  "coverage_receipt_fingerprint": "394e44583e213c94ad03c5ff7b35f9ca2e08c2032a84e17b08c79987e18d086b",
+  "receipt_fingerprint": "9114e56c46b1be53621e3c49cb528674cff17b71221296405cc68731a68352ce",
   "results": {
     "AMP": {
-      "checks": {
-        "http_content_length_boundary_exact": true,
-        "http_status_line_present": true,
-        "payload_digest_matches_index": true,
-        "payload_digest_matches_warc_header": true,
-        "target_matches_index_url": true,
-        "target_uri_present": true,
-        "warc_date_present": true,
-        "warc_payload_digest_present": true,
-        "warc_version_present": true
-      },
-      "compressed_sha256": "42b5b6b1768b6e7c51b53106b7e8296504be67ee7b283830cf99786fecd63ec8",
-      "http_status_line": "HTTP/1.1 200 ",
-      "index_digest": "6NYOQ3CGZ5IQIMTERDHYTJQNL4WENQ2V",
-      "indexed_timestamp": "20251210210019",
-      "payload_bytes": 202337,
-      "payload_sha1_base32": "6NYOQ3CGZ5IQIMTERDHYTJQNL4WENQ2V",
-      "status": "WARC_RECONSTRUCTED",
-      "symbol": "AMP",
-      "target_uri": "https://ir.ameriprise.com/overview/default.aspx",
-      "warc_date": "2025-12-10T21:00:19Z",
-      "warc_record_sha256": "50dd66191ce82f7541f5f50265f411e69e55c06e7301ec7e29ffbf652cda76f0"
+      "error": "HTTP Error 503: Service Unavailable",
+      "error_body_excerpt": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>SlowDown</Code><Message>Please reduce your request rate.</Message><RequestId>3FMBF2GWRGQAFN7H</RequestId><HostId>eGQewnA/ez1f04e6+sylcXMlEwdTCNPpYpYYH1lP1CJViNP6EHKTpDc3F4aSSk2qQ3JqYzgpboCqql3EU+lxqb5C2mHvcUha</HostId></Error>",
+      "error_type": "HTTPError",
+      "http_status": 503,
+      "status": "INFRA_ACCESS_BLOCKED",
+      "symbol": "AMP"
     },
     "DVN": {
       "checks": {
@@ -75,28 +59,12 @@
       "warc_record_sha256": "167eae7a182c167b91c6d0914cce02e08fa354226df7bb6ca80c7290274e3b0c"
     },
     "VLO": {
-      "checks": {
-        "http_content_length_boundary_exact": true,
-        "http_status_line_present": true,
-        "payload_digest_matches_index": true,
-        "payload_digest_matches_warc_header": true,
-        "target_matches_index_url": true,
-        "target_uri_present": true,
-        "warc_date_present": true,
-        "warc_payload_digest_present": true,
-        "warc_version_present": true
-      },
-      "compressed_sha256": "dc1ec1d4dee0c6c742763b07f02066a6db10667d0bdaf40d992d65531f92f300",
-      "http_status_line": "HTTP/1.1 200 ",
-      "index_digest": "IMRNCI3WPFNEQGEWTQ2JSMFO7KJYFCUG",
-      "indexed_timestamp": "20250315073343",
-      "payload_bytes": 74609,
-      "payload_sha1_base32": "IMRNCI3WPFNEQGEWTQ2JSMFO7KJYFCUG",
-      "status": "WARC_RECONSTRUCTED",
-      "symbol": "VLO",
-      "target_uri": "https://investorvalero.com/home/default.aspx",
-      "warc_date": "2025-03-15T07:33:43Z",
-      "warc_record_sha256": "ca02cd8f765c5973311858695f256f39efa173d6f7cdb860d35d3e3a8878cfae"
+      "error": "HTTP Error 503: Service Unavailable",
+      "error_body_excerpt": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>SlowDown</Code><Message>Please reduce your request rate.</Message><RequestId>3FMCCHZHRW1RA9W9</RequestId><HostId>ADvldGTqUUKIapQ1tNx4ac+FxDzfbxDwx3wrNrIC/gVmxRbVgZbkEIkQbqQwZYa5WtqWVOh9INOWdxZxulPIXQpMyiG6fJA5</HostId></Error>",
+      "error_type": "HTTPError",
+      "http_status": 503,
+      "status": "INFRA_ACCESS_BLOCKED",
+      "symbol": "VLO"
     }
   },
   "safety": {
@@ -119,12 +87,12 @@
     "threshold_search": false,
     "variant_search": false
   },
-  "source_commit": "3b65545014050f175688fe34c43213a9157cc4c0",
+  "source_commit": "51244e6616ca152646f2fcc925aa8a847df6a9a8",
   "summary": {
-    "blocked": 0,
+    "blocked": 2,
     "capture_candidates": 4,
-    "infra_blocked": 0,
-    "warc_reconstructed": 4
+    "infra_blocked": 2,
+    "warc_reconstructed": 2
   },
   "task_id": "Q-2026-10-03-Q171-WARC-RECONSTRUCTION"
 }
