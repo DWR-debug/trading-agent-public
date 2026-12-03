@@ -9,28 +9,30 @@
       "http_status": 200,
       "classification": "SAMPLE_REACHABLE",
       "missing_markers": [],
-      "content_sha256": "0434acd1f4c3ec6b6b9f3830ba03ce2246baa3c909a821acfe0aff21e8cd057a"
+      "content_sha256": "0f834d6cbcec65f8406b9860a8eb9daf6da90dcabdd79b5b37ed5914eb072620"
     },
     "https://www.nhtsa.gov/nhtsa-datasets-and-apis": {
       "url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
       "http_status": 200,
       "classification": "SAMPLE_REACHABLE",
       "missing_markers": [],
-      "content_sha256": "7c1a3abf80d9ca9ce2a115b2c0d87254bdc4166425596fc5ba48a5d3a4c21112"
+      "content_sha256": "4e4a9204c98f478420685508894f65d4e5255b67e8839240abfa4f1e33f1c042"
     },
     "https://api.nhtsa.gov/recalls/recallsByVehicle?make=acura&model=rdx&modelYear=2012": {
       "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=acura&model=rdx&modelYear=2012",
-      "http_status": 200,
-      "classification": "SAMPLE_REACHABLE",
-      "missing_markers": [],
-      "content_sha256": "6a40f82696ceec4e17d836c579abd86d27c7c2e5312ff690c6f99a9c522af6ed"
+      "http_status": 504,
+      "classification": "UNREACHABLE",
+      "missing_markers": [
+        "results"
+      ],
+      "content_sha256": "ac3d2ee82ed9f1e9c9550e5de29c9e0b059296ffd1c5e1b28e2c1ac7d9a7ca66"
     },
     "https://catalog.data.gov/dataset/dol-enforcement-data-inspection": {
       "url": "https://catalog.data.gov/dataset/dol-enforcement-data-inspection",
       "http_status": 200,
       "classification": "SAMPLE_REACHABLE",
       "missing_markers": [],
-      "content_sha256": "458362785697dd3be61bf4fd73c136dbd4bdfc2cd1cfae4f0ceef2df70fa7f2e"
+      "content_sha256": "6a5ae77c2144ec35508df24d242489ea1853752d62095ef23ad69c30fdac1326"
     },
     "https://ferc.gov/what-elibrary": {
       "url": "https://ferc.gov/what-elibrary",
@@ -41,7 +43,7 @@
         "Documents received and issued by FERC",
         "download"
       ],
-      "content_sha256": "5fe4ef06e7fc36da1d9a468a6ebbd81545b12fb904ff5642cb2d98af86a0486a"
+      "content_sha256": "4ccb9035e90e8ca45d7115738b100492b09570d15735bc1661580fdd6226ee6c"
     },
     "https://www.ferc.gov/about/what-ferc/frequently-asked-questions-faqs/documents-and-filing/elibrary": {
       "url": "https://www.ferc.gov/about/what-ferc/frequently-asked-questions-faqs/documents-and-filing/elibrary",
@@ -52,28 +54,28 @@
         "Documents received and issued by FERC",
         "download"
       ],
-      "content_sha256": "52e646291a1b6175ef03dd9c2c95fb4fb737f81cd10a922f347189077d2d55f2"
+      "content_sha256": "5c8aa96eb4de762d60d02da7d0ff5310bc899c9a388e2448758630a29b15a43b"
     },
     "https://www.ntsb.gov/safety/data/Pages/Data_Stats.aspx": {
       "url": "https://www.ntsb.gov/safety/data/Pages/Data_Stats.aspx",
       "http_status": 200,
       "classification": "SAMPLE_REACHABLE",
       "missing_markers": [],
-      "content_sha256": "62c4d18c85538b97d55b54ac2ba70711cd0e8a0097a72e1c7e195333819562b3"
+      "content_sha256": "34c99fd09599d5c5ad67cf986ac36a07cc1dbcd3b5c348f65063db9d747355ae"
     },
     "https://www.ntsb.gov/Pages/CAROL-Data-Dictionary.aspx": {
       "url": "https://www.ntsb.gov/Pages/CAROL-Data-Dictionary.aspx",
       "http_status": 200,
       "classification": "SAMPLE_REACHABLE",
       "missing_markers": [],
-      "content_sha256": "7b384e70b2ff0bcb23861658602cd0bfdbf20a5179be9276506f8764305f7777"
+      "content_sha256": "4f229f7aac779af539107c48f51cdc78beabf7b1d5a3c748b01cc81a60c124b5"
     },
     "https://opendata.fcc.gov/Wireless/FCC-Universal-Licensing-System-ULS-/x28i-i4z4": {
       "url": "https://opendata.fcc.gov/Wireless/FCC-Universal-Licensing-System-ULS-/x28i-i4z4",
       "http_status": 200,
       "classification": "SAMPLE_REACHABLE",
       "missing_markers": [],
-      "content_sha256": "16ac6083c9093cccf7c3e70ba798c466b6c2687f6f0f184266075cbe733cc5ec"
+      "content_sha256": "05c8f3071e109ae1da8a02cfa1437737734bac310ffba579b2a5ab73e65c11f2"
     }
   },
   "candidate_results": [
@@ -96,7 +98,7 @@
       "pit_status": "PIT_CONTRACT_DEFINED_PENDING_PUBLICATION_FIELD_AND_ISSUER_MAPPING",
       "probe_statuses": [
         "SAMPLE_REACHABLE",
-        "SAMPLE_REACHABLE"
+        "UNREACHABLE"
       ],
       "clock_contract": "NHTSA publication date and ET convention are documented; exact historical event-publication reconstruction is still required.",
       "revision_contract": "Flat-file/API revision and amendment semantics must be separated from the initial public state.",
@@ -191,5 +193,5 @@
     "ORDERS_ENABLED": false,
     "AUTOMATIC_PROMOTION": false
   },
-  "receipt_fingerprint": "ccce1a36ddfd633a187b2c50dc2623706a8efc5ca3f1a3ce6f20b6f1571d3343"
+  "receipt_fingerprint": "5fdb55dbc50ec79d9674b7719f1be818ad7e68a060fa005e86763c792d672ef8"
 }
