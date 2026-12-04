@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "e1dc3cf32dc8b72c6f74f8ad714a5091f70fed840c5bf9a8913b5829b0eaab84",
   "context_fingerprint": "8709b21376e7a2862431a57cf53db7fef981658131c2a41ab16a69f14ce60081",
-  "observed_at_utc": "2026-12-04T07:48:03.539027Z",
+  "observed_at_utc": "2026-12-04T20:41:42.420741Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,22 +42,24 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "RATE_LIMITED",
-  "returncode": 429,
-  "duration_seconds": 0.519,
-  "stdout": "",
-  "stderr": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5074, Requested 5812. Please try again in 21.645s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n",
+  "status": "SUCCESS",
+  "returncode": 0,
+  "duration_seconds": 3.005,
+  "stdout": "**Worker Handoff – Q219 Options‑Source Breadth Gate (Methods Review)**  \n\n| Section | Content |\n|---------|---------|\n| **1. Findings** | 1. **SEC Acceptance Clock Mis‑alignment** – Q219’s event clock is implicitly tied to the *SEC filing change* event, yet the source data (Q129 release) is a GitHub release timestamp, not an SEC acceptance timestamp.  <br>2. **Option EOD Timestamp Semantics Not Enforced** – The Q129 contract specifies “4 PM ET end‑of‑day snapshot”, but the breadth‑gate script never validates that the `date` column in each parquet matches that snapshot time or that all assets share a common snapshot boundary.  <br>3. **Same‑Session Leakage Risk** – The script downloads the Q129 release and the CBOE archive in the same execution window, but does not check that the options snapshot date precedes the filing‑change event.  <br>4. **Contract‑Source Mismatch** – The contract’s `options_source_statement` references `philippdubach/options-data`, yet the script pulls from `lambdaclass/options_portfolio_backtester`.  No cross‑check of the source repository or the stated scope is performed.  <br>5. **Broad‑Source Validation Incomplete** – The flag `q129_claimed_broad_source_requires_direct_validation` is set based on the contract, but the script does not actually perform a direct HTTP validation of the source (e.g., HEAD request to the GitHub release assets).  <br>6. **Calendar‑Roll & Contract‑Mapping Unchecked** – The script does not verify that each `symbol` in the parquet maps to a valid underlying, that expirations are contiguous, or that roll‑over logic is consistent across assets.  <br>7. **Implied‑Volatility Field Absence** – The required columns list (`REQUIRED`) does not include implied volatility, yet the contract’s “observation_semantics” implies that IV should be part of the snapshot.  The script does not flag missing IV columns.  <br>8. **Event‑Window Definition Missing** – No explicit definition of the event window (e.g., 1‑day, 5‑day, 10‑day) is present in the script or contract.  <br>9. **Cross‑Market Wedge Unvalidated** – The wedge logic (combining SEC filing change + options‑only state) is not tested for incremental information.  No falsification test is provided. |\n| **2. Counterarguments** | • The Q129 contract’s `options_source_statement` may be a *reference* rather than the actual source; the script could be intentionally using a mirror.  <br>• The GitHub release timestamp may be close enough to the SEC acceptance time for the intended use, but this assumption is undocumented.  <br>• The absence of implied‑volatility columns may be intentional if the wedge only requires price‑level data; however, the contract’s “observation_semantics” suggests otherwise.  <br>• The script’s incomplete “free_…” field indicates that the implementation is still in progress; some checks may be planned for a later commit. |\n| **3. Concrete Next Actions** | 1. **SEC Acceptance Clock Validation** – Add a step that pulls the SEC filing acceptance timestamp (e.g., via EDGAR API) for the relevant filing and asserts that it is ≥ the options snapshot date.  <br>2. **EOD Timestamp Check** – Parse the `date` column in each parquet and confirm that all rows share the same date and that the time component (if present) is ≤ 16:00 ET.  <br>3. **Source‑Contract Consistency** – Verify that the GitHub release URL matches the `options_source_statement` in the contract.  If not, flag a mismatch.  <br>4. **Direct HTTP Validation** – Perform a HEAD request to each asset URL in the Q129 release and confirm 200 OK and matching `Content‑Length` and `ETag` headers.  <br>5. **Broad‑Source Flag Confirmation** – If `q129_claimed_broad_source_requires_direct_validation` is true, ensure that the script actually performs the direct validation; otherwise, set the flag to false.  <br>6. **Calendar‑Roll & Mapping Check** – For each `symbol`, query the underlying symbol list (e.g., from a maintained symbol table) and confirm that every `expiration` is a valid business day.  Also verify that the `contract_id` follows the standard format (e.g., `SPY_20240119C350`).  <br>7. **Implied‑Volatility Presence** – Add `implied_volatility` to the `REQUIRED` set and flag any parquet missing this column.  If the contract does not require IV, document the rationale.  <br>8. **Event‑Window Definition** – Explicitly encode the event window in the contract (e.g., `event_window_days: 5`) and ensure the script reads this value.  <br>9. **Cross‑Market Wedge Falsifier** – Design a deterministic test that shifts the filing‑change event forward by 1–5 sessions while holding the calendar fixed, and observe whether the wedge’s predictive signal changes.  Also shuffle the underlying‑symbol mapping within the frozen universe and check for signal degradation.  <br>10. **Documentation & Artifact Capture** – Capture the following artifacts in a dated snapshot: <br>   * The exact GitHub release ID and tag used. <br>   * The full list of asset URLs, sizes, and SHA‑256 hashes. <br>   * The SEC acceptance timestamp for the filing. <br>   * The EOD snapshot date extracted from each parquet. <br>   * The result of the direct HTTP validation. <br>   * The mapping of `symbol` → `underlying` and `expiration` validity. |\n| **4. Uncertainty** | • It is unclear whether the Q129 contract’s `options_source_statement` is meant to be a *source* or a *reference*; the mismatch with the actual release may be intentional.  <br>• The contract does not explicitly state whether implied volatility is required; the absence of this column in the parquet may be acceptable or may indicate a data‑quality issue.  <br>• The event‑window definition is missing; without it, the wedge’s predictive power cannot be evaluated.  <br>• The script’s incomplete “free_…” field suggests that some checks are pending; the current implementation may not be final.  <br>• The cross‑market wedge’s incremental information is not quantified; a deterministic falsifier is proposed but not yet implemented. |\n\n**Summary**  \nThe current Q219 breadth‑gate implementation lacks several critical checks that would ensure the integrity of the event clock, data semantics, source consistency, and calendar‑roll logic. The proposed next actions provide a deterministic, minimal‑effort path to surface these gaps and generate the artifacts needed for a robust, reproducible evaluation. No performance claims or live‑trading authorizations are made.",
+  "stderr": "",
   "command_binary": "https-groq",
   "api_model": "openai/gpt-oss-20b",
-  "response_id": null,
-  "usage": null,
-  "quota_block": {
-    "schema_version": 1,
-    "provider": "groq_free",
-    "blocked_at_utc": "2026-12-04T07:48:04.058510Z",
-    "blocked_until_utc": "2026-12-04T08:48:04.058510Z",
-    "reset_seconds": 3600,
-    "reason": "RESOURCE_EXHAUSTED",
-    "raw_error": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5074, Requested 5812. Please try again in 21.645s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
+  "response_id": "chatcmpl-2c3eff9b-9550-4b4f-93af-78089798d66e",
+  "usage": {
+    "queue_time": 0.085502602,
+    "prompt_tokens": 5381,
+    "prompt_time": 0.291929278,
+    "completion_tokens": 2358,
+    "completion_time": 2.428622938,
+    "total_tokens": 7739,
+    "total_time": 2.7205522159999997,
+    "completion_tokens_details": {
+      "reasoning_tokens": 825
+    }
   }
 }\n
