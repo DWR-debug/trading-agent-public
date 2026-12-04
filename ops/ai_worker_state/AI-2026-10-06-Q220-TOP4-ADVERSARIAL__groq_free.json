@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "d419c9dfdfd290b5574db61163ea3c4da86a8a5ab026c6958457871df92a30ee",
   "context_fingerprint": "b6ec90d2fba4a37601738ad0a398b1f9a40520899b55dc3d6bb53635b341f4cf",
-  "observed_at_utc": "2026-12-01T01:48:42.289482Z",
+  "observed_at_utc": "2026-12-04T07:48:07.505403Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,24 +42,22 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "SUCCESS",
-  "returncode": 0,
-  "duration_seconds": 3.415,
-  "stdout": "**Worker Handoff – Q220 Methods Review (SEC Financial Statement Notes Archive)**  \n\n| # | Failure Mode | What It Looks Like | Minimal Deterministic Falsifier | Exact Artifact Needed |\n|---|--------------|--------------------|---------------------------------|-----------------------|\n| 1 | **Missing or mis‑named archive member** | One of the required files (`sub.txt`, `tag.txt`, `dim.txt`, `num.txt`, `txt.txt`, `pre.txt`) is absent or has a different extension/case. | Zip containing only `tag.txt` (no `sub.txt`). | `test_missing_sub.zip` – contains `tag.txt` with a single header line. |\n| 2 | **Incorrect file format (non‑tab delimited)** | File contains comma‑separated values or binary data. | Zip with `sub.txt` containing comma‑separated header. | `test_comma_sub.zip` – `sub.txt` with header `col1,col2`. |\n| 3 | **Missing header row** | File starts with data, no header. | Zip with `tag.txt` that has no header line. | `test_no_header_tag.zip` – `tag.txt` starts with `data1\\tdata2`. |\n| 4 | **Duplicate rows in a table** | Same key appears twice, potentially causing duplicate fact IDs. | Zip with `num.txt` containing two identical rows. | `test_duplicate_num.zip` – `num.txt` with two identical rows. |\n| 5 | **Invalid taxonomy‑extension reference** | A row references a taxonomy element that does not exist in the base taxonomy. | Zip with `dim.txt` referencing `us-gaap:NonExistentElement`. | `test_invalid_taxonomy.zip` – `dim.txt` contains `us-gaap:NonExistentElement`. |\n| 6 | **Custom namespace not declared** | A row uses a prefix that is not declared in the taxonomy or the archive. | Zip with `pre.txt` containing `custom:Element`. | `test_custom_ns.zip` – `pre.txt` contains `custom:Element`. |\n| 7 | **Section identity ambiguity** | Two sections share the same ID but represent different narrative sections. | Zip with `txt.txt` containing two rows with identical `section_id` but different `text`. | `test_ambiguous_section.zip` – `txt.txt` with duplicate `section_id`. |\n| 8 | **Narrative tokenization mismatch** | Narrative contains unusual punctuation or line breaks that the parser mis‑splits. | Zip with `txt.txt` containing a sentence with nested quotes and line breaks. | `test_tokenization.zip` – `txt.txt` with complex narrative. |\n| 9 | **Amended filing not flagged** | An amended filing is present but the archive does not mark it as amended. | Zip with `sub.txt` containing a filing dated 2024‑01‑01 but flagged as original. | `test_unflagged_amend.zip` – `sub.txt` with amended filing date but no flag. |\n|10 | **Future‑dated XBRL contamination** | A filing dated in the future relative to the archive snapshot. | Zip with `sub.txt` containing a filing date 2027‑01‑01. | `test_future_date.zip` – `sub.txt` with future date. |\n|11 | **Period/Unit/Context mis‑alignment** | Fact period does not match the context period or unit. | Zip with `num.txt` containing a fact with period `2025‑12‑31` but context period `2025‑06‑30`. | `test_misaligned_context.zip` – `num.txt` with mismatched period. |\n|12 | **Representation length proxy** | Candidate uses file size or line count as a proxy for content quality, ignoring actual semantic content. | Zip with `pre.txt` that is 10 KB of whitespace. | `test_whitespace_rep.zip` – `pre.txt` filled with spaces. |\n\n---\n\n### Counterarguments (what the candidate might claim)\n\n1. **Case‑insensitive matching** – The code lower‑cases member names; however, the contract may specify exact case.  \n2. **Header flexibility** – The candidate may tolerate missing headers if downstream logic can infer columns.  \n3. **Duplicate facts** – The system may deduplicate facts internally; duplicates in the archive may be benign.  \n4. **Custom namespaces** – The taxonomy may allow extensions; the candidate might ignore unknown prefixes.  \n5. **Amended filings** – The archive may not need explicit flags if the filing date suffices.  \n6. **Future dates** – The system may be designed to accept future filings as long as they are within a tolerance window.  \n7. **Representation proxy** – The candidate may legitimately use file size as a quick sanity check, but this is a weak proxy.\n\n---\n\n### Concrete Next Actions\n\n1. **Create the 12 minimal test archives** listed above and run the `q220_fsn_schema_gate.py` script against each.  \n2. **Verify error handling** – Ensure the script raises a clear, deterministic error for each failure mode.  \n3. **Document expected vs. actual behavior** – Record whether the candidate correctly flags the issue or silently accepts it.  \n4. **Cross‑check taxonomy** – Validate that all referenced taxonomy elements exist in the base taxonomy; flag any missing ones.  \n5. **Audit namespace declarations** – Ensure that any custom prefixes are declared in the taxonomy or the archive.  \n6. **Inspect amended filing logic** – Confirm that amended filings are identified via a dedicated flag or metadata field.  \n7. **Validate period/unit/context alignment** – Write a small routine to compare fact periods against context periods and units.  \n8. **Assess representation proxy** – Test whether file size or line count is used as a proxy; if so, quantify its correlation with semantic content.  \n9. **Update contract** – If any failure mode is deemed acceptable, amend the source contract to explicitly allow it; otherwise, tighten the contract.  \n10. **Document findings** – Produce a formal report summarizing which failure modes are currently tolerated and which require remediation.\n\n---\n\n### Uncertainty\n\n- **Taxonomy version** – The archive may reference a newer taxonomy version not yet incorporated; the candidate’s ability to handle it is unknown.  \n- **Future‑date tolerance** – It is unclear whether the system is intended to accept filings dated beyond the snapshot window.  \n- **Custom namespace handling** – The extent to which the candidate can process unknown prefixes is not documented.  \n- **Amended filing detection** – The archive’s metadata schema for amendments is not fully specified; the candidate may rely on heuristics.  \n- **Representation proxy validity** – The rationale for using file size as a proxy is not justified; its effectiveness remains uncertain.\n\n---",
-  "stderr": "",
+  "status": "RATE_LIMITED",
+  "returncode": 429,
+  "duration_seconds": 0.579,
+  "stdout": "",
+  "stderr": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6870, Requested 5322. Please try again in 31.44s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n",
   "command_binary": "https-groq",
   "api_model": "openai/gpt-oss-20b",
-  "response_id": "chatcmpl-a93d307b-d946-44f2-940a-0335806fc652",
-  "usage": {
-    "queue_time": 0.07625008,
-    "prompt_tokens": 5094,
-    "prompt_time": 0.271559241,
-    "completion_tokens": 2833,
-    "completion_time": 2.9050047660000002,
-    "total_tokens": 7927,
-    "total_time": 3.176564007,
-    "completion_tokens_details": {
-      "reasoning_tokens": 1397
-    }
+  "response_id": null,
+  "usage": null,
+  "quota_block": {
+    "schema_version": 1,
+    "provider": "groq_free",
+    "blocked_at_utc": "2026-12-04T07:48:08.084865Z",
+    "blocked_until_utc": "2026-12-04T08:48:08.084865Z",
+    "reset_seconds": 3600,
+    "reason": "RESOURCE_EXHAUSTED",
+    "raw_error": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6870, Requested 5322. Please try again in 31.44s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
   }
 }\n
