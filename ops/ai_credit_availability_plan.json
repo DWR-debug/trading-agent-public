@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-03T18:43:38.411690Z",
+  "generated_at_utc": "2026-12-04T09:53:26.373941Z",
   "provider_availability": {
     "openrouter_free": {
       "eligible": true,
@@ -12,8 +12,8 @@
     },
     "gemini_api": {
       "eligible": false,
-      "next_available_at": "2026-12-04T08:00:00Z",
-      "next_reset_at": "2026-12-04T08:00:00Z",
+      "next_available_at": "2026-12-05T08:00:00Z",
+      "next_reset_at": "2026-12-05T08:00:00Z",
       "confidence": "exact_policy",
       "reason": "Gemini daily quota reset boundary is documented at midnight Pacific Time, but remaining balance is unknown; require live preflight before admission",
       "reserve_status": "preflight_required"
@@ -27,12 +27,12 @@
       "reserve_status": "preflight_required"
     },
     "copilot_free": {
-      "eligible": true,
-      "next_available_at": null,
+      "eligible": false,
+      "next_available_at": "2027-01-01T00:00:00Z",
       "next_reset_at": "2027-01-01T00:00:00Z",
       "confidence": "exact_policy",
-      "reason": "protected Copilot reservation budget has capacity",
-      "reserve_status": "reservation_available"
+      "reason": "protected project Copilot reservation is exhausted",
+      "reserve_status": "reservation_exhausted"
     },
     "gemini_cli": {
       "eligible": false,
@@ -43,12 +43,12 @@
       "reserve_status": "preflight_required"
     },
     "groq_free": {
-      "eligible": false,
+      "eligible": true,
       "next_available_at": null,
       "next_reset_at": null,
-      "confidence": "unknown",
-      "reason": "Groq requires a fresh explicit free-only preflight; missing, stale or failed preflight keeps the route closed",
-      "reserve_status": "preflight_required"
+      "confidence": "observed_preflight",
+      "reason": "fresh explicit Groq free-only preflight passed; fixed model route is eligible",
+      "reserve_status": "preflight_passed"
     }
   },
   "task_assignments": [
@@ -68,8 +68,10 @@
     },
     {
       "task_id": "AI-2026-10-04-Q187-Q192-GROQ-ADVERSARIAL",
-      "status": "DEFERRED_NO_FREE_PROVIDER",
-      "next_check_at": "2026-12-04T08:00:00Z"
+      "status": "ADMITTED",
+      "provider": "groq_free",
+      "provider_confidence": "observed_preflight",
+      "reason": "fresh explicit Groq free-only preflight passed; fixed model route is eligible"
     },
     {
       "task_id": "AI-2026-09-29-Q091-ADVERSARIAL",
@@ -82,5 +84,5 @@
   "policy_is_non_authorizing": true,
   "paid_usage_allowed": false,
   "scientific_evidence_created": false,
-  "decision_fingerprint": "d1905dbdd3997971b1cfdfc3914b1edb1143e01eb3eb2365645bf2e3ed3343f2"
+  "decision_fingerprint": "192b010723a9fcc13eb220f4dcaf405256f802a294e1eea45bcca6824f1ae55f"
 }
