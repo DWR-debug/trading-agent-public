@@ -7,27 +7,21 @@
       "urls": [
         "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files"
       ],
-      "probe_classification": "RUNNER_ACCESS_BLOCKED",
-      "reachable": false,
+      "probe_classification": "REACHABLE_MARKER_MISMATCH",
+      "reachable": true,
       "missing_markers": [
-        "Orange Book Data Files",
-        "Applicant",
-        "NDA Number",
-        "Therapeutic Equivalence"
+        "NDA Number"
       ],
       "attempts": [
         {
           "url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
-          "http_status": 401,
+          "http_status": 200,
           "missing_markers": [
-            "Orange Book Data Files",
-            "Applicant",
-            "NDA Number",
-            "Therapeutic Equivalence"
+            "NDA Number"
           ]
         }
       ],
-      "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "4055a4f97991454cf948f98fc1d40d999d557b2a283ed42c4004655cd263ccfe",
       "scientific_boundary": false
     },
     "FDA_SHORTAGES": {
@@ -45,7 +39,7 @@
       "attempts": [
         {
           "url": "https://www.fda.gov/drugs/drug-shortages",
-          "http_status": 401,
+          "http_status": 404,
           "missing_markers": [
             "Drug Shortages",
             "Current and Resolved",
@@ -93,7 +87,7 @@
           "missing_markers": []
         }
       ],
-      "content_sha256": "2c4fd7b0de6213ab3ee83dd81e389f9875cf7c758bafbcc4101c225849a7fa66",
+      "content_sha256": "fb1401f8041fea420e5b32ad87eafd827818837923794adfebe5571c30c01198",
       "scientific_boundary": false
     },
     "USPTO_PATENT": {
@@ -118,7 +112,7 @@
           "missing_markers": []
         }
       ],
-      "content_sha256": "c9deedcdcabddeb5f90def70bcef4dfcb2ca2c7436c86dfe4cf4170c0b10d8c6",
+      "content_sha256": "35b4a837aab6d2164d46f0c7609f8446a130504a4c379ed179f8a8b1a420e98b",
       "scientific_boundary": false
     }
   },
@@ -167,5 +161,5 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "receipt_fingerprint": "cc78577e344b8783d370bef8dba1ac5e6524f8422696178fc4aa434ce5998ee0"
+  "receipt_fingerprint": "7e943fc2cef6cb58f4a0080b4d6ee7f9a4a7019945e9a02d17179ea0d09cf10c"
 }
