@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "e1dc3cf32dc8b72c6f74f8ad714a5091f70fed840c5bf9a8913b5829b0eaab84",
   "context_fingerprint": "8709b21376e7a2862431a57cf53db7fef981658131c2a41ab16a69f14ce60081",
-  "observed_at_utc": "2026-12-06T07:16:51.358893Z",
+  "observed_at_utc": "2026-12-06T20:21:42.604852Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,24 +42,22 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "SUCCESS",
-  "returncode": 0,
-  "duration_seconds": 3.953,
-  "stdout": "**Q219 Options‑Source Breadth Gate – Methods Review Handoff**\n\n| Section | Content |\n|---------|---------|\n| **Findings** | 1. **Content‑validation gap** – The breadth‑gate script only enumerates asset names from the GitHub release; it does **not** verify that the downloaded files match the declared SHA‑256 hashes or that the release contains all 104 equities/ETFs.  <br>2. **Source‑lead ambiguity** – The `broad_source_lead` field in the Q129 contract is marked `BREADTH_LEAD_REQUIRES_DIRECT_HTTP_VALIDATION`, yet the Q219 script merely checks that the alt‑store URL returns HTTP 200 and that the CBOE archive is reachable; it does not confirm that the data sets are byte‑identical or that they cover the same universe.  <br>3. **Timestamp semantics** – Q129 options data is a 4:00 PM ET end‑of‑day snapshot (`observation_semantics: 4:00 PM ET`).  The Q219 candidate’s event clock is defined as “next regular trading‑session boundary” when only a date is available, but the script does not truncate or normalise the time component.  This creates a risk of **same‑session leakage** if the SEC acceptance clock is earlier in the day.  <br>4. **Missing implied‑volatility fields** – The required‑columns set in the PIT script excludes any IV column.  If the Q219 candidate later relies on IV, the data contract is incomplete.  <br>5. **Option‑contract/calendar‑roll handling** – No logic is present to detect or adjust for options that expire on the same day as the event or to handle monthly roll dates.  This can mis‑align the event window.  <br>6. **Cross‑market wedge independence** – The Q219 candidate claims that the options‑only state adds information beyond the filing‑change state, but no evidence or test is provided to demonstrate that the two signals are statistically independent.  <br>7. **Event‑window definition** – The contract specifies `event_public_observation_boundary` but the implementation does not enforce a strict boundary (e.g., no check that the event date is strictly after the observation date).  |\n| **Counterarguments** | • The breadth‑gate script may be sufficient for a *preliminary* breadth check, but it does not satisfy the contract’s “source‑feasibility” requirement.  <br>• The absence of IV columns may be intentional if the candidate never uses IV; however, the contract does not document this assumption.  <br>• The same‑session leakage risk is mitigated if the SEC acceptance clock is always after 4:00 PM ET, but this is not guaranteed by the contract.  <br>• The cross‑market wedge could still provide incremental information if the options data is correlated with the filing‑change state in a non‑trivial way; the contract does not forbid such correlation. |\n",
-  "stderr": "",
+  "status": "RATE_LIMITED",
+  "returncode": 429,
+  "duration_seconds": 0.391,
+  "stdout": "",
+  "stderr": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6360, Requested 5659. Please try again in 30.1425s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n",
   "command_binary": "https-groq",
   "api_model": "openai/gpt-oss-20b",
-  "response_id": "chatcmpl-8f7a3aa3-9d79-4c2a-bf05-2ba9aa1de562",
-  "usage": {
-    "queue_time": 0.076096244,
-    "prompt_tokens": 5379,
-    "prompt_time": 0.355150026,
-    "completion_tokens": 3200,
-    "completion_time": 3.28777415,
-    "total_tokens": 8579,
-    "total_time": 3.642924176,
-    "completion_tokens_details": {
-      "reasoning_tokens": 2554
-    }
+  "response_id": null,
+  "usage": null,
+  "quota_block": {
+    "schema_version": 1,
+    "provider": "groq_free",
+    "blocked_at_utc": "2026-12-06T20:21:42.995527Z",
+    "blocked_until_utc": "2026-12-06T21:21:42.995527Z",
+    "reset_seconds": 3600,
+    "reason": "RESOURCE_EXHAUSTED",
+    "raw_error": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6360, Requested 5659. Please try again in 30.1425s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
   }
 }\n
