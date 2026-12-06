@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "e1dc3cf32dc8b72c6f74f8ad714a5091f70fed840c5bf9a8913b5829b0eaab84",
   "context_fingerprint": "8709b21376e7a2862431a57cf53db7fef981658131c2a41ab16a69f14ce60081",
-  "observed_at_utc": "2026-12-05T20:20:20.914298Z",
+  "observed_at_utc": "2026-12-06T07:16:51.358893Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -44,22 +44,22 @@
   },
   "status": "SUCCESS",
   "returncode": 0,
-  "duration_seconds": 4.127,
-  "stdout": "**Worker Handoff – Q219 Options‑Source Breadth Gate (Methods Review)**  \n\n| Section | Content |\n|---------|---------|\n| **1. Findings** | 1. **SEC Acceptance Clock** – The candidate’s event clock is defined as “event_public_observation_boundary” but the source contract only specifies a 4 PM ET end‑of‑day snapshot.  No evidence that the snapshot is *strictly* earlier than the SEC filing timestamp; same‑day leakage is possible.  <br>2. **Option EOD Timestamp Semantics** – The Q129 contract claims “4:00 PM ET end‑of‑day snapshot”, yet the Q219 breadth‑gate script does not validate that the `date` column in the parquet files is indeed the 4 PM ET timestamp or that it is timezone‑aware.  <br>3. **Same‑Session Leakage** – The Q219 candidate uses the same observation date for both the filing change and the options snapshot.  If the filing occurs after 4 PM ET, the options data may already contain the filing information, violating the “frozen before outcome observation” rule.  <br>4. **Q129 Source Release & Contract Selection** – The breadth‑gate script only checks that the GitHub release URL returns HTTP 200 and that the asset names match the contract.  It does **not**: <br>   * Verify that the downloaded files are byte‑identical to the SHA‑256 values in the contract. <br>   * Confirm that the `canonical_release` assets are present in the local working directory. <br>   * Validate that the `preservation_mirror` is byte‑identical (the script merely notes the existence of the mirror). <br>5. **Option Contract / Calendar Roll Effects** – The Q129 release contains only SPY, QQQ, IWM options.  The Q219 candidate’s universe is not explicitly constrained to these symbols, so a roll‑over of expirations (e.g., March‑to‑April) could inadvertently include future expirations if the dataset is not filtered by observation date.  <br>6. **Stale / Absent Implied‑Volatility Fields** – The Q129 dataset does **not** expose an `implied_volatility` column.  If the Q219 candidate relies on IV, the source contract is incomplete and the candidate will be using stale or fabricated values.  <br>7. **Event‑Window Definitions** – The contract’s `decision_boundary` is “event_public_observation_boundary; if only a date is available, use next regular trading‑session boundary”.  The breadth‑gate script does not enforce that the observation date is the *next* regular session when the filing occurs on a holiday or weekend.  <br>8. **Cross‑Market Wedge** – The Q219 candidate claims that adding options adds information beyond the filing change.  No mechanism is provided to test whether the options‑only state is truly orthogonal to the filing‑change state.  |\n| **2. Counter‑Arguments** | • The Q219 breadth‑gate script’s minimal checks are sufficient for a *feasibility* gate, not a *robustness* gate.  <br>• The Q129 contract’s “information_boundary” field is not enforced by the script, but the contract itself is considered a *source‑feasibility* artifact; the broader contract may be validated elsewhere.  <br>• The absence of an implied‑volatility column in Q129 does not automatically invalidate the candidate if the candidate does not use IV.  |\n| **3. Minimal Deterministic Falsifiers** | 1. **Same‑Day Leakage Test** – Use a synthetic filing that occurs at 3 PM ET and an options snapshot at 4 PM ET on the same day.  Verify that the candidate’s event window excludes the options data.  <br>2. **Timestamp Semantics Test** – Replace the `date` column in the parquet files with a timestamp that is *after* the filing time (e.g., 5 PM ET) and confirm that",
+  "duration_seconds": 3.953,
+  "stdout": "**Q219 Options‑Source Breadth Gate – Methods Review Handoff**\n\n| Section | Content |\n|---------|---------|\n| **Findings** | 1. **Content‑validation gap** – The breadth‑gate script only enumerates asset names from the GitHub release; it does **not** verify that the downloaded files match the declared SHA‑256 hashes or that the release contains all 104 equities/ETFs.  <br>2. **Source‑lead ambiguity** – The `broad_source_lead` field in the Q129 contract is marked `BREADTH_LEAD_REQUIRES_DIRECT_HTTP_VALIDATION`, yet the Q219 script merely checks that the alt‑store URL returns HTTP 200 and that the CBOE archive is reachable; it does not confirm that the data sets are byte‑identical or that they cover the same universe.  <br>3. **Timestamp semantics** – Q129 options data is a 4:00 PM ET end‑of‑day snapshot (`observation_semantics: 4:00 PM ET`).  The Q219 candidate’s event clock is defined as “next regular trading‑session boundary” when only a date is available, but the script does not truncate or normalise the time component.  This creates a risk of **same‑session leakage** if the SEC acceptance clock is earlier in the day.  <br>4. **Missing implied‑volatility fields** – The required‑columns set in the PIT script excludes any IV column.  If the Q219 candidate later relies on IV, the data contract is incomplete.  <br>5. **Option‑contract/calendar‑roll handling** – No logic is present to detect or adjust for options that expire on the same day as the event or to handle monthly roll dates.  This can mis‑align the event window.  <br>6. **Cross‑market wedge independence** – The Q219 candidate claims that the options‑only state adds information beyond the filing‑change state, but no evidence or test is provided to demonstrate that the two signals are statistically independent.  <br>7. **Event‑window definition** – The contract specifies `event_public_observation_boundary` but the implementation does not enforce a strict boundary (e.g., no check that the event date is strictly after the observation date).  |\n| **Counterarguments** | • The breadth‑gate script may be sufficient for a *preliminary* breadth check, but it does not satisfy the contract’s “source‑feasibility” requirement.  <br>• The absence of IV columns may be intentional if the candidate never uses IV; however, the contract does not document this assumption.  <br>• The same‑session leakage risk is mitigated if the SEC acceptance clock is always after 4:00 PM ET, but this is not guaranteed by the contract.  <br>• The cross‑market wedge could still provide incremental information if the options data is correlated with the filing‑change state in a non‑trivial way; the contract does not forbid such correlation. |\n",
   "stderr": "",
   "command_binary": "https-groq",
   "api_model": "openai/gpt-oss-20b",
-  "response_id": "chatcmpl-ff93f0be-e9ad-4109-b5a2-da6cda69f802",
+  "response_id": "chatcmpl-8f7a3aa3-9d79-4c2a-bf05-2ba9aa1de562",
   "usage": {
-    "queue_time": 0.075053793,
-    "prompt_tokens": 5377,
-    "prompt_time": 0.333286804,
+    "queue_time": 0.076096244,
+    "prompt_tokens": 5379,
+    "prompt_time": 0.355150026,
     "completion_tokens": 3200,
-    "completion_time": 3.283732133,
-    "total_tokens": 8577,
-    "total_time": 3.617018937,
+    "completion_time": 3.28777415,
+    "total_tokens": 8579,
+    "total_time": 3.642924176,
     "completion_tokens_details": {
-      "reasoning_tokens": 2326
+      "reasoning_tokens": 2554
     }
   }
 }\n
