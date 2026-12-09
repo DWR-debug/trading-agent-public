@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "18d8d23cf1400ed1b7061a831bf4c979cb4f275c927689acde28afd448ae2b43",
   "context_fingerprint": "21b09ed5e0acf42b25403dd2963bcae798ddd104089622bbf9e10f9b62a084d2",
-  "observed_at_utc": "2026-12-08T19:03:44.778477Z",
+  "observed_at_utc": "2026-12-09T11:58:58.794405Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,35 +42,11 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "SUCCESS",
-  "returncode": 0,
-  "duration_seconds": 99.759,
-  "stdout": "# Adversarial Source/PIT Readiness Review — Q202-Q204 & Q205\n**Task:** AI-2026-10-04-GLOBAL-ADVERSARIAL-SOURCE-PIT  \n**Role:** Independent adversarial second opinion (worker material only)  \n**Status:** REVIEW_COMPLETE_ON_EMBEDDED_ARTIFACTS  \n**Scientific Authority:** FALSE | **Performance Authorized:** FALSE | **Promotion Authorized:** FALSE | **Live Execution:** FALSE  \n\n---\n\n## 1. Executive Summary\n\nAll Q202-Q204 candidates remain **blocked at `IMMUTABLE_HISTORICAL_SNAPSHOT_REQUIRED_BEFORE_PIT`** per `orthogonal_pit_next_gate.py`. Q205 is explicitly quarantined as discovery-only with **no source/PIT validation attempted**. The Grok Q194-Q201 review established the core principle: *current endpoint/API reachability and current hashes are not durable historical PIT proof*. This review extends that standard to the information-timing family (Q202-Q204) and the NLRB channel (Q205), finding **zero candidates with durable historical bindings** and **systemic provisional-readiness misclassification risk**.\n\n---\n\n## 2. Candidate-by-Candidate Adversarial Attack\n\n### Q202 — Public-Information Latency (SEC Filing Arrival vs. Public Dissemination)\n| Attack Vector | Finding | Minimal Deterministic Falsifier | Exact Missing Artifact |\n|---------------|---------|----------------------------------|------------------------|\n| **(1) Endpoint drift** | SEC EDGAR modern API / bulk feeds probed today ≠ historical dissemination clock. No vintage-bound archive of *actual* public-observation timestamps (e.g., EDGAR log lines with `<ACCEPTANCE-DATETIME>`) frozen pre-trial. | Re-run source probe against a **dated 2023-06-01 EDGAR log snapshot** (immutable SHA-256). If observed latency distribution shifts >1 session, current readiness is invalid. | `immutable_historical_snapshot` = dated EDGAR log archive (e.g., `edgar_logs_20230601.tar.gz.sha256`) + parser version pin. |\n| **(2) Observation timestamps** | Candidate spec requires `event_public_observation_boundary`; current receipts show only filing-date vs. acceptance-date conflict (per CURRENT_STATUS.md: 1-day discrepancies in 13F bulk vs. header). No proof that *public dissemination* timestamp is recoverable historically. | Synthetic mutation: inject a 1-session delay into acceptance timestamps in the frozen snapshot; candidate must fail or show clock discipline. | Frozen `<ACCEPTANCE-DATETIME>` extraction pipeline + provenance chain from raw EDGAR logs to feature matrix. |\n| **(3) Revision lineage** | SEC 13F bulk README warns \"discrepancies with other publication formats\"; EDGAR PDS spec identifies `<FILING-DATE>` as official. No amendment/correction/QC lineage captured for either field. | Diff the 13F bulk vs. header dates across the frozen snapshot; any post-hoc reconciliation = leakage. | `revision_lineage` artifact mapping every correction/amendment for sampled accessions. |\n| **(4) Frozen mappings** | Issuer/CIK mapping must be immutable pre-event. Current census runs show 43 CIK/form/filing-date conflicts unresolved. | Shuffle CIK→issuer mapping within frozen universe; signal must vanish. | `frozen_pre_event_mapping` = CIK→issuer map hashed at trial inception (SHA-256). |\n| **(5) Same-day leakage** | Spec: \"if only a date is available, use next regular trading-session boundary\". Current receipts show *date-only* fields (FILING-DATE) used without session-boundary enforcement. | Force all date-only events to `next_session_open`; if candidate survives, date-only leakage exists. | `session_boundary_enforcement` module + test vector proving no intraday inference. |\n| **(6) Cross-candidate confounding** | Q202-Q204 share SEC EDGAR source; Q194-Q198 share FDA/OSHA/SEC sources. No overlap/confounding matrix. | Compute feature correlation across Q202/Q203/Q204 on frozen universe; ρ > 0.3 = confounding. | `cross_candidate_overlap_matrix` with deterministic feature hashes. |\n| **(7) Synthetic mutation validity** | `orthogonal_pit_next_gate.py` has no candidate-specific compiler for Q202-Q204 mutation tests. | Implement mutation test in candidate-specific compiler; verify it rejects occurrence-time substitution. | `candidate_specific_compiler` with mutation test harness. |\n\n**Verdict:** **PROVISIONAL_LIVE_PROBE_ONLY** — no durable binding in `q202_q204_information_timing_feasibility_latest.json`.\n\n---\n\n### Q203 — Financing Transmission (Public Capital-Raising Announcement → Price Impact)\n| Attack Vector | Finding | Minimal Deterministic Falsifier | Exact Missing Artifact |\n|---------------|---------|----------------------------------|------------------------|\n| **(1) Endpoint drift** | Relies on SEC 8-K/424B/425 filings via EDGAR. Same endpoint drift as Q202. No vintage-bound 8-K item 1.01/2.03/3.02 extraction archive. | Probe against frozen 2023-06-01 8-K archive; if item extraction rate changes, readiness invalid. | `immutable_historical_snapshot` = dated 8-K item-level archive + parser pin. |\n| **(2) Observation timestamps** | 8-K filing date ≠ public dissemination. `<ACCEPTANCE-DATETIME>` again required. No proof of historical recoverability. | Same as Q202: inject 1-session delay in acceptance time; candidate must fail. | Frozen `<ACCEPTANCE-DATETIME>` pipeline for 8-K items. |\n| **(3) Revision lineage** | 8-K amendments (8-K/A) common. No amendment lineage captured. | Diff original vs. amended 8-K in frozen snapshot; any post-hoc merge = leakage. | `revision_lineage` for 8-K/A corrections. |\n| **(4) Frozen mappings** | Issuer→security mapping for convertible/equity offerings must be frozen. No artifact. | Shuffle issuer→security mapping; signal must vanish. | `frozen_pre_event_mapping` = issuer→security map (SHA-256). |\n| **(5) Same-day leakage** | 8-K often filed after hours. Date-only → next-session boundary not enforced. | Force all to `next_session_open`; survival = leakage. | `session_boundary_enforcement` test vector. |\n| **(6) Cross-candidate confounding** | Overlaps Q202 (same EDGAR source) and Q199/Q201 (corporate actions). No matrix. | Feature correlation on frozen universe. | `cross_candidate_overlap_matrix`. |\n| **(7) Synthetic mutation** | No candidate-specific compiler. | Implement mutation test rejecting filing-date substitution. | `candidate_specific_compiler`. |\n\n**Verdict:** **PROVISIONAL_LIVE_PROBE_ONLY** — same receipt as Q202, no durable binding.\n\n---\n\n### Q204 — Information Absence (Expected Filing Non-Arrival as Signal)\n| Attack Vector | Finding | Minimal Deterministic Falsifier | Exact Missing Artifact |\n|---------------|---------|----------------------------------|------------------------|\n| **(1) Endpoint drift** | Requires *expected* filing calendar (e.g., 13F quarterly, 10-K annual) vs. actual EDGAR arrival. No frozen expected-calendar artifact. | Probe against frozen expected calendar + EDGAR logs; if missing-rate changes, readiness invalid. | `immutable_historical_snapshot` = dated expected-filing calendar (e.g., `13f_expected_2023Q2.json.sha256`) + EDGAR log archive. |\n| **(2) Observation timestamps** | \"Absence\" only observable at *deadline boundary* (e.g., 45 days post-quarter). No proof deadline clock is historically recoverable. | Shift deadline forward 1 session in frozen snapshot; candidate must fail. | `deadline_clock_artifact` = regulatory deadline specification (vintage-bound) + enforcement history. |\n| **(3) Revision lineage** | Late filings (NT 10-K, 13F amendments) change absence→presence. No lineage. | Diff frozen snapshot with/without late-filing feed; any post-hoc inclusion = leakage. | `revision_lineage` for late-filing/amendment feed. |\n| **(4) Frozen mappings** | Universe of *expected* filers must be frozen pre-trial. No artifact. | Shuffle expected-filer list",
-  "stderr": "",
+  "status": "FAILED_PROVIDER",
+  "returncode": null,
+  "duration_seconds": 89.33,
+  "stdout": "",
+  "stderr": "OpenRouterFreeError: OpenRouter response contains no textual content.",
   "command_binary": "https-openrouter",
-  "api_model": "openrouter/free",
-  "response_id": "gen-1796756624-y9xYAbt595gyPgF7FzVc",
-  "usage": {
-    "prompt_tokens": 6000,
-    "completion_tokens": 3200,
-    "total_tokens": 9200,
-    "cost": 0,
-    "is_byok": false,
-    "prompt_tokens_details": {
-      "cached_tokens": 0,
-      "cache_write_tokens": 0,
-      "audio_tokens": 0,
-      "video_tokens": 0
-    },
-    "cost_details": {
-      "upstream_inference_cost": 0,
-      "upstream_inference_prompt_cost": 0,
-      "upstream_inference_completions_cost": 0
-    },
-    "completion_tokens_details": {
-      "reasoning_tokens": 1192,
-      "image_tokens": 0,
-      "audio_tokens": 0
-    }
-  }
+  "api_model": "openrouter/free"
 }
