@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "e1dc3cf32dc8b72c6f74f8ad714a5091f70fed840c5bf9a8913b5829b0eaab84",
   "context_fingerprint": "8709b21376e7a2862431a57cf53db7fef981658131c2a41ab16a69f14ce60081",
-  "observed_at_utc": "2026-12-09T03:37:17.032371Z",
+  "observed_at_utc": "2026-12-09T20:38:19.922901Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,22 +42,24 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "RATE_LIMITED",
-  "returncode": 429,
-  "duration_seconds": 0.369,
-  "stdout": "",
-  "stderr": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5235, Requested 5635. Please try again in 21.525s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n",
+  "status": "SUCCESS",
+  "returncode": 0,
+  "duration_seconds": 3.307,
+  "stdout": "**Worker Handoff – Q219 Adversarial Review**\n\n| Section | Summary |\n|---------|---------|\n| **Findings** | • SEC filing dates vs. acceptance timestamps are inconsistent (e.g., 2015‑02‑18 vs 2015‑02‑17). The contract does not specify which timestamp drives the event clock. <br>• Q129 source contract claims “4:00 PM ET end‑of‑day snapshot” but the dataset’s `date` column is not validated against that semantics; no evidence that the date field is the snapshot time. <br>• Same‑session leakage risk: the candidate’s event_clock rules use “next regular trading‑session boundary” but the source data may contain events on the same day as the observation, potentially contaminating the return window. <br>• Q129 release verification only checks file size, SHA‑256, and column presence; it does **not** confirm that the `contract_id` values are unique, that implied‑volatility columns exist, or that the underlying‑symbol mapping matches the contract’s “broad source” claim. <br>• The Q219 breadth‑gate script flags the presence of non‑SPY/QQQ/IWM symbols but does not confirm that those symbols are actually present in the downloaded assets or that the alt‑store (piekstra) and CBOE archive contain the same set of options. <br>• Option contract/calendar roll logic is not exercised in the scripts; no check that expirations align with trading days or that roll‑over dates are correctly handled. <br>• Implied‑volatility fields are absent from the required‑column set; if the candidate relies on IV, the source data may be incomplete. <br>• Event‑window definitions for Q194/Q195 are not linked to the Q219 data; no cross‑validation that the wedge truly adds orthogonal information beyond the filing change or options‑only state. |\n| **Counter‑arguments** | • The contract’s “observation_date_field” is `date`; if the dataset’s `date` column is indeed the 4:00 PM ET snapshot, the semantics may be satisfied, but this is unverified. <br>• The breadth‑gate script’s `piekstra_repo_http_200` flag only checks HTTP 200; it does not confirm that the repo actually hosts the expected assets. <br>• The Q129 automation script’s `expected_columns_present` flag passes even if the dataset contains duplicate or malformed rows; structural validity does not guarantee semantic correctness. |\n| **Minimal Deterministic Falsifiers** | 1. **SEC Acceptance Timestamp Test** – Download the raw EDGAR header for a sample filing, parse the `<ACCEPTANCE-DATE>` tag, and compare to the `<FILING-DATE>` tag; flag any discrepancy > 1 day. <br>2. **Option Date Semantics Test** – For each asset, compute the difference between the `date` field and the actual 4:00 PM ET UTC timestamp of the day; assert that the difference ≤ 30 min. <br>3. **Same‑Session Leakage Test** – Generate a synthetic event on the same calendar day as an observation; run the return‑window logic and confirm that the event does not influence the same‑day return. <br>4. **Broad‑Source Verification** – Pull the list of underlying symbols from the Q129 release, cross‑check against the alt‑store and CBOE archive; assert that every symbol in the release appears in at least one of the other sources. <br>5. **Implied‑Volatility Presence Test** – Query the dataset for any column names containing “iv” or “implied_vol”; if none exist, flag the candidate as missing IV. <br>6. **Roll‑Over Alignment Test** – For each expiration date, verify that the nearest trading day is the same day or the next business day; flag any expiration that falls on a non‑trading day. <br>7. **Cross‑Market Wedge Orthogonality Test** – Construct a simple linear model with only filing‑change features and another with only options‑only features; compare R²; if the wedge adds > 5 % incremental R², the wedge is non‑orthogonal. |\n| **Missing Artifacts** | • Immutable snapshot of the SEC filing header (including `<ACCEPTANCE-DATE>`). <br>• Explicit mapping of the dataset’s `date` field to the 4:00 PM ET snapshot timestamp. <br>• List of all underlying symbols present in the Q129 release and their corresponding assets in the alt‑store and CBOE archive. <br>• Documentation of implied‑volatility columns (if any) and their source. <br>• Calendar of trading days used for option roll‑over logic. <br>• Formal definition of the event‑window for Q219 (start, end, any lag). |\n| **Concrete Next Actions** | 1. **SEC Header Validation** – Pull a representative set of filings, parse acceptance dates, and produce a report of any date mismatches. <br>2. **Dataset Timestamp Audit** – Write a script that reads the `date` column, converts it to UTC 4:00 PM ET, and checks for outliers. <br>3. **Same‑Session Leakage Check** – Run the return‑window logic on a synthetic dataset with same‑day events and confirm no leakage. <br>4. **Broad‑Source Cross‑Check** – Clone the alt‑store repo, list all option files, and compare symbol sets with the Q129 release. <br>5. **Implied‑Vol Presence Scan** – Scan all parquet files for IV columns; if missing, flag the candidate. <br>6. **Roll‑Over Calendar Validation** – Use `exchange_calendars` to confirm that each expiration date aligns with a trading day. <br>7. **Orthogonality Analysis** – Run the wedge model and compute incremental explanatory power relative to filing‑change and options‑only baselines. |\n| **Uncertainty** | • It is unclear whether the SEC acceptance timestamp is consistently available across all filings; some may omit it. <br>• The Q129 contract’s “broad source” claim may be overstated if the alt‑store or CBOE archive do not contain the full set of symbols. <br>• The dataset may lack implied‑volatility fields, which would invalidate any IV‑based logic. <br>• The event‑window definitions for Q194/Q195 are not formally linked to Q219; the wedge may inadvertently duplicate information from the filing change. |\n\n---",
+  "stderr": "",
   "command_binary": "https-groq",
   "api_model": "openai/gpt-oss-20b",
-  "response_id": null,
-  "usage": null,
-  "quota_block": {
-    "schema_version": 1,
-    "provider": "groq_free",
-    "blocked_at_utc": "2026-12-09T03:37:17.401591Z",
-    "blocked_until_utc": "2026-12-09T04:37:17.401591Z",
-    "reset_seconds": 3600,
-    "reason": "RESOURCE_EXHAUSTED",
-    "raw_error": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5235, Requested 5635. Please try again in 21.525s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
+  "response_id": "chatcmpl-17516ae9-fbd0-40de-9939-85ad5e61f870",
+  "usage": {
+    "queue_time": 0.17178882,
+    "prompt_tokens": 5381,
+    "prompt_time": 0.31789386,
+    "completion_tokens": 2400,
+    "completion_time": 2.455089405,
+    "total_tokens": 7781,
+    "total_time": 2.772983265,
+    "completion_tokens_details": {
+      "reasoning_tokens": 986
+    }
   }
 }\n
