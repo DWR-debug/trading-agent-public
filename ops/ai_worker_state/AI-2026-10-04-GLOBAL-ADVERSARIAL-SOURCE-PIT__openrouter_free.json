@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "18d8d23cf1400ed1b7061a831bf4c979cb4f275c927689acde28afd448ae2b43",
   "context_fingerprint": "21b09ed5e0acf42b25403dd2963bcae798ddd104089622bbf9e10f9b62a084d2",
-  "observed_at_utc": "2026-12-10T03:39:34.707807Z",
+  "observed_at_utc": "2026-12-10T23:31:28.653534Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,11 +42,35 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "FAILED_PROVIDER",
-  "returncode": null,
-  "duration_seconds": 104.871,
-  "stdout": "",
-  "stderr": "OpenRouterFreeError: OpenRouter response contains no textual content.",
+  "status": "SUCCESS",
+  "returncode": 0,
+  "duration_seconds": 15.85,
+  "stdout": "# AI-2026-10-04-GLOBAL-ADVERSARIAL-SOURCE-PIT — Adversarial Worker Handoff\n\n**Status:** Worker material only. Not scientific evidence, not validation, not promotion.\n**Invariants:** `PAPER_ONLY=True; LIVE_TRADING_ENABLED=False; ORDERS_ENABLED=False; AUTOMATIC_PROMOTION=False`\n**Scope attacked:** Q202 information absence, Q203 financing transmission, Q204 public-information latency, Q205 NLRB labor-representation certification (discovery-only, quarantined), with Q194-Q201 standard applied. No returns, holdouts, assets, parameters, thresholds, or horizons inspected or selected.\n\n## Findings\n\n**1. Live-probe readiness is still structurally upgradeable to false durability.**\n`source_readiness_snapshot_guard.py:classify()` returns `DURABLE_HISTORICAL_BOUND` if any of `snapshot_sha256`, `dated_snapshot`, etc. is merely truthy at top level or under `archive_contract`. It does not verify the hash matches a file, the snapshot date covers the event period, coverage is complete, or the artifact is immutable. A string `\"x\"` would pass the supplied logic. Current endpoint reachability, documentation, HTTP markers, and current hashes therefore remain provisional telemetry, exactly as in the Grok Q194-Q201 finding — the guard labels them, but does not cryptographically bind them.\n\n**2. Retrospective readiness drift is not excluded.**\nIf an endpoint backfills history, revises schemas, or re-dates records today, a present-day probe cannot prove the record was publicly observable at the historical event time. This attacks Q202-Q204 directly: absence, financing, and latency all depend on *when* information was observable, not whether it is retrievable now. The supplied `CURRENT_STATUS.md` SEC example — bulk 13F `FILING_DATE` differing by 1-3 days from EDGAR header `<FILING-DATE>` in 4/4 samples — is a concrete in-repo warning that a single authoritative date cannot be assumed across publications.\n\n**3. Three clocks are conflated in the specs supplied.**\nOccurrence time, publication/dissemination time, and researcher observation/ingestion time must be separate fields. Q194's own falsifier — replace public-observation time with occurrence time and require inference to change — has not been shown, in supplied context, to be implemented in candidate-specific compilers for Q202-Q205. For Q204 latency, latency computed from a current API retrieval timestamp is not historical latency at all.\n\n**4. Revision lineage is the missing core, not a detail.**\n- Q202 absence: a late filing, amendment, withdrawal, or delisting notice retroactively destroys an \"absence\" classification. Absence requires a frozen expected-disclosure calendar vintage.\n- Q203 financing: amended/withdrawn registrations and prospectus supplements supersede the original financing record.\n- Q205 NLRB: petition → election → certification → objections/rerun → decertification are distinct states; amended, withdrawn, and dismissed petitions must not be silently dropped or backdated.\n- Q198 is correctly gated on correction/withdrawal lineage; applying a weaker standard to Q202-Q205 is inconsistent.\n\n**5. Frozen mappings are asserted, not evidenced.**\nShared contract requires pre-event frozen issuer/entity mapping. Supplied context shows no vintage-dated mapping artifacts for: expected-filer →",
+  "stderr": "",
   "command_binary": "https-openrouter",
-  "api_model": "openrouter/free"
+  "api_model": "openrouter/free",
+  "response_id": "gen-1796945488-ZA7lY0B6dTZjJlKxnUxk",
+  "usage": {
+    "prompt_tokens": 5052,
+    "completion_tokens": 3200,
+    "total_tokens": 8252,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2497,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
 }
