@@ -7,21 +7,27 @@
       "urls": [
         "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files"
       ],
-      "probe_classification": "REACHABLE_MARKER_MISMATCH",
-      "reachable": true,
+      "probe_classification": "RUNNER_ACCESS_BLOCKED",
+      "reachable": false,
       "missing_markers": [
-        "NDA Number"
+        "Orange Book Data Files",
+        "Applicant",
+        "NDA Number",
+        "Therapeutic Equivalence"
       ],
       "attempts": [
         {
           "url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
-          "http_status": 200,
+          "http_status": 401,
           "missing_markers": [
-            "NDA Number"
+            "Orange Book Data Files",
+            "Applicant",
+            "NDA Number",
+            "Therapeutic Equivalence"
           ]
         }
       ],
-      "content_sha256": "7cb9e05793aa63e4c17ad378cedb95d2012a587f85571c5fd1c560847e3d4128",
+      "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "scientific_boundary": false
     },
     "FDA_SHORTAGES": {
@@ -39,7 +45,7 @@
       "attempts": [
         {
           "url": "https://www.fda.gov/drugs/drug-shortages",
-          "http_status": 404,
+          "http_status": 401,
           "missing_markers": [
             "Drug Shortages",
             "Current and Resolved",
@@ -87,7 +93,7 @@
           "missing_markers": []
         }
       ],
-      "content_sha256": "f90b32008fcb31286c814c5fbb46eafb92c6925ab801d457bc001d110b417e12",
+      "content_sha256": "342c77b9b9216cf2b0c927ec9f6da6d86a9225c061ec8353b00efe3461f14f08",
       "scientific_boundary": false
     },
     "USPTO_PATENT": {
@@ -161,5 +167,5 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "receipt_fingerprint": "b46cba858c0f0e979d930f418fae2fbf434a0d861846d7357743d878b8acb739"
+  "receipt_fingerprint": "4ec3c7bd77812112483343f9c3984d96d4353a1f0ccb4a08e272b271982a3db1"
 }
