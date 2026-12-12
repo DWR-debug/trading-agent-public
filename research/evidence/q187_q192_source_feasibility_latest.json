@@ -23,7 +23,7 @@
         }
       ],
       "clock_contract": "Award action date is distinct from the time the transaction record becomes publicly retrievable. Formal PIT must prove a public boundary or conservatively shift use to the next eligible session.",
-      "content_sha256": "c9d3f29408a8afd573efd836d77ef6c690c24d707e2c9b033e79576d3a4ea3a5",
+      "content_sha256": "6a686b101f0e2ccb2f6e260173fdce41317a6073fd59c7b242720395794366ad",
       "transaction_probe": {
         "url": "https://api.usaspending.gov/api/v2/search/spending_by_transaction/",
         "http_status": 200,
@@ -45,31 +45,43 @@
         "https://www.fda.gov/drugs/drug-safety-and-availability/drug-safety-related-labeling-changes-srlc-database-overview-updates-safety-information-fda-approved"
       ],
       "http_statuses": [
-        200,
-        200
+        401,
+        401
       ],
-      "reachable": true,
-      "all_urls_reachable": true,
-      "required_markers_present": true,
-      "probe_classification": "PASS",
-      "missing_markers": [],
+      "reachable": false,
+      "all_urls_reachable": false,
+      "required_markers_present": false,
+      "probe_classification": "RUNNER_ACCESS_BLOCKED",
+      "missing_markers": [
+        "Drug Safety-related Labeling Changes",
+        "January 2016",
+        "Search Labeling by Drug Name",
+        "Search Labeling by Date Range"
+      ],
       "attempts": [
         {
           "url": "https://www.fda.gov/safety/medical-product-safety-information/drug-safety-related-labeling-changes",
-          "http_status": 200,
+          "http_status": 401,
           "missing_markers": [
+            "Drug Safety-related Labeling Changes",
+            "January 2016",
             "Search Labeling by Drug Name",
             "Search Labeling by Date Range"
           ]
         },
         {
           "url": "https://www.fda.gov/drugs/drug-safety-and-availability/drug-safety-related-labeling-changes-srlc-database-overview-updates-safety-information-fda-approved",
-          "http_status": 200,
-          "missing_markers": []
+          "http_status": 401,
+          "missing_markers": [
+            "Drug Safety-related Labeling Changes",
+            "January 2016",
+            "Search Labeling by Drug Name",
+            "Search Labeling by Date Range"
+          ]
         }
       ],
       "clock_contract": "Supplement/date/update fields describe the labeling event and database state separately. Exact first-public observation and later corrections must be reconstructed before same-day use.",
-      "content_sha256": "4930035a47f8e6155b33a57ca31587c9693fc8e82dec943958517ed213c27755"
+      "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "CPSC_RECALLS": {
       "urls": [
@@ -132,7 +144,7 @@
         }
       ],
       "clock_contract": "Facility/event dates are not interchangeable with the public ECHO refresh/extraction boundary. Historical PIT must use the documented refresh clock and prevent later refreshes from rewriting the prefix.",
-      "content_sha256": "f1f98b5f6466c864c526537ad1ecc2e65efcdab5013a33a957e283d231f3c469"
+      "content_sha256": "812a78846caec0fbf221c3ede06d1cf1d77f8e5c206e990de23f440bd41fd0aa"
     },
     "USPTO_PATENT": {
       "urls": [
@@ -164,7 +176,7 @@
         }
       ],
       "clock_contract": "Patent issue/publication date is distinct from later bulk-data refreshes. For Q191 the science-publication boundary must be separately proven and same-day ambiguous ordering must be excluded.",
-      "content_sha256": "039ea4b1efbb8eab9c4392ad9355e97278b1aab7dcb664bca9bfb034ad558ea9"
+      "content_sha256": "0bc5d32f7b3918baa3a092dad6f0f18f3051aae309a04d73b025cc5cbf39f1b9"
     },
     "CROSSREF": {
       "urls": [
@@ -186,7 +198,7 @@
         }
       ],
       "clock_contract": "Crossref deposit/publication metadata is not automatically an exact public-dissemination timestamp; historical stage ordering must be proven.",
-      "content_sha256": "f035b8c3d4f3972d311022755a12976f52e711a737286a18c8b3f3a6fc725ec5"
+      "content_sha256": "27a8522670072589679add7df1b83cb38556cf3dc25e31c24b4ee1093a71882c"
     },
     "FDA_SHORTAGES": {
       "urls": [
@@ -196,28 +208,34 @@
         "https://api.fda.gov/drug/shortages.json?limit=1"
       ],
       "http_statuses": [
-        200,
-        200,
+        401,
+        401,
         200,
         200
       ],
       "reachable": true,
-      "all_urls_reachable": true,
-      "required_markers_present": true,
-      "probe_classification": "PASS",
-      "missing_markers": [],
+      "all_urls_reachable": false,
+      "required_markers_present": false,
+      "probe_classification": "REACHABLE_MARKER_MISMATCH",
+      "missing_markers": [
+        "updated daily"
+      ],
       "attempts": [
         {
           "url": "https://www.fda.gov/drug-shortages",
-          "http_status": 200,
+          "http_status": 401,
           "missing_markers": [
+            "Drug Shortages",
             "updated daily"
           ]
         },
         {
           "url": "https://www.fda.gov/drugs/drug-shortages/frequently-asked-questions-about-drug-shortages",
-          "http_status": 200,
-          "missing_markers": []
+          "http_status": 401,
+          "missing_markers": [
+            "Drug Shortages",
+            "updated daily"
+          ]
         },
         {
           "url": "https://open.fda.gov/data/drugshortages/",
@@ -236,7 +254,7 @@
         }
       ],
       "clock_contract": "Shortage start/resolution dates are distinct from first public observation. Historical daily-list state must be reconstructed without allowing current records to overwrite earlier prefixes.",
-      "content_sha256": "e1dc9b412ef3955bd6038216f9dd3dee3950b0cf1f94d0e7a2c7f84b74656f8b"
+      "content_sha256": "cd89cf97cd28a5b961de198397887adc05bbfe5692d9cd9d7c909f148dfc5b9f"
     }
   },
   "candidate_results": [
@@ -249,7 +267,7 @@
     },
     {
       "candidate_id": "Q188",
-      "status": "SOURCE_PROBES_PASSED",
+      "status": "BLOCKED_SOURCE_PROBE",
       "source_ids": [
         "FDA_SRLC"
       ]
@@ -278,7 +296,7 @@
     },
     {
       "candidate_id": "Q192",
-      "status": "SOURCE_PROBES_PASSED",
+      "status": "BLOCKED_SOURCE_PROBE",
       "source_ids": [
         "FDA_SHORTAGES"
       ]
@@ -309,5 +327,5 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "receipt_fingerprint": "6dc6603b7cbb2ddf3a3396fee6df4a9a4b98aa3221707bea6dcbe24cfe9c2a04"
+  "receipt_fingerprint": "32d72a983a51f52e7a86ab979eb87c69826295f781f64ba642498961c3b1d38e"
 }
