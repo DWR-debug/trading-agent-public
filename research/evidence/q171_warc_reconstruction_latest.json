@@ -1,34 +1,66 @@
 {
-  "coverage_receipt_fingerprint": "f583cbf8bac72d0a6e762c0de240d7841ff8e04611a2a66c4ff43192cb02e8a8",
-  "receipt_fingerprint": "f48cc6e52331b0b80f1a410a3547f0e15b42d709f282f759cd4459dd6cf32097",
+  "coverage_receipt_fingerprint": "58543258b2c2a28463aabca9504221fc73235080780f9700d7d1051874047633",
+  "receipt_fingerprint": "700365d5d3c87c74ab2df8eb717570663ee5d0044bc760d8af2ed735b27a56ea",
   "results": {
     "AMP": {
       "error": "HTTP Error 503: Service Unavailable",
-      "error_body_excerpt": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>SlowDown</Code><Message>Please reduce your request rate.</Message><RequestId>EHB9E4H8ZPWR5BD9</RequestId><HostId>QYJ6ShReDN7gtshs7k8+Dpzer3ccCwCwD2zXWYA4HeHEEQ9dld6OaJ2BYimn8/oHjB5DgqUtqQ3gRYujuLs4fT/XK9DSRpkW</HostId></Error>",
+      "error_body_excerpt": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>SlowDown</Code><Message>Please reduce your request rate.</Message><RequestId>NJ7BQS0AVJVHVHYD</RequestId><HostId>wFdJjabRd3qolOVLnVCbPJvF+LnKXMffdkP67WKTBysaMsZtYdOaV3yaDBQt7qxKd7in2o41bV3sVPFkrR/bcU6IXacj+/4P</HostId></Error>",
       "error_type": "HTTPError",
       "http_status": 503,
       "status": "INFRA_ACCESS_BLOCKED",
       "symbol": "AMP"
     },
     "DVN": {
-      "error": "HTTP Error 503: Service Unavailable",
-      "error_body_excerpt": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>SlowDown</Code><Message>Please reduce your request rate.</Message><RequestId>EHB96M2J7Z9QQ4Q5</RequestId><HostId>app1VpA0mJgdFHDF69iAwlVzK3yJp8ryxJ5HLgPO/prrvjUrXbijLe070Ih8UHrUPe/6QnM0Vq+USCZPS8UKF0nEECkDy8OV</HostId></Error>",
-      "error_type": "HTTPError",
-      "http_status": 503,
-      "status": "INFRA_ACCESS_BLOCKED",
-      "symbol": "DVN"
+      "checks": {
+        "http_content_length_boundary_exact": true,
+        "http_status_line_present": true,
+        "payload_digest_matches_index": true,
+        "payload_digest_matches_warc_header": true,
+        "target_matches_index_url": true,
+        "target_uri_present": true,
+        "warc_date_present": true,
+        "warc_payload_digest_present": true,
+        "warc_version_present": true
+      },
+      "compressed_sha256": "0666caa1ad605f9438373803712bf10d8077fe27468498676ea7a6ca945d04fc",
+      "http_status_line": "HTTP/1.1 200 ",
+      "index_digest": "ZTMO27KYGV3TYDUZ7A4UJKYJBSTDETPQ",
+      "indexed_timestamp": "20250324003644",
+      "payload_bytes": 58603,
+      "payload_sha1_base32": "ZTMO27KYGV3TYDUZ7A4UJKYJBSTDETPQ",
+      "status": "WARC_RECONSTRUCTED",
+      "symbol": "DVN",
+      "target_uri": "https://investors.devonenergy.com/investors/default.aspx",
+      "warc_date": "2025-03-24T00:36:44Z",
+      "warc_record_sha256": "66bcd13b59a4f7ebfccab927ec03c2398117c6bdee4344e791e2fdf37b205221"
     },
     "SPGI": {
-      "error": "HTTP Error 503: Service Unavailable",
-      "error_body_excerpt": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>SlowDown</Code><Message>Please reduce your request rate.</Message><RequestId>EHB6CVMGDANEGCPV</RequestId><HostId>oViHEV9o02Kg2Rl6DVTosliuo27tbpZ+hohRVGGIbn3YZizQVOK98V9ysk9CfYAlaDsvfv5Y/KHMs9OkDsOpJ4Eh6p/u3BGf</HostId></Error>",
-      "error_type": "HTTPError",
-      "http_status": 503,
-      "status": "INFRA_ACCESS_BLOCKED",
-      "symbol": "SPGI"
+      "checks": {
+        "http_content_length_boundary_exact": true,
+        "http_status_line_present": true,
+        "payload_digest_matches_index": true,
+        "payload_digest_matches_warc_header": true,
+        "target_matches_index_url": true,
+        "target_uri_present": true,
+        "warc_date_present": true,
+        "warc_payload_digest_present": true,
+        "warc_version_present": true
+      },
+      "compressed_sha256": "0f2fc040dd995e553845cf4c856ae0659a6b14b5293880ff7b79133021bedc35",
+      "http_status_line": "HTTP/1.1 200 ",
+      "index_digest": "XEU4QWNIXXFKQCMSMCYA2PBOTEVSEVEI",
+      "indexed_timestamp": "20250317151929",
+      "payload_bytes": 115477,
+      "payload_sha1_base32": "XEU4QWNIXXFKQCMSMCYA2PBOTEVSEVEI",
+      "status": "WARC_RECONSTRUCTED",
+      "symbol": "SPGI",
+      "target_uri": "https://investor.spglobal.com/ir-home/default.aspx",
+      "warc_date": "2025-03-17T15:19:29Z",
+      "warc_record_sha256": "167eae7a182c167b91c6d0914cce02e08fa354226df7bb6ca80c7290274e3b0c"
     },
     "VLO": {
       "error": "HTTP Error 503: Service Unavailable",
-      "error_body_excerpt": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>SlowDown</Code><Message>Please reduce your request rate.</Message><RequestId>EHB3QMGDV5HYK6YG</RequestId><HostId>beN1xLXdJj4/ttfnEg7UrVapPtcwDZ0jMZI+kh60ZRgWGSZLJ4/4vQ6OJWUvyEzxfAazjR4jq1Hl+TjFKWKGz3Q6PV2Hpo7p</HostId></Error>",
+      "error_body_excerpt": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>SlowDown</Code><Message>Please reduce your request rate.</Message><RequestId>NJ71CHN0DZCW6Y60</RequestId><HostId>EbMq9/HiCVzT1qFPs40FvbLe3td3RYV89e7cnp/W4qu8qCYqzLj3P0ped8SCBrr3VIaFw0DXERo=</HostId></Error>",
       "error_type": "HTTPError",
       "http_status": 503,
       "status": "INFRA_ACCESS_BLOCKED",
@@ -55,12 +87,12 @@
     "threshold_search": false,
     "variant_search": false
   },
-  "source_commit": "160dd4baff6679b83bc98b7e93928ad43ba2b3d5",
+  "source_commit": "bc2de0df6bef28fcacac393ee9fffba3e501f7da",
   "summary": {
-    "blocked": 4,
+    "blocked": 2,
     "capture_candidates": 4,
-    "infra_blocked": 4,
-    "warc_reconstructed": 0
+    "infra_blocked": 2,
+    "warc_reconstructed": 2
   },
   "task_id": "Q-2026-10-03-Q171-WARC-RECONSTRUCTION"
 }
