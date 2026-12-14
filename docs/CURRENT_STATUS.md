@@ -1,10 +1,10 @@
 # Trading Agent — Current Operational Status
 
-**Current operational snapshot:** `676b0f17a3ba3380de65c77a6e794b8d96445f7b`
+**Current operational snapshot:** `32f131e5f5509755ac38a006826782aa060a4a33`
 
 > **BINDING PROJECT STATUTES:** `docs/TRADING_AGENT_PROJECT_STATUTES.md` — **Es darf keine künstliche Arbeit erzeugt werden. Es darf ausschließlich wertvolle und hilfreiche Rechenarbeit ausgeführt werden. Und das so viel wie möglich, kontinuierlich. Wir müssen immer besser werden.**
 
-**Generated (UTC):** `2026-12-13T23:13:39.717315+00:00`
+**Generated (UTC):** `2026-12-14T10:46:19.632684+00:00`
 
 **Repository:** `DWR-debug/trading-agent-public`
 
@@ -176,7 +176,7 @@ This checkpoint preserves what was known at that time. It is historical context,
 ### Q169 R4 Independent NOAA Reproduction
 
 - Independent reproduction status: **Q169_R4_INDEPENDENT_REPRODUCTION_COMPLETED**.
-- Persistent receipt fingerprint: `3a239b5ed74acd6bc0f93d6e870548dd0aeb1b1f532ccb877a3bccb51a8c7c14`.
+- Persistent receipt fingerprint: `6bccc06ef83c728122dc7f5a49a7a3bd78fa173e1e37df7c5aebb6dfecea91c2`.
 - All fixed R3 archive samples reproduced = **True**.
 - Candidate-specific exposure map frozen = **False**; revision lineage reconstructed = **False**.
 - This strengthens NOAA source/archive provenance only; candidate PIT validation and performance remain closed.
