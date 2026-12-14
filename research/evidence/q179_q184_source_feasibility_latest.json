@@ -35,7 +35,7 @@
         }
       ],
       "clock_contract": "Recall publication date is distinct from the underlying safety-issue report date.",
-      "content_sha256": "fca76f8a95748911e8277a1f11a4f900d692e8a47cf2fcaa627b4884d303d870"
+      "content_sha256": "6e6fd4e06b3307043479cb98d5b0732d6c038ce79edf79f316ee371f9ece646b"
     },
     "OSHA_DATA": {
       "url": "https://catalog.data.gov/dataset/dol-enforcement-data-inspection",
@@ -52,7 +52,7 @@
         }
       ],
       "clock_contract": "The DOL public catalog establishes the dataset boundary; inspection/opening and later catalog refresh times remain distinct.",
-      "content_sha256": "4af707d75d16e4110dd6ec6320a71d5b6b486ed27c0d58a0e82ceb0be840a9d1"
+      "content_sha256": "3f6c6fb5aca853915996f83a5bbbece44c088eb8b92660c5e39bcb2f2cd76158"
     },
     "FERC_ELIBRARY": {
       "url": "https://ferc.gov/what-elibrary",
@@ -86,7 +86,7 @@
         }
       ],
       "clock_contract": "Issued/received document records are distinct from later corrections and underlying event dates.",
-      "content_sha256": "cb54ef31e554f6d01ecb010770801a41d5852bd4ed863dc289824638686c4d02"
+      "content_sha256": "b7b6a3b1ec3ef1587d7896d112cfebdcf689edc0c6ff59f502b8e64b11b1c0a3"
     },
     "NTSB_CAROL": {
       "url": "https://www.ntsb.gov/safety/data/pages/data_stats.aspx",
@@ -103,32 +103,24 @@
         }
       ],
       "clock_contract": "Investigation event and publication times remain distinct.",
-      "content_sha256": "386a7fdce0bdc07bd98f8f9ad86134a88bb911b7f0feb6834af1feac50cdfb93"
+      "content_sha256": "5de0aa6e906095b903e345da4ab6229a9d3235499c211899ffb189e1bb99a4db"
     },
     "FCC_ULS": {
       "url": "https://opendata.fcc.gov/Wireless/FCC-Universal-Licensing-System-ULS-/x28i-i4z4",
-      "http_status": 599,
-      "reachable": false,
-      "required_markers_present": false,
-      "probe_classification": "UNREACHABLE",
-      "missing_markers": [
-        "daily transaction files",
-        "weekly transaction files",
-        "Public Domain"
-      ],
+      "http_status": 200,
+      "reachable": true,
+      "required_markers_present": true,
+      "probe_classification": "PASS",
+      "missing_markers": [],
       "attempts": [
         {
           "url": "https://opendata.fcc.gov/Wireless/FCC-Universal-Licensing-System-ULS-/x28i-i4z4",
-          "http_status": 599,
-          "missing_markers": [
-            "daily transaction files",
-            "weekly transaction files",
-            "Public Domain"
-          ]
+          "http_status": 200,
+          "missing_markers": []
         }
       ],
       "clock_contract": "Transaction identity/date is distinct from daily/weekly dissemination files.",
-      "content_sha256": "ae937890d6d00855f1c807476a9f8ee14b64f9f0c7fbaf49585536ba7eccd0fc"
+      "content_sha256": "ade35656664bb359b4a916b8b43776d41b89cbf1ee62c57457829e83014a74f4"
     }
   },
   "candidate_results": [
@@ -169,7 +161,7 @@
     },
     {
       "candidate_id": "Q184",
-      "status": "BLOCKED_SOURCE_PROBE",
+      "status": "SOURCE_PROBES_PASSED",
       "source_ids": [
         "FCC_ULS"
       ]
@@ -199,5 +191,5 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "receipt_fingerprint": "44b7e246c233f474680c291f3e08e4b64ae8ab66ee7845f40db750f360919006"
+  "receipt_fingerprint": "116985c8797ca72c3dfd0f0857663b667718b814448d12ddb0e222b11933ca78"
 }
