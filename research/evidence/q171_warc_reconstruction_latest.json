@@ -1,16 +1,8 @@
 {
-  "coverage_receipt_fingerprint": "58543258b2c2a28463aabca9504221fc73235080780f9700d7d1051874047633",
-  "receipt_fingerprint": "700365d5d3c87c74ab2df8eb717570663ee5d0044bc760d8af2ed735b27a56ea",
+  "coverage_receipt_fingerprint": "3ecbe4ae6099f78a47bb60e0d9c717db7a2e049c772b4b4b84959322ef8de3a7",
+  "receipt_fingerprint": "f90b89647356c1506329214ab558b1cacc31e7974e5e053c44386b2597ea1aff",
   "results": {
     "AMP": {
-      "error": "HTTP Error 503: Service Unavailable",
-      "error_body_excerpt": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>SlowDown</Code><Message>Please reduce your request rate.</Message><RequestId>NJ7BQS0AVJVHVHYD</RequestId><HostId>wFdJjabRd3qolOVLnVCbPJvF+LnKXMffdkP67WKTBysaMsZtYdOaV3yaDBQt7qxKd7in2o41bV3sVPFkrR/bcU6IXacj+/4P</HostId></Error>",
-      "error_type": "HTTPError",
-      "http_status": 503,
-      "status": "INFRA_ACCESS_BLOCKED",
-      "symbol": "AMP"
-    },
-    "DVN": {
       "checks": {
         "http_content_length_boundary_exact": true,
         "http_status_line_present": true,
@@ -22,17 +14,25 @@
         "warc_payload_digest_present": true,
         "warc_version_present": true
       },
-      "compressed_sha256": "0666caa1ad605f9438373803712bf10d8077fe27468498676ea7a6ca945d04fc",
+      "compressed_sha256": "db3f474fe8b144711865c752dc6eaf84497ce0fd96e15f9535bcd4b5d67358f9",
       "http_status_line": "HTTP/1.1 200 ",
-      "index_digest": "ZTMO27KYGV3TYDUZ7A4UJKYJBSTDETPQ",
-      "indexed_timestamp": "20250324003644",
-      "payload_bytes": 58603,
-      "payload_sha1_base32": "ZTMO27KYGV3TYDUZ7A4UJKYJBSTDETPQ",
+      "index_digest": "V4DXCUHNM6PRXEWVGONTVORWSDCWCZVJ",
+      "indexed_timestamp": "20250911183341",
+      "payload_bytes": 201245,
+      "payload_sha1_base32": "V4DXCUHNM6PRXEWVGONTVORWSDCWCZVJ",
       "status": "WARC_RECONSTRUCTED",
-      "symbol": "DVN",
-      "target_uri": "https://investors.devonenergy.com/investors/default.aspx",
-      "warc_date": "2025-03-24T00:36:44Z",
-      "warc_record_sha256": "66bcd13b59a4f7ebfccab927ec03c2398117c6bdee4344e791e2fdf37b205221"
+      "symbol": "AMP",
+      "target_uri": "https://ir.ameriprise.com/overview/default.aspx",
+      "warc_date": "2025-09-11T18:33:41Z",
+      "warc_record_sha256": "a063d401c1f9fd58bd9c89715bf5dc1e48241158f995f90b5dcac6eaa3b884c1"
+    },
+    "DVN": {
+      "error": "HTTP Error 503: Service Unavailable",
+      "error_body_excerpt": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>SlowDown</Code><Message>Please reduce your request rate.</Message><RequestId>G1EZ49317PXKKWQA</RequestId><HostId>mO09Jr6DkqY4v1+cU4HUxyFji9V2Tf9TQ0Ms25je4+ymUUmLEKdjQ6MAm3tHbUHtl/w3XXHCp8yuoRyNr+tZnJVucksotEmV</HostId></Error>",
+      "error_type": "HTTPError",
+      "http_status": 503,
+      "status": "INFRA_ACCESS_BLOCKED",
+      "symbol": "DVN"
     },
     "SPGI": {
       "checks": {
@@ -59,12 +59,28 @@
       "warc_record_sha256": "167eae7a182c167b91c6d0914cce02e08fa354226df7bb6ca80c7290274e3b0c"
     },
     "VLO": {
-      "error": "HTTP Error 503: Service Unavailable",
-      "error_body_excerpt": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>SlowDown</Code><Message>Please reduce your request rate.</Message><RequestId>NJ71CHN0DZCW6Y60</RequestId><HostId>EbMq9/HiCVzT1qFPs40FvbLe3td3RYV89e7cnp/W4qu8qCYqzLj3P0ped8SCBrr3VIaFw0DXERo=</HostId></Error>",
-      "error_type": "HTTPError",
-      "http_status": 503,
-      "status": "INFRA_ACCESS_BLOCKED",
-      "symbol": "VLO"
+      "checks": {
+        "http_content_length_boundary_exact": true,
+        "http_status_line_present": true,
+        "payload_digest_matches_index": true,
+        "payload_digest_matches_warc_header": true,
+        "target_matches_index_url": true,
+        "target_uri_present": true,
+        "warc_date_present": true,
+        "warc_payload_digest_present": true,
+        "warc_version_present": true
+      },
+      "compressed_sha256": "8daf2b3d6f59a3163c92f67a3c3e6ebf1653adff6db4ab0e9c5bc9711c405079",
+      "http_status_line": "HTTP/1.1 200 ",
+      "index_digest": "VCKNIUQYDEXBJMG5C7DKEH2SDZW5JLRR",
+      "indexed_timestamp": "20251206185626",
+      "payload_bytes": 78609,
+      "payload_sha1_base32": "VCKNIUQYDEXBJMG5C7DKEH2SDZW5JLRR",
+      "status": "WARC_RECONSTRUCTED",
+      "symbol": "VLO",
+      "target_uri": "https://investorvalero.com/home/default.aspx",
+      "warc_date": "2025-12-06T18:56:26Z",
+      "warc_record_sha256": "d7a1412b247ef8898a9510385a1daf5ae3b16b5de1352c147702311621d19c8f"
     }
   },
   "safety": {
@@ -87,12 +103,12 @@
     "threshold_search": false,
     "variant_search": false
   },
-  "source_commit": "bc2de0df6bef28fcacac393ee9fffba3e501f7da",
+  "source_commit": "c5ab257e4ff817623d1a080d68a460e912ff6295",
   "summary": {
-    "blocked": 2,
+    "blocked": 1,
     "capture_candidates": 4,
-    "infra_blocked": 2,
-    "warc_reconstructed": 2
+    "infra_blocked": 1,
+    "warc_reconstructed": 3
   },
   "task_id": "Q-2026-10-03-Q171-WARC-RECONSTRUCTION"
 }
