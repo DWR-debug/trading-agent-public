@@ -1,6 +1,6 @@
 {
-  "coverage_receipt_fingerprint": "3ecbe4ae6099f78a47bb60e0d9c717db7a2e049c772b4b4b84959322ef8de3a7",
-  "receipt_fingerprint": "f90b89647356c1506329214ab558b1cacc31e7974e5e053c44386b2597ea1aff",
+  "coverage_receipt_fingerprint": "74482dfeff3e9e0a95715902c5007fb9e84c8ed9d2119f9ba8246856381e1a28",
+  "receipt_fingerprint": "cbaf8d2077f9efc9b4a02b64f3cfb90bd38a3352a02945db4544bb52d1100b05",
   "results": {
     "AMP": {
       "checks": {
@@ -27,14 +27,6 @@
       "warc_record_sha256": "a063d401c1f9fd58bd9c89715bf5dc1e48241158f995f90b5dcac6eaa3b884c1"
     },
     "DVN": {
-      "error": "HTTP Error 503: Service Unavailable",
-      "error_body_excerpt": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>SlowDown</Code><Message>Please reduce your request rate.</Message><RequestId>G1EZ49317PXKKWQA</RequestId><HostId>mO09Jr6DkqY4v1+cU4HUxyFji9V2Tf9TQ0Ms25je4+ymUUmLEKdjQ6MAm3tHbUHtl/w3XXHCp8yuoRyNr+tZnJVucksotEmV</HostId></Error>",
-      "error_type": "HTTPError",
-      "http_status": 503,
-      "status": "INFRA_ACCESS_BLOCKED",
-      "symbol": "DVN"
-    },
-    "SPGI": {
       "checks": {
         "http_content_length_boundary_exact": true,
         "http_status_line_present": true,
@@ -46,17 +38,17 @@
         "warc_payload_digest_present": true,
         "warc_version_present": true
       },
-      "compressed_sha256": "0f2fc040dd995e553845cf4c856ae0659a6b14b5293880ff7b79133021bedc35",
+      "compressed_sha256": "0666caa1ad605f9438373803712bf10d8077fe27468498676ea7a6ca945d04fc",
       "http_status_line": "HTTP/1.1 200 ",
-      "index_digest": "XEU4QWNIXXFKQCMSMCYA2PBOTEVSEVEI",
-      "indexed_timestamp": "20250317151929",
-      "payload_bytes": 115477,
-      "payload_sha1_base32": "XEU4QWNIXXFKQCMSMCYA2PBOTEVSEVEI",
+      "index_digest": "ZTMO27KYGV3TYDUZ7A4UJKYJBSTDETPQ",
+      "indexed_timestamp": "20250324003644",
+      "payload_bytes": 58603,
+      "payload_sha1_base32": "ZTMO27KYGV3TYDUZ7A4UJKYJBSTDETPQ",
       "status": "WARC_RECONSTRUCTED",
-      "symbol": "SPGI",
-      "target_uri": "https://investor.spglobal.com/ir-home/default.aspx",
-      "warc_date": "2025-03-17T15:19:29Z",
-      "warc_record_sha256": "167eae7a182c167b91c6d0914cce02e08fa354226df7bb6ca80c7290274e3b0c"
+      "symbol": "DVN",
+      "target_uri": "https://investors.devonenergy.com/investors/default.aspx",
+      "warc_date": "2025-03-24T00:36:44Z",
+      "warc_record_sha256": "66bcd13b59a4f7ebfccab927ec03c2398117c6bdee4344e791e2fdf37b205221"
     },
     "VLO": {
       "checks": {
@@ -70,17 +62,17 @@
         "warc_payload_digest_present": true,
         "warc_version_present": true
       },
-      "compressed_sha256": "8daf2b3d6f59a3163c92f67a3c3e6ebf1653adff6db4ab0e9c5bc9711c405079",
+      "compressed_sha256": "dc1ec1d4dee0c6c742763b07f02066a6db10667d0bdaf40d992d65531f92f300",
       "http_status_line": "HTTP/1.1 200 ",
-      "index_digest": "VCKNIUQYDEXBJMG5C7DKEH2SDZW5JLRR",
-      "indexed_timestamp": "20251206185626",
-      "payload_bytes": 78609,
-      "payload_sha1_base32": "VCKNIUQYDEXBJMG5C7DKEH2SDZW5JLRR",
+      "index_digest": "IMRNCI3WPFNEQGEWTQ2JSMFO7KJYFCUG",
+      "indexed_timestamp": "20250315073343",
+      "payload_bytes": 74609,
+      "payload_sha1_base32": "IMRNCI3WPFNEQGEWTQ2JSMFO7KJYFCUG",
       "status": "WARC_RECONSTRUCTED",
       "symbol": "VLO",
       "target_uri": "https://investorvalero.com/home/default.aspx",
-      "warc_date": "2025-12-06T18:56:26Z",
-      "warc_record_sha256": "d7a1412b247ef8898a9510385a1daf5ae3b16b5de1352c147702311621d19c8f"
+      "warc_date": "2025-03-15T07:33:43Z",
+      "warc_record_sha256": "ca02cd8f765c5973311858695f256f39efa173d6f7cdb860d35d3e3a8878cfae"
     }
   },
   "safety": {
@@ -103,11 +95,11 @@
     "threshold_search": false,
     "variant_search": false
   },
-  "source_commit": "c5ab257e4ff817623d1a080d68a460e912ff6295",
+  "source_commit": "316e6b4e7f18c4a6716a4ed4ecd8dca0823be765",
   "summary": {
-    "blocked": 1,
-    "capture_candidates": 4,
-    "infra_blocked": 1,
+    "blocked": 0,
+    "capture_candidates": 3,
+    "infra_blocked": 0,
     "warc_reconstructed": 3
   },
   "task_id": "Q-2026-10-03-Q171-WARC-RECONSTRUCTION"
