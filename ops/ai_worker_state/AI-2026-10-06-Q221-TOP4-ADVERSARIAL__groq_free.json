@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "8a16f03fbf6636e6bce4717ff62799af6d74160e1d6c260efae632afe9880276",
   "context_fingerprint": "fca22e97174fa0dd40fa39fc32008874634bbf1ba71fb19e2e9e0c18592fd46d",
-  "observed_at_utc": "2026-12-16T17:01:53.547190Z",
+  "observed_at_utc": "2026-12-16T23:57:21.677500Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,22 +42,24 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "RATE_LIMITED",
-  "returncode": 429,
-  "duration_seconds": 0.451,
-  "stdout": "",
-  "stderr": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5364, Requested 5336. Please try again in 20.25s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n",
+  "status": "SUCCESS",
+  "returncode": 0,
+  "duration_seconds": 2.716,
+  "stdout": "**Worker Handoff – Q221 USAspending Clock & Data Integrity Review**\n\n| Section | Content |\n|---------|---------|\n| **Findings** | 1. **Clock‑source extraction** – The current gate (`q221_usaspending_public_clock_gate.py`) pulls the *About‑the‑Data* PDF and the API docs, extracts text, and flags a handful of contractual phrases (e.g., “CONTRACT UPDATE WITHIN FIVE DAYS”, “FOLLOWING MORNING”, “FPDS THREE BUSINESS DAYS”).  <br>2. **Historical applicability** – All historical‑applicability flags (`historical_applicability_proven`, `historical_boundary_verified`, `transaction_class_clock_boundaries_verified`) are hard‑coded to `False`.  <br>3. **Missing transaction‑class evidence** – No per‑class publication‑delay data is fetched or validated; the gate assumes a single, uniform delay.  <br>4. **Award vs. Modification semantics** – The gate does not differentiate between award and modification records; it treats both as a single “transaction” type.  <br>5. **R&D classification & PSC stability** – No lookup of R&D‑specific `PSC` codes or their change history is performed.  <br>6. **Recipient‑to‑Issuer mapping** – The gate does not load or verify the mapping tables that link award recipients to issuers, nor does it check for temporal changes.  <br>7. **Parent/Subsidiary changes** – No audit of parent‑to‑subsidiary relationships over time is present.  <br>8. **Pre‑event capability proxies** – The gate does not validate that pre‑event capability proxies (e.g., “award” vs “modification” flags) are correctly applied.  <br>9. **Future‑contract leakage risk** – The gate does not guard against future contracts being published with a historical prefix, which would corrupt the clock. |\n| **Counterarguments** | • The current gate’s reliance on a single PDF and API doc is insufficient to guarantee that the *public‑observation* boundary aligns with the *actual* publication date for every transaction class.  <br>• Hard‑coding historical flags to `False` precludes any evidence‑based validation of the clock’s historical applicability.  <br>• Award‑vs‑modification semantics are critical for transaction chronology; conflating them can shift the clock by days or weeks.  <br>• PSC codes and R&D classifications evolve; without a change log, the clock may mis‑align for contracts that changed PSC mid‑period.  <br>• Recipient‑to‑issuer mapping can change due to corporate restructurings; ignoring this can produce stale or incorrect mapping, affecting downstream event‑to‑issuer linkage.  <br>• Parent/subsidiary changes can alter the issuer identity; without tracking, the clock may attribute events to the wrong entity.  <br>• Pre‑event capability proxies (e.g., “award” vs “modification” flags) are not validated, risking mis‑classification of events.  <br>• The gate does not detect or prevent future contracts that are published with a historical prefix, which would invalidate the clock’s monotonicity. |\n| **Concrete Next Actions** | 1. **Collect Historical Snapshots** – Download a representative set of award and modification records (e.g., 100 awards, 50 modifications) with known dates and verify the PDF and API timestamps.  <br>2. **Transaction‑Class Delay Table** – Build a table of publication delays per transaction class (e.g., `AWARD`, `MODIFICATION`, `CANCEL`, `RENEWAL`) using the API’s `/transactions` endpoint.  <br>3. **PSC Change Log** – Extract the `PSC` change history from the *About‑the‑Data* PDF or an official change‑log file; map each contract’s PSC to its effective period.  <br>4. **Recipient‑to‑Issuer Mapping** – Pull the official mapping file (e.g., `recipient_to_issuer.csv`) and version it; verify that mapping changes over time are captured.  <br>5. **Parent/Subsidiary Audit** – Retrieve the parent‑to‑subsidiary relationship file (e.g., `parent_subsidiary.csv`) and confirm that changes are reflected in the mapping.  <br>6. **Pre‑Event Proxy Validation** – For each transaction, confirm that the `event_type` field correctly reflects award vs modification semantics by cross‑checking with the award‑modification history.  <br>7. **Future‑Contract Leakage Test** – Create a synthetic contract with a future award date but publish it with a historical prefix; run the clock gate to confirm it rejects the record.  <br>8. **Falsifier Suite** – Implement the following deterministic falsifiers: <br>   * Shift award dates forward by 1–5 days while keeping the publication date fixed; verify the clock still aligns. <br>   * Shuffle recipient‑to‑issuer mappings within the same universe; ensure the clock flags inconsistencies. <br>   * Replace the public‑observation timestamp with the occurrence timestamp for a subset of contracts; confirm the gate rejects the shift. <br>   * Apply a future‑contract leakage scenario and confirm the gate rejects it. |\n| **Missing Artifacts (Exact)** | • `historical_award_modification_dates.json` – mapping of award/modification IDs to known dates. <br>• `transaction_class_delay_table.csv` – per‑class delay distribution. <br>• `psc_change_log.csv` – PSC code change history with effective dates. <br>• `recipient_to_issuer_mapping.csv` – versioned mapping with timestamps. <br>• `parent_subsidiary_relationships.csv` – versioned parent‑to‑subsidiary mapping. <br>• `pre_event_proxy_spec.md` – formal definition of award vs modification flags. <br>• `future_contract_leak_test.json` – synthetic contract data for leakage test. |\n| **Uncertainty** | • The *About‑the‑Data* PDF may not contain all necessary contractual clauses; some clauses could be in separate documents. <br>• The API may have rate limits or pagination that could affect data completeness. <br>• PSC and recipient‑to‑issuer mapping files may be updated without versioning, making historical verification difficult. <br>• The synthetic leakage test assumes the system will reject future contracts; if the system currently accepts them, the test may fail to reveal the issue. <br>• The clock gate’s hard‑coded flags may be overridden by downstream tooling; ensuring isolation is non‑trivial. |\n\n**Summary**  \nThe current Q221 clock gate lacks comprehensive historical validation, fails to differentiate award vs modification semantics, ignores PSC and mapping changes, and does not guard against future contract leakage. The above actions and artifacts will provide deterministic falsifiers and evidence to surface these gaps without claiming any performance or promotion authority.",
+  "stderr": "",
   "command_binary": "https-groq",
   "api_model": "openai/gpt-oss-20b",
-  "response_id": null,
-  "usage": null,
-  "quota_block": {
-    "schema_version": 1,
-    "provider": "groq_free",
-    "blocked_at_utc": "2026-12-16T17:01:53.998064Z",
-    "blocked_until_utc": "2026-12-16T18:01:53.998064Z",
-    "reset_seconds": 3600,
-    "reason": "RESOURCE_EXHAUSTED",
-    "raw_error": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5364, Requested 5336. Please try again in 20.25s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
+  "response_id": "chatcmpl-c7e6908e-f0ce-439e-bdfe-1eb3fd034bcc",
+  "usage": {
+    "queue_time": 0.074611426,
+    "prompt_tokens": 5066,
+    "prompt_time": 0.289212098,
+    "completion_tokens": 2159,
+    "completion_time": 2.198717267,
+    "total_tokens": 7225,
+    "total_time": 2.487929365,
+    "completion_tokens_details": {
+      "reasoning_tokens": 667
+    }
   }
 }\n
