@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "18d8d23cf1400ed1b7061a831bf4c979cb4f275c927689acde28afd448ae2b43",
   "context_fingerprint": "21b09ed5e0acf42b25403dd2963bcae798ddd104089622bbf9e10f9b62a084d2",
-  "observed_at_utc": "2026-12-15T14:26:02.809808Z",
+  "observed_at_utc": "2026-12-16T08:50:58.067543Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,11 +42,35 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "FAILED_PROVIDER",
-  "returncode": null,
-  "duration_seconds": 14.329,
-  "stdout": "",
-  "stderr": "OpenRouterFreeError: OpenRouter response contains no textual content.",
+  "status": "SUCCESS",
+  "returncode": 0,
+  "duration_seconds": 29.965,
+  "stdout": "**Adversarial Methods Review – Q202‑Q204 Information‑Timing Family & Q205 NLRB Labor‑Representation Channel**  \n*Worker‑only material – not scientific evidence; must be reproduced by deterministic project tooling before any research decision.*\n\n---\n\n### 1. Findings (source‑feasibility readiness)\n\n| Candidate | Source‑readiness class (per `source_readiness_snapshot_guard.py`) | Durable binding present? | Primary provisional issue |\n|-----------|-------------------------------------------------------------------|--------------------------|---------------------------|\n| **Q194** | `PROVISIONAL_LIVE_PROBE_ONLY` (no DURABLE_KEY detected) | **No** | No immutable dated snapshot of the “shortage record” or of the public‑observation boundary. |\n| **Q195** | `PROVISIONAL_LIVE_PROBE_ONLY` | **No** | Enforcement‑state timestamp not bound to a frozen historical artifact; inspection vs. enforcement dates are mutable. |\n| **Q196** | `PROVISIONAL_LIVE_PROBE_ONLY` | **No** | Same as Q195 – reliance on current API/ hash, no dated snapshot of the enforcement event. |\n| **Q197** | `PROVISIONAL_LIVE_PROBE_ONLY` | **No** | Shortage‑state timestamp not anchored to an immutable vintage; current hash may drift. |\n| **Q198** | `CANDIDATE_SPECIFIC_CORRECTION_WITHDRAWAL_LINEAGE_AND_MAPPING` (blocked) | **No** | Mapping of corrected entities to exposure is not frozen; lineage of corrections not captured in a durable receipt. |\n| **Q199** | `PROVISIONAL_LIVE_PROBE_ONLY` | **No** | No immutable snapshot of the public‑observation boundary; current hash may change with API updates. |\n| **Q201** | `PROVISIONAL_LIVE_PROBE_ONLY` | **No** | Same as Q199 – missing dated historical anchor. |\n| **Q202** | `PROVISIONAL_LIVE_PROBE_ONLY` | **No** | Information‑timing (earliest public observation) not bound to a vintage; API endpoint may drift. |\n| **Q203** | `PROVISIONAL_LIVE_PROBE_ONLY` | **No** | Same as Q202 – no frozen pre‑event exposure mapping. |\n| **Q204** | `PROVISIONAL_LIVE_PROBE_ONLY` | **No** | Same as Q202 – no immutable dated snapshot of the timing event. |\n| **Q229** | `PROVISIONAL_LIVE_PROBE_ONLY` | **No** | No durable historical binding; current endpoint may change. |\n| **Q230** | `PROVISIONAL_LIVE_PROBE_ONLY` | **No** | Same as Q229. |\n| **Q205 (NLRB labor‑representation)** | *Discovery‑only* – no receipt bound to a frozen artifact. | **No** | No source‑feasibility receipt exists; status is “discovery‑only”. |\n\n*All candidates are **PROVISIONAL** (or blocked) because they lack any of the DURABLE_KEYs (`immutable_historical_snapshot`, `dated_snapshot`, `snapshot_sha256`, etc.) or an explicit frozen historical artifact.*\n\n---\n\n### 2. Counterarguments / Confounds\n\n1. **Current‑endpoint drift** – The guard treats any live endpoint probe or content hash as provisional. API revisions, hash collisions, or cache updates can invalidate the “current” readiness claim without a dated snapshot.\n\n2. **Historical observation timestamps** – Many candidates rely on “earliest defensible public observation” but the timestamp itself may be recorded only on the day of capture (same‑day leakage). Without a *vintaged* record (e.g., a archived PDF with a immutable date), the clock is not durable.\n\n3. **Revision/amendment lineage** – Q198’s block indicates that correction‑withdrawal lineage and exposure mappings are not frozen. If the mapping was amended after the event, the exposure channel is not immutable, violating rule (4).\n\n4. **Cross‑candidate overlap** – Q194, Q195, Q196, Q197 all reference the same `q193_q196_source_feasibility_latest.json`. If that receipt is provisional for all, the overlap does **not** confer durability; it amplifies the risk of shared drift.\n\n5. **Synthetic mutation test validity** – The cheap falsifiers listed (e.g., forward‑shift events, shuffle exposure) assume the candidate’s compiler treats the mutation as a true test. If the candidate’s implementation caches the current hash or date, the test may be *syntactically* valid but *semantically* inert.\n\n6. **Q205 NLRB channel** – As a discovery‑only channel, there is **no** source‑readiness receipt at all. Until a frozen artifact (e.g., an NLRB filing with a verifiable docket date) is bound, Q205 cannot be considered source‑feasible.\n\n---\n\n### 3. Concrete Next Actions (minimal deterministic falsifiers & missing artifacts)\n\n| Candidate | Minimal deterministic falsifier (what must be shown) | Exact missing artifact required |\n|-----------|----------------------------------------------------|--------------------------------|\n| **Q194** | Demonstrate that the inference changes when the *event availability* is shifted forward 1‑5 trading sessions while the calendar is held fixed. | A **dated, immutable snapshot** of the original shortage record (e.g., archived SEC filing or press release) with a verifiable timestamp that predates any later public notice. |\n| **Q195** | Show that using the *inspection date* instead of the *enforcement date* alters the candidate’s outcome. | A **publicly archived enforcement order** (PDF with immutable docket number and date) that can be compared to the current API response. |\n| **Q196** | Verify that the enforcement‑state timestamp is not a *same‑day* artifact (i.e., not derived from the inspection date). | A **separate, immutable record** of the enforcement action (e.g., docket entry) with a date distinct from the inspection date, stored in a frozen repository. |\n| **Q197** | Prove that the shortage‑state timestamp is not merely the date of the API call. | A **vintaged copy** of the shortage announcement (e.g., PDF with embedded timestamp) whose SHA‑256 hash matches a DURABLE_KEY entry. |\n| **Q198** | Confirm that the corrected entity‑exposure mapping is immutable and that no post‑event amendments exist. | A **frozen lineage document** (e.g., a version‑controlled JSON/YAML file) that records the mapping before any correction, with a verifiable commit hash. |\n| **Q199** | Demonstrate that the public‑observation boundary is not a *current* hash but a *dated* record. | An **archived public notice** (e.g., SEC filing, press release) with a verifiable date that can serve as the immutable observation boundary. |\n| **Q201** | Show that the timing of the public observation is not derived from a mutable API endpoint. | A **historical snapshot** (e.g., a saved JSON dump) of the relevant data with a SHA‑256 hash that matches a DURABLE_KEY, and a dated timestamp embedded in the file metadata. |\n| **Q202** | Prove that the earliest public observation timestamp is not subject to same‑day leakage. | A **vintaged record** (e.g., a PDF or XML file) containing the observation timestamp, with a verifiable immutable date (e.g., a docket number or published date). |\n| **Q203** | Verify that the pre‑event exposure mapping is frozen and not altered after the event. | A **frozen mapping file** (e.g., CSV/JSON) that records issuer‑to‑exposure relationships before the event, with a commit hash stored in a DURABLE_KEY. |\n| **Q204** | Demonstrate that the timing event’s date is not a *current* hash but an immutable vintage. | A **dated, archived source document** (e.g., a regulatory filing) that contains the timing date, with a SHA‑256 hash matching a DURABLE_KEY. |\n| **Q229 / Q230** | Same as Q199 – need a dated, immutable public‑observation artifact. | An **archived public notice** with a verifiable date and immutable hash. |\n| **Q205 (NLRB)** | Provide a **frozen NLRB filing** (e.g., a docket‑stamped PDF) that includes the labor‑representation certification date and a verifiable docket number. | The **immutable docket‑date artifact** (PDF with embedded docket number) must be bound to a DURABLE_KEY in the receipt. |\n\n*For every candidate, the minimal falsifier must be **deterministic** (i.e., reproducible by any analyst using the same artifact) and the missing artifact must be **explicitly frozen** (immutable dated snapshot, archived PDF with verifiable timestamp, or a version‑controlled file with a commit hash that is itself immutable).*\n\n---\n\n### 4. Uncertainty / Open Issues\n\n- **Receipt",
+  "stderr": "",
   "command_binary": "https-openrouter",
-  "api_model": "openrouter/free"
+  "api_model": "openrouter/free",
+  "response_id": "gen-1797411058-C9ykCeqenCe34TPrezkZ",
+  "usage": {
+    "prompt_tokens": 6001,
+    "completion_tokens": 3200,
+    "total_tokens": 9201,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1104,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
 }
