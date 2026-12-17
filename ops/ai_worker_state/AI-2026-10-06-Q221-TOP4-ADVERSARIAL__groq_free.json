@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "8a16f03fbf6636e6bce4717ff62799af6d74160e1d6c260efae632afe9880276",
   "context_fingerprint": "fca22e97174fa0dd40fa39fc32008874634bbf1ba71fb19e2e9e0c18592fd46d",
-  "observed_at_utc": "2026-12-17T05:39:23.510314Z",
+  "observed_at_utc": "2026-12-17T12:51:21.385137Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,24 +42,22 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "SUCCESS",
-  "returncode": 0,
-  "duration_seconds": 3.762,
-  "stdout": "**Worker Handoff – Q221 Methods Review (USAspending Clock & Data Integrity)**  \n\n| Section | Content |\n|---------|---------|\n| **Findings** | 1. **Clock‑source fragility** – The current gate (`q221_usaspending_public_clock_gate.py`) relies solely on the presence of specific phrases in the *About‑the‑Data* PDF and the API docs.  <br>2. **Missing historical verification** – All “historical_*” flags are set to `False`; no evidence that the PDF’s publication date matches the actual data release for any transaction class or period.  <br>3. **Award vs. modification semantics** – The gate only checks for the phrase “CONTRACT OR MODIFICATION” but does not confirm that the data set distinguishes awards from subsequent modifications.  <br>4. **Transaction history boundaries** – `transaction_class_clock_boundaries_verified` is `False`; the gate does not cross‑check the transaction class (e.g., `CONTRACT`, `MODIFICATION`, `RENEWAL`) against the PDF’s stated “within five days” rule.  <br>5. **R&D classification & PSC stability** – No checks for the presence or stability of R&D classification codes or PSC (Product Service Code) lists.  <br>6. **Recipient‑to‑issuer mapping** – The gate does not validate that the mapping table in the data set matches the mapping implied by the PDF or the API.  <br>7. **Parent/subsidiary changes** – No audit of changes to the parent‑to‑subsidiary hierarchy over time, which can affect the mapping of recipients to issuers.  <br>8. **Pre‑event capability proxies** – The gate does not confirm that the data set contains the required pre‑event fields (e.g., `award_date`, `modification_date`, `effective_date`).  <br>9. **Future‑contract leakage risk** – The gate does not check whether contracts with effective dates beyond the historical prefix are inadvertently included in the historical data set. |\n| **Counter‑arguments / Weaknesses** | • The presence of “WITHIN FIVE DAYS” in the PDF does **not** guarantee that every award is published within five days; the PDF may describe a *policy* rather than a *practice*.  <br>• The PDF’s “FOLLOWING MORNING” clause is ambiguous; it may refer to the *next business day* or the *next calendar day*, and the gate does not disambiguate.  <br>• The gate’s reliance on a single PDF snapshot ignores the possibility of PDF updates or corrections that could alter the clock semantics.  <br>• The API docs may be out of sync with the actual data set; the gate only checks for the presence of an endpoint, not its content or version.  <br>• PSC codes and R&D classifications are known to evolve; without a versioned list, the gate cannot detect drift.  <br>• Recipient‑to‑issuer mapping is dynamic (e.g., due to corporate restructurings); the gate does not validate the mapping against a contemporaneous source.  <br>• The gate does not detect if a contract’s effective date is in the future relative to the historical prefix end date, which would indicate leakage. |\n| **Minimal Deterministic Falsifiers** | 1. **Shift‑date falsifier** – Take a known award dated `2025‑06‑15` that was published on `2025‑06‑20`.  Verify that the PDF’s “within five days” rule would incorrectly classify this as compliant.  <br>2. **Modification‑vs‑award falsifier** – Use a contract that was modified on `2025‑07‑10` but the data set lists it only as an award.  Check that the PDF’s “CONTRACT OR MODIFICATION” clause does not enforce a separate record.  <br>3. **PSC‑stability falsifier** – Compare PSC code `A01` in the PDF (dated `2025‑01‑01`) with the code list in the data set for `2025‑12‑31`.  If the code has been retired or redefined, the gate fails.  <br>4. **Recipient‑to‑issuer mapping falsifier** – Pick a recipient that changed parent in `2025‑03‑01`.  Verify that the mapping in the data set still points to the old parent.  <br>5. **Future‑contract leakage falsifier** – Identify a contract with `effective_date = 2026‑11‑01` but included in the historical data set ending `2026‑10‑05`.  The gate should flag this.  <br>6. **R&D classification falsifier** – Use a known R&D classification code that was deprecated in `2025‑05‑01`.  If the data set still uses it for a `2025‑06‑01` award, the gate fails. |\n| **Exact Missing Artifacts** | 1. **Immutable dated snapshot of the *About‑the‑Data* PDF** (e.g., SHA‑256 hash, download timestamp).  <br>2. **Immutable dated snapshot of the API docs** (JSON or HTML, hash, timestamp).  <br>3. **Versioned transaction‑class list** (e.g., `CONTRACT`, `MODIFICATION`, `RENEWAL`) with effective dates.  <br>4. **Versioned PSC code list** with change history.  <br>5. **Versioned R&D classification list** with effective dates.  <br>6. **Recipient‑to‑issuer mapping table** with effective dates and change log.  <br>7. **Parent‑to‑subsidiary hierarchy table** with effective dates.  <br>8. **Pre‑event capability proxy schema** (field names, types, requiredness).  <br>9. **Historical contract log** (award date, modification date, effective date, contract type) covering the entire historical prefix.  <br>10. **Audit trail of contract inclusion** – a record of which contracts were added to the historical data set and when. |\n| **Concrete Next Actions** | 1. **Collect and freeze** the nine artifacts listed above in a dedicated artifact repository (e.g., `research/evidence/q221_clock_artifacts/`).  <br>2. **Implement a deterministic test harness** that: <br> • Downloads the frozen PDF and API docs, parses the relevant clauses, and compares them to the frozen transaction‑class, PSC, R&D, mapping, and hierarchy tables. <br> • Runs the six falsifiers above against the frozen data set. <br> • Produces a pass/fail report with hash digests for each artifact. <br>3. **Document the clock semantics** in a design doc (`docs/research_design/Q221_CLOCK_DESIGN.md`) that explicitly states the mapping from PDF clauses to data‑set release rules, including any caveats. <br>4. **Schedule a review** with the data‑engineering team to confirm that the historical data set respects the verified clock boundaries and that no future contracts are present. <br>5. **Update the gate script** to reference the frozen artifacts and to set the historical flags (`historical_applicability_proven`, `transaction_class_clock_boundaries_verified`, etc.) only after the harness passes. |\n| **Uncertainty** | • The *About‑the‑Data* PDF may be updated after the frozen snapshot; we cannot guarantee that the current live PDF matches the frozen one.  <br>• The API docs may evolve independently; the presence of an endpoint does not confirm that the data returned follows the clock semantics.  <br>• Corporate restructurings can alter parent‑to‑subsidiary relationships in ways that are not fully captured by the mapping tables.  <br>• The data set may contain hidden fields or metadata that influence the clock but are not documented in the PDF or API docs.  <br>• The risk of future‑contract leakage depends on the ingestion pipeline’s filtering logic, which is not exposed in the current gate. |\n\n**Summary** – The current Q221 clock gate is insufficient for rigorous historical applicability. By freezing the relevant artifacts, implementing deterministic falsifiers, and extending the gate to validate transaction‑class, PSC, R&D, mapping, and hierarchy integrity, we can expose any drift or leakage before the data set is used for downstream research.",
-  "stderr": "",
+  "status": "RATE_LIMITED",
+  "returncode": 429,
+  "duration_seconds": 0.332,
+  "stdout": "",
+  "stderr": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5498, Requested 5290. Please try again in 20.91s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n",
   "command_binary": "https-groq",
   "api_model": "openai/gpt-oss-20b",
-  "response_id": "chatcmpl-eb25ba13-6607-44cd-8ba0-e3ef3f3a03ab",
-  "usage": {
-    "queue_time": 0.058297101,
-    "prompt_tokens": 5074,
-    "prompt_time": 0.283255933,
-    "completion_tokens": 3014,
-    "completion_time": 3.147731115,
-    "total_tokens": 8088,
-    "total_time": 3.430987048,
-    "completion_tokens_details": {
-      "reasoning_tokens": 1210
-    }
+  "response_id": null,
+  "usage": null,
+  "quota_block": {
+    "schema_version": 1,
+    "provider": "groq_free",
+    "blocked_at_utc": "2026-12-17T12:51:21.717616Z",
+    "blocked_until_utc": "2026-12-17T13:51:21.717616Z",
+    "reset_seconds": 3600,
+    "reason": "RESOURCE_EXHAUSTED",
+    "raw_error": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5498, Requested 5290. Please try again in 20.91s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
   }
 }\n
