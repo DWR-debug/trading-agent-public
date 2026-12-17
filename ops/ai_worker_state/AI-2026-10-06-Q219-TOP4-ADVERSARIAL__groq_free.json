@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "e1dc3cf32dc8b72c6f74f8ad714a5091f70fed840c5bf9a8913b5829b0eaab84",
   "context_fingerprint": "8709b21376e7a2862431a57cf53db7fef981658131c2a41ab16a69f14ce60081",
-  "observed_at_utc": "2026-12-17T05:39:28.499692Z",
+  "observed_at_utc": "2026-12-17T12:51:19.971913Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,22 +42,24 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "RATE_LIMITED",
-  "returncode": 429,
-  "duration_seconds": 0.594,
-  "stdout": "",
-  "stderr": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7381, Requested 5603. Please try again in 37.38s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n",
+  "status": "SUCCESS",
+  "returncode": 0,
+  "duration_seconds": 3.537,
+  "stdout": "**Worker Handoff – Q219 Options‑Source Breadth Gate (Methods Review)**  \n\n| Section | Content |\n|---------|---------|\n| **Findings** | 1. **SEC Acceptance Clock** – Q219 gate relies on the Q129 release but does not capture the *acceptance* timestamp; the release only records the *publication* date.  <br>2. **Option EOD Timestamp Semantics** – Q129 contract claims “4 : 00 PM ET end‑of‑day snapshot” but the actual parquet files contain only a `date` column with no explicit time‑zone or time stamp.  <br>3. **Same‑Session Leakage** – The gate does not enforce the “next regular trading‑session boundary” rule; events that occur early in a session could leak into the same‑session data.  <br>4. **Q129 Source Release & Contract Selection** – The contract lists a “broad_source_lead” status of `BREADTH_LEAD_REQUIRES_DIRECT_HTTP_VALIDATION`, yet the gate only checks for HTTP 200 from the alt store and does not validate content or byte‑identicality.  <br>5. **Option Contract/Calendar Roll Effects** – The gate enumerates asset names but does not verify that all expirations for each underlying are present or that roll‑over gaps are handled.  <br>6. **Stale/Absent Implied‑Volatility Fields** – Neither the contract nor the gate lists an `implied_volatility` column; the parquet files may lack this field or contain stale values.  <br>7. **Event‑Window Definitions** – Q219’s event window is not explicitly defined; the cross‑market wedge may not add information beyond the filing change or the options‑only state.  <br>8. **Cross‑Market Wedge Validation** – The CBOE archive is only checked for HTTP 200 and a few keyword hits; no data‑integrity or alignment checks are performed. |\n| **Counterarguments** | • The assumption that a 4 : 00 PM ET snapshot is implicit in the `date` column is unverified; the parquet files may use UTC or a different time.  <br>• Same‑session leakage could be mitigated by enforcing the next‑regular‑session rule, but the current script does not implement this.  <br>• The “broad_source_lead” status is a *requirement* for direct validation, yet the gate does not perform any direct validation beyond an HTTP status check.  <br>• Option roll‑over gaps could be hidden if the asset list is incomplete; the gate does not check for missing expirations.  <br>• Implied‑volatility absence is not flagged; if the field is missing, the candidate’s informational content is reduced. |\n| **Minimal Deterministic Falsifiers** | 1. **Shift Event Availability** – Move the event boundary forward by 1–5 sessions while keeping the calendar fixed; if the candidate still passes, the clock discipline is suspect.  <br>2. **Shuffle Exposure Assignments** – Randomly re‑assign underlying symbols to different issuers within the frozen universe; failure to maintain predictive power falsifies the exposure mapping.  <br>3. **Replace Observation Time with Occurrence Time** – Use the raw filing timestamp instead of the public observation boundary; if the inference changes, the clock discipline is invalid.  <br>4. **Asset List Cross‑Check** – Compare the Q129 asset list to the alt store and CBOE archive; any mismatch falsifies the assumption of source breadth.  <br>5. **Timestamp Consistency Test** – Verify that all rows in the parquet files have a `date` that matches the claimed 4 : 00 PM ET snapshot; any deviation falsifies the timestamp semantics.  <br>6. **Implied‑Volatility Presence Test** – Query the parquet schema for an `implied_volatility` column; absence falsifies the assumption that the data contains IV.  <br>7. **Roll‑Over Gap Test** – For each underlying, list all expiration dates in the parquet; any missing month‑end or quarterly expirations falsifies the completeness of the roll‑over coverage. |\n| **Exact Missing Artifacts** | • Acceptance timestamp (e.g., `accepted_at`) for the Q129 release.  <br>• Explicit time‑zone and time stamp for the option EOD snapshot (e.g., `snapshot_time`).  <br>• Formal definition of the Q219 event window (start, end, boundary rules).  <br>• Full list of underlying symbols with all expiration dates covered in the parquet files.  <br>• Documentation of the implied‑volatility field (name, units, source).  <br>• Cross‑market wedge mapping that shows how the options‑only state differs from the filing change. |\n| **Concrete Next Actions** | 1. **Request Acceptance Timestamp** – Ask the Q129 release maintainer to provide the exact acceptance time (or a signed statement that it equals the publication time).  <br>2. **Request Snapshot Metadata** – Obtain the time‑zone and exact snapshot time used for the `date` column in the parquet files.  <br>3. **Clarify Event‑Window Definition** – Request a formal specification of the Q219 event window, including the next‑regular‑session rule.  <br>4. **Validate Asset Coverage** – Run a deterministic script that lists all expirations per underlying and flags any missing months/quarters.  <br>5. **Check Implied‑Volatility Presence** – Inspect the parquet schema for an `implied_volatility` column; if missing, flag the candidate.  <br>6. **Cross‑Market Wedge Validation** – Download the CBOE archive, extract the relevant tables, and compare row counts and column names to the Q129 assets; document any discrepancies.  <br>7. **Implement Falsifiers** – Add the falsifier tests above to the gate pipeline and record outcomes. |\n| **Uncertainty** | • It is unknown whether the Q129 release actually contains an acceptance timestamp; the contract does not specify it.  <br>• The parquet files may use UTC or a different time zone; the `date` column alone is ambiguous.  <br>• The event‑window definition for Q219 is not present in the provided files; its correctness cannot be verified without external documentation.  <br>• The presence and semantics of implied‑volatility fields are not documented; they may be absent or stale.  <br>• The cross‑market wedge may not provide independent information beyond the filing change; this requires empirical testing. |\n\n*All findings, counterarguments, falsifiers, missing artifacts, next actions, and uncertainties are strictly for research‑support purposes and must be independently validated by deterministic tooling before influencing any research decision.*",
+  "stderr": "",
   "command_binary": "https-groq",
   "api_model": "openai/gpt-oss-20b",
-  "response_id": null,
-  "usage": null,
-  "quota_block": {
-    "schema_version": 1,
-    "provider": "groq_free",
-    "blocked_at_utc": "2026-12-17T05:39:29.094043Z",
-    "blocked_until_utc": "2026-12-17T06:39:29.094043Z",
-    "reset_seconds": 3600,
-    "reason": "RESOURCE_EXHAUSTED",
-    "raw_error": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7381, Requested 5603. Please try again in 37.38s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
+  "response_id": "chatcmpl-8f3e1316-aeb5-4370-bbfc-6d68b1086435",
+  "usage": {
+    "queue_time": 0.041813308,
+    "prompt_tokens": 5381,
+    "prompt_time": 0.400612357,
+    "completion_tokens": 2598,
+    "completion_time": 2.787708088,
+    "total_tokens": 7979,
+    "total_time": 3.188320445,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1126
+    }
   }
 }\n
