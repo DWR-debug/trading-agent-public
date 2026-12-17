@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "18d8d23cf1400ed1b7061a831bf4c979cb4f275c927689acde28afd448ae2b43",
   "context_fingerprint": "21b09ed5e0acf42b25403dd2963bcae798ddd104089622bbf9e10f9b62a084d2",
-  "observed_at_utc": "2026-12-16T21:23:47.524093Z",
+  "observed_at_utc": "2026-12-17T06:37:03.243193Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,35 +42,11 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "SUCCESS",
-  "returncode": 0,
-  "duration_seconds": 30.119,
-  "stdout": "**ADVERSARIAL METHODS REVIEW: Q202–Q205 INFORMATION-TIMING & LABOR-REPRESENTATION SOURCE/PIT READINESS**\n*Worker material only. No scientific evidence claims, performance validation, or promotion authorization.*\n\n### FINDINGS\nPer the `source_readiness_snapshot_guard.py` classification logic and the absence of attested immutable dated snapshots in the current repository context, all four candidates (Q202, Q203, Q204, Q205) are classified as **`PROVISIONAL_LIVE_PROBE_ONLY`**. The `orthogonal_pit_next_gate.py` compiler confirms next gates for Q202–Q204 as `IMMUTABLE_HISTORICAL_SNAPSHOT_REQUIRED_BEFORE_PIT`; Q205 is marked discovery-only and not yet source/PIT validated. No receipt in the active scope binds to a `DURABLE_KEY` (immutable_historical_snapshot, snapshot_sha256, vintage_sha256, archive_fingerprint, etc.) as required for durable historical PIT readiness.\n\n### ADVERSARIAL CHALLENGE SUMMARY (7 Attack Vectors)\n1. **Current-endpoint drift**: All receipts derived from live endpoints/API probes or current content hashes are provisional by design. Retrospective source-readiness changes after endpoint revision invalidate any PIT claim without a frozen vintage binding.\n2. **Historical observation/publication timestamps**: Q202–Q204 operate in an information-timing family where filing-date/EDGAR-header discrepancies (as documented in the Q194–Q201 lineage) establish a pattern of cross-publication date drift. Without a dated snapshot fixing the exact observation moment, any event clock is ambiguous.\n3. **Revision/amendment/correction/QC/prosecution lineage**: No receipt attests to a frozen pre-event entity/exposure mapping immune to later amendments. The Q205 NLRB channel introduces a newly quarantined certification pathway with no revision lineage anchor.\n4. **Frozen pre-event entity/exposure mappings**: Candidate exposure mappings (issuer/entity, product/ingredient, facility/issuer, labor-unit/employer) are not bound to a vintage snapshot. Mapping drift between event occurrence and public dissemination remains unmoored.\n5. **Same-day/date-only leakage**: All candidates risk date-only leakage (day without session boundary precision). The shared contract specifies: \"if only a date is available, use next regular trading-session boundary and do not infer an intraday clock.\" Without a vintage fixing the exact observation time, same-day leakage between information dissemination and market open is unverified.\n6. **Cross-candidate overlap/confounding and convergence**: Q202–Q204 share the information-timing information family. Their mechanisms (information absence, financing transmission, public-information latency) risk convergence on overlapping filing events or shared EDGAR records, creating cross-candidate confounding. Q205 introduces a distinct labor-representation channel but is not yet source/PIT validated; overlap with financing/information-timing families must be explicitly ruled out.\n7. **Synthetic mutation test validity in candidate-specific compilers**: Mutation tests (e.g., shifting event availability forward, shuffling assignments, replacing observation clocks) remain provisional without a frozen compiler artifact that fixes the candidate's source-binding revision. Validity cannot be asserted across revision lineages.\n\n### MINIMAL DETERMINISTIC FALSIFIER & EXACT MISSING ARTIFACT PER CANDIDATE\n| Candidate | Current Status | Minimal Deterministic Falsifier | Exact Missing Artifact |\n|-----------|---------------|--------------------------------|------------------------|\n| **Q202** | `PROVISIONAL_LIVE_PROBE_ONLY` | Shift event observation forward by 1–5 trading sessions while holding calendar fixed; candidate must fail or produce a reproducible signal under clock discipline. | `immutable_historical_snapshot` (dated, SHA256‑bound) for the Q202 information event, fixing observation time to exact filing/dissemination moment and binding to the exact receipt revision. |\n| **Q203** | `PROVISIONAL_LIVE_PROBE_ONLY` | Shuffle issuer-exposure assignments within the frozen universe; candidate must show signal collapse. | `immutable_snapshot` (snapshot_sha256) for the Q203 financing-transmission event, fixing the exact submission/receipt revision and freezing the entity‑exposure mapping. |\n| **Q204** | `PROVISIONAL_LIVE_PROBE_ONLY` | Replace public‑observation time with occurrence time; candidate must demonstrate inference change, otherwise reject clock discipline. | `vintage_sha256` for the Q204 public-information-latency event, explicitly dated to the EDGAR header filing-date and bound to the archive fingerprint. |\n| **Q205** | `DISCOVERY‑ONLY`, not source/PIT validated | Future-mutation test on a historical NLRB certification record; candidate must show valid inference under frozen clock. | `archive_fingerprint` + `dated_snapshot` for the Q205 NLRB labor-representation certification, fixing the exact certification receipt and binding to a frozen pre‑event exposure mapping. |\n\n### CROSS‑CANDIDATE OVERLAP/CONFUNDING ASSESSMENT\n- Q202–Q204 share the information‑timing family mechanism class. Their information‑absence, financing‑transmission, and public‑information‑latency clocks may converge on the same EDGAR filing events or CIK/form records, creating implicit overlap. No receipt attests to candidate‑specific mapping isolation.\n- Q205 (NLRB labor-representation certification) is structurally",
-  "stderr": "",
+  "status": "FAILED_PROVIDER",
+  "returncode": null,
+  "duration_seconds": 15.783,
+  "stdout": "",
+  "stderr": "OpenRouterFreeError: OpenRouter response contains no textual content.",
   "command_binary": "https-openrouter",
-  "api_model": "openrouter/free",
-  "response_id": "gen-1797456227-e2LU696b1rmibmjMliUE",
-  "usage": {
-    "prompt_tokens": 6001,
-    "completion_tokens": 3200,
-    "total_tokens": 9201,
-    "cost": 0,
-    "is_byok": false,
-    "prompt_tokens_details": {
-      "cached_tokens": 0,
-      "cache_write_tokens": 0,
-      "audio_tokens": 0,
-      "video_tokens": 0
-    },
-    "cost_details": {
-      "upstream_inference_cost": 0,
-      "upstream_inference_prompt_cost": 0,
-      "upstream_inference_completions_cost": 0
-    },
-    "completion_tokens_details": {
-      "reasoning_tokens": 1942,
-      "image_tokens": 0,
-      "audio_tokens": 0
-    }
-  }
+  "api_model": "openrouter/free"
 }
