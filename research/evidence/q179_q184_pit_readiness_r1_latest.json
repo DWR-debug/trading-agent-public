@@ -9,14 +9,14 @@
       "http_status": 200,
       "classification": "SAMPLE_REACHABLE",
       "missing_markers": [],
-      "content_sha256": "a2fa3ae1a898643919003eac401bb835091b6184769ffa6f24deaace213c0d87"
+      "content_sha256": "6327f258dd61c58173fd6568710d83d78d5d8a3e8d767eb76f20477a34122923"
     },
     "https://www.nhtsa.gov/nhtsa-datasets-and-apis": {
       "url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
       "http_status": 200,
       "classification": "SAMPLE_REACHABLE",
       "missing_markers": [],
-      "content_sha256": "653154f9b6d1efa8a7c723aa6d0b5a598a739ac23b42b0c836f87bab5ea33ddb"
+      "content_sha256": "0b165528eed10ed815a9cd0d7e3bfc76d76e24b3d8d4c089f774bb722e07caa2"
     },
     "https://api.nhtsa.gov/recalls/recallsByVehicle?make=acura&model=rdx&modelYear=2012": {
       "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=acura&model=rdx&modelYear=2012",
@@ -27,10 +27,16 @@
     },
     "https://catalog.data.gov/dataset/dol-enforcement-data-inspection": {
       "url": "https://catalog.data.gov/dataset/dol-enforcement-data-inspection",
-      "http_status": 200,
-      "classification": "SAMPLE_REACHABLE",
-      "missing_markers": [],
-      "content_sha256": "758946a7dcc8e74e303cf57c6de04009197866009f9894d600af9a18c9b821cc"
+      "http_status": 599,
+      "classification": "UNREACHABLE",
+      "missing_markers": [
+        "accessLevel",
+        "public",
+        "accrualPeriodicity",
+        "R/P1D",
+        "inspections conducted by OSHA"
+      ],
+      "content_sha256": "ae937890d6d00855f1c807476a9f8ee14b64f9f0c7fbaf49585536ba7eccd0fc"
     },
     "https://ferc.gov/what-elibrary": {
       "url": "https://ferc.gov/what-elibrary",
@@ -41,7 +47,7 @@
         "Documents received and issued by FERC",
         "download"
       ],
-      "content_sha256": "36b267a219274dee747862d55cd117d20f2cc5afef33fcf33d0eebee5a9c9bf6"
+      "content_sha256": "8cca82ec51c45bb3a12ea3393d3d7745605fa0c323090564ce6bdf2916ec645c"
     },
     "https://www.ferc.gov/about/what-ferc/frequently-asked-questions-faqs/documents-and-filing/elibrary": {
       "url": "https://www.ferc.gov/about/what-ferc/frequently-asked-questions-faqs/documents-and-filing/elibrary",
@@ -52,28 +58,28 @@
         "Documents received and issued by FERC",
         "download"
       ],
-      "content_sha256": "6e53ec03436e97c33fc3d5fb40f8352d8308582d6e066a8c2ef3ff6618144730"
+      "content_sha256": "e11649b69cd44e6f32f4d5aa44602e3b70a059b09848330c4e988d98dda6c52f"
     },
     "https://www.ntsb.gov/safety/data/Pages/Data_Stats.aspx": {
       "url": "https://www.ntsb.gov/safety/data/Pages/Data_Stats.aspx",
       "http_status": 200,
       "classification": "SAMPLE_REACHABLE",
       "missing_markers": [],
-      "content_sha256": "d9fa56dc30b7a355b20a3a1511fbf04ab839de51ac2ed2f32147494f6d273097"
+      "content_sha256": "7fa805ab69d7aea3c34c52e1ae1036102109366cd3547c1478972f614045a619"
     },
     "https://www.ntsb.gov/Pages/CAROL-Data-Dictionary.aspx": {
       "url": "https://www.ntsb.gov/Pages/CAROL-Data-Dictionary.aspx",
       "http_status": 200,
       "classification": "SAMPLE_REACHABLE",
       "missing_markers": [],
-      "content_sha256": "d983114f04b6661068373140fea51d6be8b8d43c30f8723baaf8bc7478a906a6"
+      "content_sha256": "337a4e5c2d349030d728e67adbc53e94eebf74f0c0d788c350537e9616e59190"
     },
     "https://opendata.fcc.gov/Wireless/FCC-Universal-Licensing-System-ULS-/x28i-i4z4": {
       "url": "https://opendata.fcc.gov/Wireless/FCC-Universal-Licensing-System-ULS-/x28i-i4z4",
       "http_status": 200,
       "classification": "SAMPLE_REACHABLE",
       "missing_markers": [],
-      "content_sha256": "37acd7a1ec881dc69ad9e92a64c7cb21d342f8644bbfe1a66cbc5470186fafec"
+      "content_sha256": "4140e83ae1412a607feee1fe408c3df429c1be171966a7eb20e0d87abc643d08"
     }
   },
   "candidate_results": [
@@ -109,7 +115,7 @@
       "source_id": "OSHA_DATA",
       "pit_status": "PIT_CONTRACT_DEFINED_PENDING_INTRADAY_CLOCK_AND_ISSUER_MAPPING",
       "probe_statuses": [
-        "SAMPLE_REACHABLE"
+        "UNREACHABLE"
       ],
       "clock_contract": "DOL catalog confirms public daily accrual; an exact intraday public observation boundary is still unresolved.",
       "revision_contract": "Dataset refreshes/corrections must be separated from the historical inspection state.",
@@ -191,5 +197,5 @@
     "ORDERS_ENABLED": false,
     "AUTOMATIC_PROMOTION": false
   },
-  "receipt_fingerprint": "d719f946cac5c3d9f45dc5ed84622465fbae655428221309ce660f0750c5d72b"
+  "receipt_fingerprint": "6bead86420a8fb414f6812b637564f7dcc568c388484e0ffe8ef1a60c1cb20fc"
 }
