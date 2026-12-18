@@ -14,7 +14,7 @@
             "version_tokens_found": [],
             "submitted_date_tokens": [],
             "archive_sample_reconstructable": false,
-            "content_sha256": "9bfe0a0fa68b5f17ea5aecd9343bfc3000367a578441448c26260533c07b92d4"
+            "content_sha256": "b69eee9a82c9e83dbb9a4dc9551ab7064cbe6aca2ad56483f59bbda822634ed6"
           },
           {
             "url": "https://clinicaltrials.gov/study/NCT00148746?tab=history",
@@ -22,7 +22,7 @@
             "version_tokens_found": [],
             "submitted_date_tokens": [],
             "archive_sample_reconstructable": false,
-            "content_sha256": "804b1cf2f2784816f8d5e6c37e5c390774e712fdd2c74d20afae121ed61b0b54"
+            "content_sha256": "4ac7fb70a5d44b9f4a01062b8afb7547d61345f6e1d620b8ff7c797042adb474"
           },
           {
             "url": "https://clinicaltrials.gov/study/NCT02530307?tab=history",
@@ -30,7 +30,7 @@
             "version_tokens_found": [],
             "submitted_date_tokens": [],
             "archive_sample_reconstructable": false,
-            "content_sha256": "d5a3ae946647b407ed9c83b95fe625690235942e25c9c156cab07bd6090a7d05"
+            "content_sha256": "803b562d6184ab26672a742c840dd7bd3b5e56a94512ee114387ce4bbe278b49"
           }
         ],
         "all_samples_reachable": true,
@@ -47,9 +47,9 @@
           "http_status": 200,
           "markers_present": true,
           "missing_markers": [],
-          "content_sha256": "a092fae68f4e1fcef4cbf305e1d81383d7571757d9db3ac91fef8e7a64e1d476",
+          "content_sha256": "8469c3f085eaa74e972dfff151940a7b48cd0d950b3c438e075874170218b5b5",
           "content_length_header": null,
-          "last_modified_header": "Fri, 18 Dec 2026 05:16:01 GMT"
+          "last_modified_header": "Fri, 18 Dec 2026 12:53:27 GMT"
         },
         "historical_archive_samples": [
           {
@@ -60,7 +60,7 @@
             "content_range": null,
             "accept_ranges": null,
             "zip_magic_present": true,
-            "body_prefix_sha256": "fc6a30ad27f80857d701903806ad960ba8f9ac59d49723157e96e04cb39abf4b",
+            "body_prefix_sha256": "351f9388eb3e4aca5fa8bff43c9a32819799f1c7d6318299b0bfbb58ef937221",
             "body_bytes": 512,
             "content_type": "application/octet-stream"
           },
@@ -72,7 +72,7 @@
             "content_range": null,
             "accept_ranges": null,
             "zip_magic_present": true,
-            "body_prefix_sha256": "fd6ea40b3c3c64c5441cb53e734e0a7bf4f54bccd3134032e1dc24bfaccdfd0a",
+            "body_prefix_sha256": "e66d94966d945d9eda723819124c694a9bae6801c0773e3237c5027998cf0193",
             "body_bytes": 512,
             "content_type": "application/octet-stream"
           }
@@ -87,14 +87,19 @@
       "details": {
         "documentation": {
           "url": "https://catalog.data.gov/dataset/dol-enforcement-data-inspection",
-          "http_status": 200,
-          "markers_present": true,
-          "missing_markers": [],
-          "content_sha256": "2f7eaad535fcb5d6cdecb0213bab1bb81db1d4abedd17bb183af2835f3e45b24",
-          "content_length_header": "133090",
+          "http_status": 599,
+          "markers_present": false,
+          "missing_markers": [
+            "accessLevel",
+            "public",
+            "accrualPeriodicity",
+            "R/P1D"
+          ],
+          "content_sha256": "ae937890d6d00855f1c807476a9f8ee14b64f9f0c7fbaf49585536ba7eccd0fc",
+          "content_length_header": null,
           "last_modified_header": null
         },
-        "daily_publication_contract_seen": true,
+        "daily_publication_contract_seen": false,
         "historical_archive_reconstructable": false,
         "pit_caveat": "Public daily accrual does not prove an intraday first-public-observation clock or an immutable historical refresh prefix."
       },
@@ -112,8 +117,8 @@
               "issued by FERC",
               "Documents received and issued by FERC"
             ],
-            "content_sha256": "790495be646c27100f18a811ed907c0285e62017e282dd6ab86e99c97f10f231",
-            "content_length_header": "5299",
+            "content_sha256": "55292770812fb496918cf9abac3cdc25f3a139462658862aca75bf1a39ab6d0b",
+            "content_length_header": "5293",
             "last_modified_header": null
           },
           {
@@ -123,8 +128,8 @@
             "missing_markers": [
               "Documents received and issued by FERC"
             ],
-            "content_sha256": "ab0dae53fa72ab1e5978d729879fae980c39e2892bac34cb691dd67f9d7e0e2c",
-            "content_length_header": "5567",
+            "content_sha256": "23af7887ab8f52e3496244951cdfc72a93ae8a9cbe9e1f7b31986f6c86fadd57",
+            "content_length_header": "5560",
             "last_modified_header": null
           }
         ],
@@ -142,16 +147,16 @@
           "http_status": 200,
           "markers_present": true,
           "missing_markers": [],
-          "content_sha256": "a8eeb5d34467337768b40a3563247d9c7f31c40275833308576bb50437d8f07f",
+          "content_sha256": "3bdef5461c0508c9fb5f8d11c4edfafdf23df5ac9281711af573962e2a6d507a",
           "content_length_header": null,
-          "last_modified_header": "Sun, 13 Dec 2026 20:03:11 GMT"
+          "last_modified_header": "Sun, 13 Dec 2026 20:33:58 GMT"
         },
         "download_directory": {
           "url": "https://data.ntsb.gov/avdata",
           "http_status": 200,
           "markers_present": true,
           "missing_markers": [],
-          "content_sha256": "3997a2cf1b3067cb4773b1dc57fbb81d000141564e6997f15e527b387713e64a",
+          "content_sha256": "dd551d27711896773f99e3e49049c86a9370289fb2b645432560da0a3ce1bb74",
           "content_length_header": null,
           "last_modified_header": null
         },
@@ -180,7 +185,7 @@
           "http_status": 200,
           "markers_present": true,
           "missing_markers": [],
-          "content_sha256": "76e249cbb60e47cd6457fd38d8630c13e6ac00f0ac31c999e2170e0b6b3d2445",
+          "content_sha256": "c1eae87b17e4cbe34d50e6bc51988af0d5cf67ff7cf136ae1d8d7f63cebfad6f",
           "content_length_header": null,
           "last_modified_header": null
         },
@@ -222,5 +227,5 @@
     "ORDERS_ENABLED": false,
     "AUTOMATIC_PROMOTION": false
   },
-  "receipt_fingerprint": "9151866d7cddeed74f894ae0410a915b3a640a72c4df913633856de580a12227"
+  "receipt_fingerprint": "9ecb5f25a0a180e595f87aec877521a407925c54b51ec9014739f46379281dc3"
 }
