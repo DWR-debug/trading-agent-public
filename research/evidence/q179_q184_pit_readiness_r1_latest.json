@@ -16,7 +16,7 @@
       "http_status": 200,
       "classification": "SAMPLE_REACHABLE",
       "missing_markers": [],
-      "content_sha256": "0b165528eed10ed815a9cd0d7e3bfc76d76e24b3d8d4c089f774bb722e07caa2"
+      "content_sha256": "bb11e037cb7ede8e07e52f9f32a100d332cf02b294dbbc5f81788f276afae7c8"
     },
     "https://api.nhtsa.gov/recalls/recallsByVehicle?make=acura&model=rdx&modelYear=2012": {
       "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=acura&model=rdx&modelYear=2012",
@@ -27,16 +27,10 @@
     },
     "https://catalog.data.gov/dataset/dol-enforcement-data-inspection": {
       "url": "https://catalog.data.gov/dataset/dol-enforcement-data-inspection",
-      "http_status": 599,
-      "classification": "UNREACHABLE",
-      "missing_markers": [
-        "accessLevel",
-        "public",
-        "accrualPeriodicity",
-        "R/P1D",
-        "inspections conducted by OSHA"
-      ],
-      "content_sha256": "ae937890d6d00855f1c807476a9f8ee14b64f9f0c7fbaf49585536ba7eccd0fc"
+      "http_status": 200,
+      "classification": "SAMPLE_REACHABLE",
+      "missing_markers": [],
+      "content_sha256": "d13937ea0a8cd4094f85abd1565bcfe99f4f9e7094a63e199cf5c49a6dd4ad2a"
     },
     "https://ferc.gov/what-elibrary": {
       "url": "https://ferc.gov/what-elibrary",
@@ -47,7 +41,7 @@
         "Documents received and issued by FERC",
         "download"
       ],
-      "content_sha256": "8cca82ec51c45bb3a12ea3393d3d7745605fa0c323090564ce6bdf2916ec645c"
+      "content_sha256": "d9eb8a0c8b42972876da8a3ec9539b261446333b21a6667ec636b9e424981547"
     },
     "https://www.ferc.gov/about/what-ferc/frequently-asked-questions-faqs/documents-and-filing/elibrary": {
       "url": "https://www.ferc.gov/about/what-ferc/frequently-asked-questions-faqs/documents-and-filing/elibrary",
@@ -58,28 +52,28 @@
         "Documents received and issued by FERC",
         "download"
       ],
-      "content_sha256": "e11649b69cd44e6f32f4d5aa44602e3b70a059b09848330c4e988d98dda6c52f"
+      "content_sha256": "d0fff5a571d72b4ec5c23d3ce838222805fcd472866d6927f60107a87e95310a"
     },
     "https://www.ntsb.gov/safety/data/Pages/Data_Stats.aspx": {
       "url": "https://www.ntsb.gov/safety/data/Pages/Data_Stats.aspx",
       "http_status": 200,
       "classification": "SAMPLE_REACHABLE",
       "missing_markers": [],
-      "content_sha256": "7fa805ab69d7aea3c34c52e1ae1036102109366cd3547c1478972f614045a619"
+      "content_sha256": "f94e75cbc4af3efdf26256039ec3f30de2ff5daea3330ba42abb764cd03ca24d"
     },
     "https://www.ntsb.gov/Pages/CAROL-Data-Dictionary.aspx": {
       "url": "https://www.ntsb.gov/Pages/CAROL-Data-Dictionary.aspx",
       "http_status": 200,
       "classification": "SAMPLE_REACHABLE",
       "missing_markers": [],
-      "content_sha256": "337a4e5c2d349030d728e67adbc53e94eebf74f0c0d788c350537e9616e59190"
+      "content_sha256": "c3556a7cf723c400e7109c13f90e63632847f4c0426db989cb12959f5d64b113"
     },
     "https://opendata.fcc.gov/Wireless/FCC-Universal-Licensing-System-ULS-/x28i-i4z4": {
       "url": "https://opendata.fcc.gov/Wireless/FCC-Universal-Licensing-System-ULS-/x28i-i4z4",
       "http_status": 200,
       "classification": "SAMPLE_REACHABLE",
       "missing_markers": [],
-      "content_sha256": "4140e83ae1412a607feee1fe408c3df429c1be171966a7eb20e0d87abc643d08"
+      "content_sha256": "7664c92068dbe85b68ad28ea982e4d1142238aef071c35a8f585d11cf19aee1b"
     }
   },
   "candidate_results": [
@@ -115,7 +109,7 @@
       "source_id": "OSHA_DATA",
       "pit_status": "PIT_CONTRACT_DEFINED_PENDING_INTRADAY_CLOCK_AND_ISSUER_MAPPING",
       "probe_statuses": [
-        "UNREACHABLE"
+        "SAMPLE_REACHABLE"
       ],
       "clock_contract": "DOL catalog confirms public daily accrual; an exact intraday public observation boundary is still unresolved.",
       "revision_contract": "Dataset refreshes/corrections must be separated from the historical inspection state.",
@@ -197,5 +191,5 @@
     "ORDERS_ENABLED": false,
     "AUTOMATIC_PROMOTION": false
   },
-  "receipt_fingerprint": "6bead86420a8fb414f6812b637564f7dcc568c388484e0ffe8ef1a60c1cb20fc"
+  "receipt_fingerprint": "89730dbe79d0fa839b7ab16a7c7368145b8763f3cac5b7cc3c41d2fc80eafffb"
 }
