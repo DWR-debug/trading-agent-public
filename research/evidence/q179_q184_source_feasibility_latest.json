@@ -18,7 +18,7 @@
         }
       ],
       "clock_contract": "API posted-date fields define public availability; submitted dates are separate.",
-      "content_sha256": "a2fa3ae1a898643919003eac401bb835091b6184769ffa6f24deaace213c0d87"
+      "content_sha256": "6327f258dd61c58173fd6568710d83d78d5d8a3e8d767eb76f20477a34122923"
     },
     "NHTSA_RECALLS": {
       "url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
@@ -35,24 +35,36 @@
         }
       ],
       "clock_contract": "Recall publication date is distinct from the underlying safety-issue report date.",
-      "content_sha256": "53e6c480120d214923d40f317de65e59a3f0012dd0704c3b02c07c6dcaacf5c8"
+      "content_sha256": "ad68e6aca266f490230f06e9360998d1964d647fd550c56f581e2ed414920b25"
     },
     "OSHA_DATA": {
       "url": "https://catalog.data.gov/dataset/dol-enforcement-data-inspection",
-      "http_status": 200,
-      "reachable": true,
-      "required_markers_present": true,
-      "probe_classification": "PASS",
-      "missing_markers": [],
+      "http_status": 599,
+      "reachable": false,
+      "required_markers_present": false,
+      "probe_classification": "UNREACHABLE",
+      "missing_markers": [
+        "accessLevel",
+        "public",
+        "accrualPeriodicity",
+        "R/P1D",
+        "inspections conducted by OSHA"
+      ],
       "attempts": [
         {
           "url": "https://catalog.data.gov/dataset/dol-enforcement-data-inspection",
-          "http_status": 200,
-          "missing_markers": []
+          "http_status": 599,
+          "missing_markers": [
+            "accessLevel",
+            "public",
+            "accrualPeriodicity",
+            "R/P1D",
+            "inspections conducted by OSHA"
+          ]
         }
       ],
       "clock_contract": "The DOL public catalog establishes the dataset boundary; inspection/opening and later catalog refresh times remain distinct.",
-      "content_sha256": "e8cedb4a814d06da40ba459a9110d5119d13d22485a32f42ffe8dee45aaf49a4"
+      "content_sha256": "ae937890d6d00855f1c807476a9f8ee14b64f9f0c7fbaf49585536ba7eccd0fc"
     },
     "FERC_ELIBRARY": {
       "url": "https://ferc.gov/what-elibrary",
@@ -86,7 +98,7 @@
         }
       ],
       "clock_contract": "Issued/received document records are distinct from later corrections and underlying event dates.",
-      "content_sha256": "9311ffb28fbb264f9e5e6c1f2d7bdcf37009cc1465f85052dcf5c1def39d3595"
+      "content_sha256": "6bdd770044eaa511ec7cfdb45f95e82ba9ec928117eafe7bce931991b4f543c7"
     },
     "NTSB_CAROL": {
       "url": "https://www.ntsb.gov/safety/data/pages/data_stats.aspx",
@@ -103,7 +115,7 @@
         }
       ],
       "clock_contract": "Investigation event and publication times remain distinct.",
-      "content_sha256": "8c96753e2093e8728f7db340460e13c82e43367ee620852c343a040858a217b6"
+      "content_sha256": "22331c991e157298950d99f01672e6588d406bf3bf905754e2ea03cf094e830e"
     },
     "FCC_ULS": {
       "url": "https://opendata.fcc.gov/Wireless/FCC-Universal-Licensing-System-ULS-/x28i-i4z4",
@@ -120,7 +132,7 @@
         }
       ],
       "clock_contract": "Transaction identity/date is distinct from daily/weekly dissemination files.",
-      "content_sha256": "870c8c956e146ffcfa5a1c3a4c10403b99eca01308ecb5f79f396ece1afe5221"
+      "content_sha256": "1d7e809b6221fd9af8e6a6eee00676c605b12e4bfdd1e4bb519988f31b3c0311"
     }
   },
   "candidate_results": [
@@ -140,7 +152,7 @@
     },
     {
       "candidate_id": "Q181",
-      "status": "SOURCE_PROBES_PASSED",
+      "status": "BLOCKED_SOURCE_PROBE",
       "source_ids": [
         "OSHA_DATA"
       ]
@@ -191,5 +203,5 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "receipt_fingerprint": "80fc95da5fd6273bb3db0e7ef9d3f63787023848810e5d4a3dcd66e288fd56fa"
+  "receipt_fingerprint": "5e647ac329cf6a589a795c94894d46cbd990897aeb331228fa21adf0505d0557"
 }
