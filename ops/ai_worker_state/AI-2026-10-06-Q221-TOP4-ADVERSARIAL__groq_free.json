@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "8a16f03fbf6636e6bce4717ff62799af6d74160e1d6c260efae632afe9880276",
   "context_fingerprint": "fca22e97174fa0dd40fa39fc32008874634bbf1ba71fb19e2e9e0c18592fd46d",
-  "observed_at_utc": "2026-12-18T12:30:30.841054Z",
+  "observed_at_utc": "2026-12-18T21:51:44.416452Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,24 +42,22 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "SUCCESS",
-  "returncode": 0,
-  "duration_seconds": 3.936,
-  "stdout": "**Q221 USAspending Clock‑Gate Review – Worker Handoff**\n\n| Section | Summary |\n|---------|---------|\n| **Findings** | 1. **Publication‑timing claim** – The script only checks for the presence of the phrases “FOLLOWING MORNING” and “MADE AVAILABLE TO USASPENDING.GOV” in the About‑the‑Data PDF.  No actual timestamp of the data file or the moment the data became available is verified.  <br>2. **Award vs. Modification semantics** – The script looks for the words “CONTRACT OR MODIFICATION” or “CONTRACT AWARD OR MODIFICATION” but does not confirm that award and modification records are distinct, nor that the award data is not a subset of the modification data.  <br>3. **Transaction history** – No transaction data is fetched; the flag `transaction_class_clock_boundaries_verified` remains `False`.  <br>4. **R&D classification** – The flag `rd_classifier_versioned` is `False`; no R&D classification field is examined.  <br>5. **Competition / PSC stability** – PSC codes are not queried; the script does not check whether PSC codes have changed over time.  <br>6. **Recipient‑to‑Issuer mapping** – The flag `recipient_to_issuer_mapping_verified` is `False`; no mapping file is examined.  <br>7. **Parent/Subsidiary changes** – No parent‑/subsidiary data is fetched or compared.  <br>8. **Pre‑event capability proxies** – No proxy data is examined.  <br>9. **Historical‑prefix leakage** – The script does not check whether future production contracts appear in the historical data set.  <br>10. **Missing artifacts** – The script relies solely on the About‑the‑Data PDF and the API docs; it does not use the actual data files, audit logs, versioning metadata, change logs, mapping files, PSC logs, or transaction class boundary logs.  <br>11. **Clock readiness** – All “verified” flags are `False`; the script sets `clock_readiness_scope` to “CURRENT_DOCUMENTATION_ONLY” and never confirms that the documentation actually reflects the data that will be used. |\n| **Counter‑arguments** | • The presence of the phrases in the PDF *does* indicate that the data was intended to be published “following morning”; however, the PDF may be updated after the data release, so the phrase alone is not a deterministic proof of the actual publication time.  <br>• The script’s checks for “CONTRACT OR MODIFICATION” are a minimal sanity check; they do not guarantee that award and modification records are separate or that the award data is not a subset of the modification data.  <br>• The absence of transaction data verification is a deliberate design choice to keep the gate source‑only; however, this leaves the clock vulnerable to mis‑alignment with actual transaction classes.  <br>• R&D classification, PSC stability, and mapping checks are omitted to keep the gate lightweight; nevertheless, their omission is a clear source of uncertainty.  <br>• The script’s reliance on a single PDF and API docs is insufficient to prove historical applicability; the PDF may not reflect changes that occurred after the data release. |\n| **Minimal Deterministic Falsifiers** | 1. **Shift publication date** – Fetch the About‑the‑Data PDF at a time *before* the claimed “following morning” and verify that the phrase is absent.  <br>2. **Award vs. Modification separation** – Query the award endpoint and the modification endpoint for the same contract ID; compare the payloads to confirm they are distinct.  <br>3. **Transaction class boundary** – Request a transaction of class “A” for a date *before* the claimed publication date; if the API returns data, the clock is invalid.  <br>4. **PSC code change** – Retrieve PSC codes for two consecutive months; if the code for a given PSC changes, the stability assumption is falsified.  <br>5. **Recipient‑to‑Issuer mapping drift** – Compare the mapping file for two dates; any change falsifies the mapping assumption.  <br>6. **Parent/Subsidiary change** – Fetch parent/subsidiary relationships for a given entity at two dates; a change falsifies the assumption that the relationship is static.  <br>7. **Pre‑event proxy drift** – Retrieve pre‑event capability proxy data for two dates; a difference falsifies the assumption that the proxy is stable.  <br>8. **Historical‑prefix leakage** – Search the historical data set for a contract that was awarded *after* the historical boundary; its presence falsifies the boundary assumption. |\n| **Exact Missing Artifacts** | • **Data file timestamps** (e.g., `download_timestamp` in the ZIP or CSV metadata).  <br>• **Audit logs / change‑logs** for the About‑the‑Data PDF and the API docs.  <br>• **Versioning metadata** for each data file (e.g., `file_version`, `checksum`).  <br>• **Mapping files**: recipient‑to‑issuer, parent‑to‑subsidiary, PSC code history.  <br>• **Transaction class boundary logs** (e.g., `class_start_date`, `class_end_date`).  <br>• **R&D classification logs** (e.g., `rd_classification_version`).  <br>• **Pre‑event capability proxy logs**.  <br>• **Historical‑prefix boundary definition** (e.g., `historical_boundary_date`). |\n| **Concrete Next Actions** | 1. **Fetch and timestamp** the About‑the‑Data PDF at multiple points (e.g., 12 h before, 6 h before, 1 h before the claimed publication time). 2. **Download the award and modification endpoints** for a representative contract ID and perform a diff. 3. **Query the transaction API** for a specific class on a date prior to the claimed publication date; record the response. 4. **Retrieve PSC code history** for a sample PSC over a 12‑month window. 5. **Download the recipient‑to‑issuer mapping** for two dates separated by at least one month; compare. 6. **Obtain parent/subsidiary data** for a sample entity at two dates; compare. 7. **Collect pre‑event capability proxy data** for two dates; compare. 8. **Search the historical data set** for contracts awarded after the historical boundary; flag any matches. 9. **Document all artifacts** (timestamps, checksums, diffs) in a reproducible artifact bundle. 10. **Update the clock‑gate script** to include at least one of the above checks (e.g., award vs. modification diff) and re‑run. |\n| **Uncertainty** | • The About‑the‑Data PDF may be updated after the data release; the presence of the phrase does not guarantee the exact publication time.  <br>• The API may return data for future contracts in the historical set if the data set is not strictly bounded.  <br>• PSC codes and mapping files may change without documentation, leading to silent drift.  <br>• The current script’s “verified” flags are all `False`; until they are set to `True`, the clock readiness remains unproven.  <br>• The absence of audit logs or versioning metadata means that any change in the data set may go unnoticed. |\n\n**End of",
-  "stderr": "",
+  "status": "RATE_LIMITED",
+  "returncode": 429,
+  "duration_seconds": 0.28,
+  "stdout": "",
+  "stderr": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7152, Requested 5202. Please try again in 32.655s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n",
   "command_binary": "https-groq",
   "api_model": "openai/gpt-oss-20b",
-  "response_id": "chatcmpl-b84d7c75-77d8-43fe-832d-bb2b3acbd8a5",
-  "usage": {
-    "queue_time": 0.075054758,
-    "prompt_tokens": 5069,
-    "prompt_time": 0.271857935,
-    "completion_tokens": 3200,
-    "completion_time": 3.286140014,
-    "total_tokens": 8269,
-    "total_time": 3.5579979489999998,
-    "completion_tokens_details": {
-      "reasoning_tokens": 1577
-    }
+  "response_id": null,
+  "usage": null,
+  "quota_block": {
+    "schema_version": 1,
+    "provider": "groq_free",
+    "blocked_at_utc": "2026-12-18T21:51:44.696643Z",
+    "blocked_until_utc": "2026-12-18T22:51:44.696643Z",
+    "reset_seconds": 3600,
+    "reason": "RESOURCE_EXHAUSTED",
+    "raw_error": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7152, Requested 5202. Please try again in 32.655s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
   }
 }\n
