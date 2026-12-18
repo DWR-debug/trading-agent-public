@@ -35,36 +35,24 @@
         }
       ],
       "clock_contract": "Recall publication date is distinct from the underlying safety-issue report date.",
-      "content_sha256": "ad68e6aca266f490230f06e9360998d1964d647fd550c56f581e2ed414920b25"
+      "content_sha256": "1b83a9f7435d7687a305f4ebd97337c3e6f6664e8b8c5837bb702039bf72af73"
     },
     "OSHA_DATA": {
       "url": "https://catalog.data.gov/dataset/dol-enforcement-data-inspection",
-      "http_status": 599,
-      "reachable": false,
-      "required_markers_present": false,
-      "probe_classification": "UNREACHABLE",
-      "missing_markers": [
-        "accessLevel",
-        "public",
-        "accrualPeriodicity",
-        "R/P1D",
-        "inspections conducted by OSHA"
-      ],
+      "http_status": 200,
+      "reachable": true,
+      "required_markers_present": true,
+      "probe_classification": "PASS",
+      "missing_markers": [],
       "attempts": [
         {
           "url": "https://catalog.data.gov/dataset/dol-enforcement-data-inspection",
-          "http_status": 599,
-          "missing_markers": [
-            "accessLevel",
-            "public",
-            "accrualPeriodicity",
-            "R/P1D",
-            "inspections conducted by OSHA"
-          ]
+          "http_status": 200,
+          "missing_markers": []
         }
       ],
       "clock_contract": "The DOL public catalog establishes the dataset boundary; inspection/opening and later catalog refresh times remain distinct.",
-      "content_sha256": "ae937890d6d00855f1c807476a9f8ee14b64f9f0c7fbaf49585536ba7eccd0fc"
+      "content_sha256": "52be9e851d5e4fccfe52049513b02d614c58c7f8a566081724de76e659ee3690"
     },
     "FERC_ELIBRARY": {
       "url": "https://ferc.gov/what-elibrary",
@@ -98,7 +86,7 @@
         }
       ],
       "clock_contract": "Issued/received document records are distinct from later corrections and underlying event dates.",
-      "content_sha256": "6bdd770044eaa511ec7cfdb45f95e82ba9ec928117eafe7bce931991b4f543c7"
+      "content_sha256": "315c09b85241e9e5af4eca05a2979f80d1f0fcd48d1f667b95cc35acc1a6ec5a"
     },
     "NTSB_CAROL": {
       "url": "https://www.ntsb.gov/safety/data/pages/data_stats.aspx",
@@ -115,7 +103,7 @@
         }
       ],
       "clock_contract": "Investigation event and publication times remain distinct.",
-      "content_sha256": "22331c991e157298950d99f01672e6588d406bf3bf905754e2ea03cf094e830e"
+      "content_sha256": "d2e247c1dd05a1466d2f1e726f6389f28105d4a9d5b4cffbf4118b91c39a6992"
     },
     "FCC_ULS": {
       "url": "https://opendata.fcc.gov/Wireless/FCC-Universal-Licensing-System-ULS-/x28i-i4z4",
@@ -132,7 +120,7 @@
         }
       ],
       "clock_contract": "Transaction identity/date is distinct from daily/weekly dissemination files.",
-      "content_sha256": "1d7e809b6221fd9af8e6a6eee00676c605b12e4bfdd1e4bb519988f31b3c0311"
+      "content_sha256": "27f2b0485654ea48e8437063046c98261c5e155c196031df2e9947a7228badaa"
     }
   },
   "candidate_results": [
@@ -152,7 +140,7 @@
     },
     {
       "candidate_id": "Q181",
-      "status": "BLOCKED_SOURCE_PROBE",
+      "status": "SOURCE_PROBES_PASSED",
       "source_ids": [
         "OSHA_DATA"
       ]
@@ -203,5 +191,5 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "receipt_fingerprint": "5e647ac329cf6a589a795c94894d46cbd990897aeb331228fa21adf0505d0557"
+  "receipt_fingerprint": "936e0c4b2d3fc06482b5332705d62b7d3a98ebbf6fdfb94e95e297e5c2f5a7cc"
 }
