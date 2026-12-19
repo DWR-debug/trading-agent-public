@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "18d8d23cf1400ed1b7061a831bf4c979cb4f275c927689acde28afd448ae2b43",
   "context_fingerprint": "21b09ed5e0acf42b25403dd2963bcae798ddd104089622bbf9e10f9b62a084d2",
-  "observed_at_utc": "2026-12-18T22:26:22.808720Z",
+  "observed_at_utc": "2026-12-19T05:43:47.116240Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,11 +42,35 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "FAILED_PROVIDER",
-  "returncode": null,
-  "duration_seconds": 9.355,
-  "stdout": "",
-  "stderr": "OpenRouterFreeError: OpenRouter response contains no textual content.",
+  "status": "SUCCESS",
+  "returncode": 0,
+  "duration_seconds": 41.993,
+  "stdout": "**Adversarial Methods Review – Q202‑Q204 & Q205 Source/PIT Readiness**  \n\n---\n\n### 1. Findings  \n\n| Candidate | Source‑readiness classification (per `source_readiness_snapshot_guard`) | Durable historical binding present? | Key exposure‑mapping freeze? | Notable confounds / drift risks |\n|-----------|--------------------------------------------------------------------------|------------------------------------|------------------------------|---------------------------------|\n| **Q202**  | **PROVISIONAL_LIVE_PROBE_ONLY** (live endpoint / current hash only)      | No explicit *immutable dated snapshot* or *archive fingerprint* listed in the receipt. | Mapping of “information‑timing” event to issuer is *not* shown as frozen; the receipt references a “latest” JSON file that may be overwritten. | • Same‑day/date‑only leakage (event timestamp vs. public‑observation boundary).<br>• Cross‑candidate overlap – Q202‑Q204 share the identical receipt file, risking conflation of distinct timing mechanisms. |\n| **Q203**  | **PROVISIONAL_LIVE_PROBE_ONLY** (same receipt as Q202)                     | No durable binding evident. | Same mapping freeze issue as Q202. | • Identical confounds as Q202; any mutation test must use the exact same frozen snapshot, which is currently provisional. |\n| **Q204**  | **PROVISIONAL_LIVE_PROBE_ONLY** (same receipt as Q202/Q203)               | No immutable dated snapshot or archive fingerprint present. | No frozen pre‑event exposure mapping; the “information‑timing” event is defined only by the current API response. | • Same‑day leakage; potential for retrospective source‑readiness changes if the underlying JSON is refreshed. |\n| **Q205**  | **Discovery‑only, not yet source/PIT validated** (quarantined channel)   | No receipt bound to an immutable artifact; the NLRB labor‑representation certification has not been anchored to a dated snapshot. | Exposure mapping (issuer ↔ labor‑representation certification) is undefined in the current spec. | • No frozen pre‑event mapping; any “event clock” must be derived from a future public filing, creating same‑day leakage risk.<br>• Potential cross‑family confounding with Q202‑Q204 if the certification is treated as a timing event. |\n\n**Overall assessment:** All candidates in the Q202‑Q204 family and the quarantined Q205 lack a *durable historical artifact* (immutable dated snapshot, archive fingerprint, or vintage hash) that can serve as PIT proof. The current “live endpoint / current hash” evidence is provisional and subject to drift.\n\n---\n\n### 2. Counterarguments / Potential Defenses  \n\n1. **Archive fingerprint claim:** The receipt files may contain an `archive_contract` field that references a historic archive (e.g., an S3 object with a immutable fingerprint).  \n   - *Weakness:* The `source_readiness_snapshot_guard` classifies a receipt as *PROVISIONAL* when **no** `DURABLE_KEYS` (including `archive_fingerprint`) are present. The JSON contents for Q202‑Q204 have not been inspected; without explicit verification that an `archive_fingerprint` exists, the claim remains unproven.\n\n2. **Revision lineage stability:** The receipts may be immutable because they are stored in a version‑controlled repository and the file hash (SHA‑256 of the file) is recorded.  \n   - *Weakness:* File‑level hash does not guarantee *content* immutability over time; a later re‑upload of the same file with altered content would change the hash. A *dated* snapshot (e.g., a timestamped export) is required to bind the content to a specific point in time.\n\n3. **Synthetic mutation tests:** The orthogonal_pit_next_gate compiler may accept the provisional receipts if the mutation tests are run against the *current* API response, thereby “validating” the candidate.  \n   - *Weakness:* The review mandate explicitly forbids using current‑endpoint telemetry as durable evidence. Mutation tests that rely on a mutable live API violate the “immutable dated snapshot” requirement and therefore do not constitute a legitimate falsifier.\n\n---\n\n### 3. Concrete Next Actions (minimal deterministic falsifiers & missing artifacts)\n\n| Candidate | Minimal deterministic falsifier | Exact missing artifact (must be obtained & bound) |\n|-----------|--------------------------------|---------------------------------------------------|\n| **Q202**  | Demonstrate that the *information‑timing* event is anchored to a **dated, immutable snapshot** (e.g., a PDF filing receipt with a verifiable timestamp and SHA‑256 hash) that predates any subsequent API change. | A **dated snapshot file** (e.g., a archived SEC filing or a timestamped export of the timing data) accompanied by its **SHA‑256 fingerprint** and a **recorded observation date** that is *prior* to the candidate’s event clock. |\n| **Q203**  | Show that the *same* immutable snapshot used for Q202 also satisfies the *Q203* timing mechanism, with a **clear, non‑overlapping exposure mapping** (issuer‑specific). | Identical to Q202 **plus** a **candidate‑specific mapping document** that freezes the issuer‑exposure relationship for Q203, signed/hashed and dated. |\n| **Q204**  | Prove that the *information‑timing* event is captured in a **separate, immutable historical record** (different from the Q202‑Q203 snapshot) that can be independently verified. | A **distinct dated snapshot** (different file hash, different observation date) that records the Q204 timing event, with its own **SHA‑256 fingerprint** and **timestamp**. |\n| **Q205**  | Provide an **immutable, dated copy** of the NLRB labor‑representation certification (e.g., a PDF filing with a verifiable filing date and hash) that binds the certification to a specific point in time. | A **frozen certification artifact** (PDF or XML) with **SHA‑256 hash**, **date of issuance**, and a **recorded observation boundary** (e.g., “next regular trading session after issuance”). |\n| **All Q202‑Q204** | Verify that the **revision lineage** of the receipt files is *frozen* (no later amendments) and that the **archive fingerprint** (if any) points to a *historical* archive, not a mutable “latest” version. | **Lineage log** showing the exact commit/tag/hash of the receipt file at the time of the candidate’s definition, plus the **archive fingerprint** of the underlying data (e.g., an S3 object version ID). |\n\n---\n\n### 4. Uncertainty  \n\n- **Content of receipt JSON files** for Q202‑Q204 is not visible in the supplied context; we cannot confirm whether an `archive_fingerprint` or other durable key is present.  \n- **Q205** has never been examined; there is no known receipt or artifact attached to it, so the required frozen certification artifact is completely missing.  \n- **Mapping freeze** (pre‑event exposure) for Q202‑Q204 is assumed absent; without explicit documentation we cannot guarantee that the issuer‑exposure relationship is truly immutable.  \n\n*Resolution of these uncertainties requires obtaining the actual JSON receipt contents, the underlying archived data files, and the NLRB certification document, each with verifiable dates and cryptographic fingerprints.*\n\n---\n\n### 5. Structured Action Handoff  \n\n1. **Inspect receipt files** (`q202_q204_information_timing_feasibility_latest.json` and any related archive contracts) to locate any `archive_fingerprint` or `immutable_historical_snapshot` fields.  \n2. **Obtain a dated, immutable snapshot** for each candidate (Q202, Q203, Q204) that records the timing event and includes a verifiable SHA‑256 hash.  \n3. **Secure a frozen NLRB certification artifact** for Q205, with a clear issuance date and hash, and bind it to the candidate’s exposure mapping.  \n4. **Document revision lineage** for all receipt files, ensuring no later amendments after the candidate definition date.  \n5. **Report back** with the concrete artifacts (file paths, hashes, dates) once they are retrieved; the adversarial review will then be able to classify the source‑feasibility readiness as *DURABLE_HISTORICAL_BOUND* or remain *PROVISIONAL*.  \n\n*All actions are bounded, deterministic, and do not involve performance analysis, asset selection, or live execution.*",
+  "stderr": "",
   "command_binary": "https-openrouter",
-  "api_model": "openrouter/free"
+  "api_model": "openrouter/free",
+  "response_id": "gen-1797659027-mUNvAsesGNma98UIPCYe",
+  "usage": {
+    "prompt_tokens": 5999,
+    "completion_tokens": 2684,
+    "total_tokens": 8683,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 702,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
 }
