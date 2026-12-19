@@ -23,7 +23,7 @@
   },
   "candidate_fingerprint": "233139d7e349e17fa7a4025e8db8f3d6c43798e828bfe5bca1e0c216bdc439d4",
   "candidate_id": "paper-forward-operational-canary-btcusdt-1h-v1-capital-2000",
-  "candle_count": 2475,
+  "candle_count": 2478,
   "candles": [
     {
       "close": 79912.0,
@@ -19824,15 +19824,39 @@
       "open": 46027.35,
       "timestamp": "2026-12-18T22:00:00+00:00",
       "volume": 887.98717
+    },
+    {
+      "close": 45741.63,
+      "high": 45886.58,
+      "low": 45611.9,
+      "open": 45722.05,
+      "timestamp": "2026-12-18T23:00:00+00:00",
+      "volume": 1330.40088
+    },
+    {
+      "close": 46255.51,
+      "high": 46391.25,
+      "low": 45712.16,
+      "open": 45741.62,
+      "timestamp": "2026-12-19T00:00:00+00:00",
+      "volume": 2098.63933
+    },
+    {
+      "close": 47022.05,
+      "high": 47279.22,
+      "low": 46194.05,
+      "open": 46255.51,
+      "timestamp": "2026-12-19T01:00:00+00:00",
+      "volume": 2419.13594
     }
   ],
-  "feed_candle_fingerprint": "e5d9f175473b9ce1b47d7ff7702cf81b382468fe2af67b86339d661d23880203",
-  "feed_fetch_fingerprint": "c16bc9c768ec20e90e81b30f10f9e50c44ddc856d33e60eea585628cf914f653",
-  "feed_receipt_fingerprint": "f4d0767f82a532ae3631c6be703efca0bdad77636e4736677390b6ea25aa38bb",
+  "feed_candle_fingerprint": "5337d806593e0c9ba3ef637947c09fe0a0de0d58b4ee702e59b979a53775c8e0",
+  "feed_fetch_fingerprint": "7318e82f329ba6d2621510c353bae22931d12690357dd98673d3e63264d1b736",
+  "feed_receipt_fingerprint": "d8bf53a5ef7842fe0c6c7753cdb38d8fe0943b625078d19b242ae8a64965e845",
   "freeze_ref": "paper-forward-operational-canary-v1-capital-2000",
-  "input_fingerprint": "5a8d76ec2b7bbd7e2611870af21196fe57f9cc36a051a2a47916b6302a77797e",
+  "input_fingerprint": "b4807af892f30690ca079e7a8aa9ce56638d34beb58422a78f0459a6c9037be8",
   "interval": "1h",
-  "last_market_timestamp_utc": "2026-12-18T22:00:00+00:00",
+  "last_market_timestamp_utc": "2026-12-19T01:00:00+00:00",
   "mode": "PAPER_FORWARD_SHADOW",
   "portfolio": {
     "cash_eur": 2079.2899518449744,
@@ -76751,6 +76775,75 @@
           "signal": "HOLD"
         },
         "unrealized_pnl_eur": 0.0
+      },
+      {
+        "action": "HOLD",
+        "cash_eur": 2079.2899518449744,
+        "close_price": 45741.63,
+        "cumulative_fees_eur": 38.93222921514976,
+        "equity_eur": 2079.2899518449744,
+        "gross_traded_notional_eur": 38932.22921514977,
+        "market_timestamp_utc": "2026-12-18T23:00:00+00:00",
+        "mtm_drawdown_percent": 3.4979130367067457,
+        "position_entry_price": null,
+        "position_entry_timestamp_utc": null,
+        "position_exposure_eur": 0.0,
+        "position_quantity": 0.0,
+        "position_side": null,
+        "realized_drawdown_percent": 3.045444488356075,
+        "realized_pnl_eur": 79.28995184497361,
+        "signal": {
+          "confidence": 0.0,
+          "reason": "Signal Combiner: Score unterhalb der Entscheidungsschwelle.",
+          "signal": "HOLD"
+        },
+        "unrealized_pnl_eur": 0.0
+      },
+      {
+        "action": "HOLD",
+        "cash_eur": 2079.2899518449744,
+        "close_price": 46255.51,
+        "cumulative_fees_eur": 38.93222921514976,
+        "equity_eur": 2079.2899518449744,
+        "gross_traded_notional_eur": 38932.22921514977,
+        "market_timestamp_utc": "2026-12-19T00:00:00+00:00",
+        "mtm_drawdown_percent": 3.4979130367067457,
+        "position_entry_price": null,
+        "position_entry_timestamp_utc": null,
+        "position_exposure_eur": 0.0,
+        "position_quantity": 0.0,
+        "position_side": null,
+        "realized_drawdown_percent": 3.045444488356075,
+        "realized_pnl_eur": 79.28995184497361,
+        "signal": {
+          "confidence": 0.0,
+          "reason": "Signal Combiner: Score unterhalb der Entscheidungsschwelle.",
+          "signal": "HOLD"
+        },
+        "unrealized_pnl_eur": 0.0
+      },
+      {
+        "action": "HOLD",
+        "cash_eur": 2079.2899518449744,
+        "close_price": 47022.05,
+        "cumulative_fees_eur": 38.93222921514976,
+        "equity_eur": 2079.2899518449744,
+        "gross_traded_notional_eur": 38932.22921514977,
+        "market_timestamp_utc": "2026-12-19T01:00:00+00:00",
+        "mtm_drawdown_percent": 3.4979130367067457,
+        "position_entry_price": null,
+        "position_entry_timestamp_utc": null,
+        "position_exposure_eur": 0.0,
+        "position_quantity": 0.0,
+        "position_side": null,
+        "realized_drawdown_percent": 3.045444488356075,
+        "realized_pnl_eur": 79.28995184497361,
+        "signal": {
+          "confidence": 0.0,
+          "reason": "Signal Combiner: Score unterhalb der Entscheidungsschwelle.",
+          "signal": "HOLD"
+        },
+        "unrealized_pnl_eur": 0.0
       }
     ],
     "maximum_mtm_drawdown_percent": 9.7145993828741,
@@ -77051,10 +77144,10 @@
     "orders_enabled": false
   },
   "schema_version": 2,
-  "signal_fingerprint": "e3b70823136248862bc4a4e3fc074aa86b855b80ee777fad4375b373f89a3f05",
+  "signal_fingerprint": "11859e15b7016b62cd55cfb01c751118ada5c91a372b93d20d2e9e2b735c0fd1",
   "started_at_utc": "2026-09-06T20:00:00+00:00",
   "status": "RUNNING",
   "stopped_at_utc": null,
   "symbol": "BTCUSDT",
-  "updated_at_utc": "2026-12-18T22:00:00+00:00"
+  "updated_at_utc": "2026-12-19T01:00:00+00:00"
 }
