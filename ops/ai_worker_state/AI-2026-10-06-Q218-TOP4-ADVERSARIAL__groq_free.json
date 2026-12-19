@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "260d883b1cf1f546683bdd6b17fca3c5b3ef7590e0a952d6f4d5f02c81259085",
   "context_fingerprint": "af33b9bd08de8c944f12d3a4cdc141f7abbbe4c1b589cdd91f1ff50ecf3ee0ec",
-  "observed_at_utc": "2026-12-19T16:55:29.438558Z",
+  "observed_at_utc": "2026-12-19T21:09:53.165012Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,22 +42,24 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "RATE_LIMITED",
-  "returncode": 429,
-  "duration_seconds": 0.322,
-  "stdout": "",
-  "stderr": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5311, Requested 5242. Please try again in 19.1475s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n",
+  "status": "SUCCESS",
+  "returncode": 0,
+  "duration_seconds": 3.258,
+  "stdout": "**Worker Handoff – Q218 Candidate Review (Deterministic Pairing & PIT)**  \n\n| # | Failure Mode | Description | Smallest Deterministic Falsifier | Artifact Required |\n|---|--------------|-------------|----------------------------------|-------------------|\n| 1 | **Missing or Ambiguous Acceptance Timestamp** | The algorithm relies on `acceptance_datetime_found` to gate pairing. If the SEC JSON omits this flag or the timestamp is non‑deterministic (e.g., internal vs. public), the pairing rule may be invalid. | A 10‑K or 8‑K record where `acceptance_datetime_found` is `false` or the timestamp is absent, yet the filing date is present. | SEC submission JSON for a CIK where the `filings` array contains a 10‑K/8‑K with `acceptance_datetime_found: false`. |\n| 2 | **Amendment Mis‑pairing (10‑K/A vs 10‑K)** | The code treats 10‑K/A as a distinct 10‑K, potentially pairing an amendment with an 8‑K that belongs to the original filing. | A 10‑K/A whose `reportDate` precedes the original 10‑K’s `reportDate`, but the algorithm pairs it with an 8‑K that should belong to the original 10‑K. | SEC submission JSON showing a 10‑K/A with earlier `reportDate` than the preceding 10‑K. |\n| 3 | **Report‑Date vs Filing‑Date Ambiguity** | The event clock should be the acceptance timestamp, not the filing or report date. A discrepancy > 1 day can lead to wrong event ordering. | A filing where `filingDate` ≠ `reportDate` by > 1 day, yet the algorithm uses the later date for pairing. | SEC submission JSON where `filingDate` and `reportDate` differ by > 1 day. |\n| 4 | **False Earnings‑Release Pairing** | The rule selects the “latest eligible Item‑2.02/Exhibit‑99.1‑style 8‑K”. If an 8‑K lacks this item, it may still be paired, creating a false earnings‑release signal. | An 8‑K that does **not** contain Item‑2.02/Exhibit‑99.1 but is still chosen as the latest eligible 8‑K. | SEC submission JSON for an 8‑K with no Item‑2.02/Exhibit‑99.1 but with an acceptance timestamp within the interval. |\n| 5 | **Voluntary vs Mandatory 8‑K Classification** | All 8‑Ks are treated as mandatory. Some 8‑Ks are voluntary (e.g., “Voluntary Disclosure” 8‑K). Treating them as mandatory inflates the signal. | A voluntary 8‑K that is paired as if it were mandatory. | SEC submission JSON where the 8‑K has a `voluntary` flag or a `form` code indicating voluntary status. |\n| 6 | **Issuer Identity Drift** | The static `SEC_CIKS` mapping may become stale (e.g., ticker changes, mergers). Pairing may use an outdated CIK, mis‑identifying the issuer. | A symbol that changed CIK between two dates, but the algorithm still uses the old mapping. | Two SEC submission JSONs for the same symbol at different dates showing different CIKs. |\n| 7 | **Semantic Wedge Collapse (Length/Complexity Similarity)** | The candidate’s “semantic wedge” may collapse to a trivial similarity metric (e.g., document length). This would make the wedge non‑orthogonal. | Two filings with similar length/complexity but unrelated content, yet the algorithm treats them as a valid pair. | Pair of SEC filings (e.g., a 10‑K and an unrelated 8‑K) with identical word counts but different subject matter. |\n\n---\n\n### Counterarguments & Observations\n\n1. **Acceptance Timestamp Availability** – SEC JSONs sometimes omit `acceptance_datetime_found` for older filings. The current code silently ignores such cases, potentially biasing the census toward newer filings only.  \n2. **Amendment Handling** – The algorithm does not explicitly check `amendment` flags. A 10‑K/A may be treated as a fresh 10‑K, leading to duplicate or mis‑aligned pairs.  \n3. **Date Ambiguity** – The SEC specification distinguishes `filingDate` (public filing) from `reportDate` (official filing date). The code currently uses `filingDate` for filtering, which may mis‑align the event clock.  \n4. **Earnings‑Release Identification** – The code relies on a string match for “Item‑2.02/Exhibit‑99.1‑style 8‑K” but does not parse the filing content. False positives are possible.  \n5. **Voluntary 8‑K Flag** – SEC JSONs include a `voluntary` boolean for 8‑Ks. The current implementation ignores it.  \n6. **Static CIK Mapping** – The `SEC_CIKS` dictionary is hard‑coded. Corporate actions (mergers, ticker changes) are not reflected, risking identity drift.  \n7. **Semantic Wedge Definition** – The current design does not enforce a non‑trivial semantic similarity metric; length alone could satisfy the pairing rule.\n\n---\n\n### Concrete Next Actions\n\n| # | Action | Owner | Deliverable |\n|---|--------|-------|-------------|\n| 1 | Add a validation step that requires `acceptance_datetime_found == true` for both 10‑K and 8‑K before pairing. | Research Engineer | Updated `sec_submission_census()` with explicit check and error log. |\n| 2 | Detect and flag 10‑K/A and 8‑K/A filings; treat them as amendments and exclude from primary pairing unless explicitly matched to the original filing. | Research Engineer | Amendment detection logic; unit tests with known amendment pairs. |\n| 3 | Enforce `reportDate` as the event clock; reject pairings where `filingDate` ≠ `reportDate` by > 1 day. | Research Engineer | Updated filtering logic; documentation of date‑consistency rule. |\n| 4 | Parse 8‑K content to confirm presence of Item‑2.02/Exhibit‑99.1 before considering it an earnings release. | Research Engineer | Simple XML/HTML parser; test harness with sample 8‑K files. |\n| 5 | Respect the `voluntary` flag in SEC JSON; exclude voluntary 8‑Ks from mandatory pairing. | Research Engineer | Flag check; logging of excluded voluntary filings. |\n| 6 | Replace static `SEC_CIKS` with a dynamic lookup (e.g., from a maintained CIK‑ticker table) and flag any drift. | Research Engineer | CIK‑ticker service; drift detection script. |\n| 7 | Define a minimal semantic similarity metric (e.g., TF‑IDF cosine similarity > 0.7) and enforce it in the pairing rule to prevent wedge collapse. | Research Engineer | Similarity module; threshold tuning guidelines. |\n\n---\n\n### Uncertainty & Risks\n\n- **Data Availability** – Acceptance timestamps may be missing for older filings; the fallback strategy (e.g., using filing date) is not yet defined.  \n- **Parsing Complexity** – Full parsing of 8‑K content for Item‑2.02 may be computationally expensive; a lightweight heuristic may suffice but needs validation.  \n- **CIK Mapping Maintenance** – Keeping the CIK‑ticker mapping up‑to‑date requires an external data source; the reliability of that source is unknown.  \n- **Semantic Metric Choice** – Selecting a similarity threshold that balances false positives/negatives is non‑trivial; the chosen metric may still allow wedge collapse under certain conditions.  \n\nThese actions and observations are strictly for research gate validation and do **not** authorize performance, promotion, or live execution. All artifacts referenced above should be stored in the repository under `research/evidence/` with immutable timestamps for reproducibility.",
+  "stderr": "",
   "command_binary": "https-groq",
   "api_model": "openai/gpt-oss-20b",
-  "response_id": null,
-  "usage": null,
-  "quota_block": {
-    "schema_version": 1,
-    "provider": "groq_free",
-    "blocked_at_utc": "2026-12-19T16:55:29.760302Z",
-    "blocked_until_utc": "2026-12-19T17:55:29.760302Z",
-    "reset_seconds": 3600,
-    "reason": "RESOURCE_EXHAUSTED",
-    "raw_error": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5311, Requested 5242. Please try again in 19.1475s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
+  "response_id": "chatcmpl-91f9ec81-5e89-4abc-a557-cf894522b949",
+  "usage": {
+    "queue_time": 0.136692364,
+    "prompt_tokens": 5068,
+    "prompt_time": 0.269810502,
+    "completion_tokens": 2601,
+    "completion_time": 2.63245144,
+    "total_tokens": 7669,
+    "total_time": 2.902261942,
+    "completion_tokens_details": {
+      "reasoning_tokens": 871
+    }
   }
 }\n
