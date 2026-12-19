@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "18d8d23cf1400ed1b7061a831bf4c979cb4f275c927689acde28afd448ae2b43",
   "context_fingerprint": "21b09ed5e0acf42b25403dd2963bcae798ddd104089622bbf9e10f9b62a084d2",
-  "observed_at_utc": "2026-12-19T12:46:00.805195Z",
+  "observed_at_utc": "2026-12-19T21:40:49.236907Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,35 +42,11 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "SUCCESS",
-  "returncode": 0,
-  "duration_seconds": 21.46,
-  "stdout": "**Findings**  \n- **Q202‑Q204** – Receipts exist (`q202_q204_information_timing_feasibility_latest.json`) but the content is not provided in the context. The source‑readiness guard can only classify them as *PROVISIONAL_LIVE_PROBE_ONLY* unless the JSON contains a durable binding (e.g., `immutable_historical_snapshot`, `snapshot_sha256`, or a verifiable dated archive fingerprint). No such evidence is visible, so their PIT readiness is currently provisional.  \n- **Q205 (NLRB labor‑representation certification)** – No receipt entry is listed in the `RECEIPTS` map; the channel is marked “discovery‑only”. Consequently there is no source‑feasibility evidence to bind to an immutable snapshot, rendering Q205 non‑ready for PIT.  \n- **Current operational snapshot** (`1c72fda6883e80928aed40b0041541e616a81159`) is a hash of the present documentation page, not a dated, immutable historical artifact; it does not satisfy the durability requirement.  \n- The Grok Q194‑Q201 review already established that live endpoint probes and current hashes are not durable proof; the same limitation applies to Q202‑204 and Q205.\n\n**Counterarguments**  \n- *Potential durability of “latest.json” files*: one might argue that the “latest” file is frozen for the trial period. However, without an explicit dated snapshot (e.g., a commit hash with a timestamp or a signed PDF), the file could be overwritten, violating the durability invariant.  \n- *Cross‑candidate overlap*: Q202‑204 share the same “information‑timing” source family, which may cause confounding if the underlying public‑observation clock is not independently frozen. This overlap must be examined to ensure each candidate’s exposure mapping is truly distinct.  \n- *NLRB channel availability*: the absence of a receipt could be due to the channel being newly discovered; until a public, immutable source (e.g., an NLRB filing with a verifiable timestamp) is attached, the channel remains non‑source‑ready.\n\n**Concrete Next Actions**  \n1. **Inspect Q202‑Q204 receipt** – Retrieve `research/evidence/q202_q204_information_timing_feasibility_latest.json` and verify the presence of a durable key (`immutable_historical_snapshot` with a verifiable date, `snapshot_sha256` referencing an immutable archive, or `archive_fingerprint`).  \n   - *Minimal deterministic falsifier*: attempt to modify the “event clock” by ±1 day in the candidate’s logic; if the outcome changes, the clock discipline is violated, confirming provisional status.  \n   - *Exact missing artifact*: a dated, immutable snapshot (e.g., a PDF of the public‑observation record with a verifiable timestamp) or a cryptographic fingerprint of a frozen archive.  \n\n2. **Validate Q205 source readiness** – Search the repository for any existing evidence related to the NLRB labor‑representation certification (e.g., a filing PDF, a public docket entry). If none is found, request the earliest publicly available NLRB certification document, capture its immutable snapshot (timestamped PDF or signed XML), and bind it to a new receipt.  \n   - *Minimal deterministic falsifier*: replace the public‑observation timestamp with the filing date; if the candidate’s inference no longer holds, the clock discipline is breached.  \n   - *Exact missing artifact*: an immutable, dated NLRB certification record (PDF with embedded timestamp or a signed, archived docket entry).  \n\n3. **Confirm frozen exposure mappings** – For each of Q202‑204, verify that the issuer‑to‑exposure mapping used in the candidate contract is immutable (e.g., a version‑locked JSON/YAML file with a known SHA‑256 hash that matches an archived copy).  \n   - *Minimal deterministic falsifier*: alter the mapping (e.g., swap two issuers) and re‑run the candidate’s logic; a change in outcome indicates non‑frozen mapping.  \n   - *Exact missing artifact*: a frozen, hash‑verified mapping file referenced in the candidate spec.  \n\n4. **Document the durability status** – Update the `source_readiness_snapshot_guard.py` classification for Q202‑204 and Q205 once the required immutable artifacts are obtained, changing the status from `PROVISIONAL_LIVE_PROBE_ONLY` to `DURABLE_HISTORICAL_BOUND`.  \n\n**Uncertainty**  \n- The actual content of the Q202‑Q204 receipt JSON is not available; we cannot confirm whether durable bindings exist.  \n- No receipt or evidence for Q205 has been located; its discovery‑only status may be provisional or may lack any viable source at present.  \n- The project’s definition of an “immutable historical snapshot” may differ subtly across candidates, making it unclear whether the required fields are present in the missing files.  \n\n---  \n**Action Handoff**  \n\n```json\n{\n  \"findings\": [\n    \"Q202‑Q204 receipts exist but durability cannot be verified without inspecting the JSON file.\",\n    \"Q205 has no receipt; channel is discovery‑only and not source‑ready.\",\n    \"Current documentation hash is not an immutable dated snapshot.\"\n  ],\n  \"counterarguments\": [\n    \"‘Latest.json’ files may be frozen, but without a verifiable date they are not durable.\",\n    \"Overlap in the information‑timing family could confound exposure mappings.\",\n    \"NLRB channel lacks any public, immutable source evidence.\"\n  ],\n  \"next_actions\": [\n    \"Load and audit q202_q204_information_timing_feasibility_latest.json for durable binding keys.\",\n    \"Identify and capture an immutable, dated NLRB certification record for Q205.\",\n    \"Verify that issuer‑exposure mappings for Q202‑204 are version‑locked and hash‑verified.\",\n    \"Apply cheap falsification tests (clock shift, mapping swap) to confirm clock discipline and frozen mappings.\"\n  ],\n  \"uncertainty\": [\n    \"Content of Q202‑Q204 receipt unknown → durability unverified.\",\n    \"No existing receipt or evidence for Q205 → source readiness unknown.\",\n    \"Definition of immutable snapshot may vary, affecting classification.\"\n  ]\n}\n```",
-  "stderr": "",
+  "status": "FAILED_PROVIDER",
+  "returncode": null,
+  "duration_seconds": 11.733,
+  "stdout": "",
+  "stderr": "OpenRouterFreeError: OpenRouter response contains no textual content.",
   "command_binary": "https-openrouter",
-  "api_model": "openrouter/free",
-  "response_id": "gen-1797684361-cSpndcx6sZx4yXwZmLP0",
-  "usage": {
-    "prompt_tokens": 6004,
-    "completion_tokens": 3050,
-    "total_tokens": 9054,
-    "cost": 0,
-    "is_byok": false,
-    "prompt_tokens_details": {
-      "cached_tokens": 0,
-      "cache_write_tokens": 0,
-      "audio_tokens": 0,
-      "video_tokens": 0
-    },
-    "cost_details": {
-      "upstream_inference_cost": 0,
-      "upstream_inference_prompt_cost": 0,
-      "upstream_inference_completions_cost": 0
-    },
-    "completion_tokens_details": {
-      "reasoning_tokens": 1570,
-      "image_tokens": 0,
-      "audio_tokens": 0
-    }
-  }
+  "api_model": "openrouter/free"
 }
