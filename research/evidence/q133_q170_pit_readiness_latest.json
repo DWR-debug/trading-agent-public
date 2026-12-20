@@ -590,7 +590,7 @@
         "SEC_EDGAR_SUBMISSIONS"
       ],
       "source_sample_statuses": {
-        "PYPI_STATS": "INFRA_ACCESS_BLOCKED",
+        "PYPI_STATS": "SOURCE_DATA_SAMPLE_REACHABLE",
         "SEC_EDGAR_SUBMISSIONS": "SOURCE_DATA_SAMPLE_REACHABLE"
       }
     },
@@ -694,7 +694,7 @@
       }
     }
   ],
-  "receipt_fingerprint": "f0376eba0bb7e0775c6d5c9da22de651bfe253cb801c8bee5a8697140bdc1922",
+  "receipt_fingerprint": "e72a867446d035f6af00ff4bbaaa1e6dcd551d20a4f03200e27ceac4b635be54",
   "receipt_type": "q133_q170_pit_readiness_r1",
   "safety": {
     "AUTOMATIC_PROMOTION": false,
@@ -726,7 +726,7 @@
   },
   "source_results": {
     "BTS_FAF": {
-      "content_sha256": "f99a873f824ac578654c72e156a6ef694002ef941eb2b6ed0a4d703f19f8d0ea",
+      "content_sha256": "729e871e151cd165dd2f11a45862a96fe78bad11b271e7dc7b026cb5db5790ca",
       "http_status": 200,
       "missing_markers": [],
       "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
@@ -734,7 +734,7 @@
       "url": "https://www.bts.gov/faf"
     },
     "CFTC_RELEASE": {
-      "content_sha256": "7a081cbc7ca15ef6b1f7c754571906188c5c122e429a0dbf02cbd20184044ea5",
+      "content_sha256": "566c3dca17829552f5945e9ce41b8cd17468eee7111e9b2dd703d2aa8ec106ad",
       "http_status": 200,
       "missing_markers": [],
       "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
@@ -742,7 +742,7 @@
       "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm"
     },
     "COURTLISTENER": {
-      "content_sha256": "ed20e3f5bde92aa75d11f7e004d4000a30a1e3a193e5c682feeeb070bf433bd6",
+      "content_sha256": "4e59bc21900c546f17f01de0731c456e810e8a95b8e22f28d7ca5cc059e390a5",
       "http_status": 200,
       "missing_markers": [],
       "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
@@ -758,7 +758,7 @@
       "url": "https://api.crossref.org/works?filter=from-created-date:2025-01-01,until-created-date:2025-01-02&rows=1"
     },
     "DOJ_ANTITRUST": {
-      "content_sha256": "5d974bf3b534d236132dc9238d72da0d8834691e5b28ae494c25facc8881f0c7",
+      "content_sha256": "6673cb7df2ef82178946a967678b76734a0bb91d6221d1c66492bd3b25c3f5be",
       "http_status": 404,
       "missing_markers": [
         "Press Releases",
@@ -769,7 +769,7 @@
       "url": "https://www.justice.gov/atr/press-releases"
     },
     "EIA_OPEN": {
-      "content_sha256": "49692f780b40e5ef72f10578c9d6dff2120c68b0dcbb5e7c9ae5cad0a1de7e37",
+      "content_sha256": "a5e33eabd85ac4ab38f9a2e698cfb243cda9f76be3feeb078f487839da8f5e43",
       "http_status": 200,
       "missing_markers": [],
       "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
@@ -795,7 +795,7 @@
       "url": "https://search.ftc.gov/policy-notices/open-government/data-sets"
     },
     "GOVINFO": {
-      "content_sha256": "3aa540429113f2a009f6ec8932db07d6dc75e0a0d6081e91f411abebbda268c9",
+      "content_sha256": "5163df9d2b5f3423d6ba0ce42b2d188d89937d428ca09c2c38f3387ed6c4a821",
       "http_status": 200,
       "missing_markers": [],
       "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
@@ -811,7 +811,7 @@
       "url": "https://lda.gov/api/tos/"
     },
     "NOAA_SWPC": {
-      "content_sha256": "8b0f6aad3207fd58844d1dbf4b2b8f705ade86e22d16eea3532ecde4352cbe21",
+      "content_sha256": "51d0f0d0ce09394f5527df7b800c9c48ac15071eea54b3a82996c1ccc541de02",
       "http_status": 200,
       "missing_markers": [],
       "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
@@ -835,13 +835,10 @@
       "url": "https://api.fda.gov/drug/drugsfda.json?limit=1"
     },
     "PYPI_STATS": {
-      "content_sha256": "9f4db6ae2ec6f3bfbb3903a914e53dab52eba5b1cf9a26974064578a6ec29211",
-      "http_status": 429,
-      "missing_markers": [
-        "data",
-        "last_day"
-      ],
-      "sample_status": "INFRA_ACCESS_BLOCKED",
+      "content_sha256": "a553e2600fb9f0db947f20c2a253d04ce94962b04fd2d1b7031d0255ce780bd3",
+      "http_status": 200,
+      "missing_markers": [],
+      "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
       "source_id": "PYPI_STATS",
       "url": "https://pypistats.org/api/packages/requests/recent"
     },
@@ -854,7 +851,7 @@
       "url": "https://data.sec.gov/submissions/CIK0000320193.json"
     },
     "SEC_FOIA": {
-      "content_sha256": "bcb2fa5cd47f8a3e5509dd97f76b642ba6574e944f422bc2e43f450420bff7ee",
+      "content_sha256": "055a16de561e5ae5befd4b14445e9816a6c247b230b4722b4a4c48c0899cdcab",
       "http_status": 200,
       "missing_markers": [],
       "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
@@ -862,7 +859,7 @@
       "url": "https://www.sec.gov/foia/frequently-requested-documents/foia-logs"
     },
     "USA_SPENDING": {
-      "content_sha256": "bc9cf68b7816505f5dec2edd972b5cc44017707fee0a200f41df4a308ed7f012",
+      "content_sha256": "031626f835c0734e7aceebebd44812b5bd8b0e64a39b824eb3d19e2c4c17a683",
       "http_status": 200,
       "missing_markers": [],
       "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
@@ -870,7 +867,7 @@
       "url": "https://api.usaspending.gov/docs/endpoints"
     },
     "USGS_EARTHQUAKE": {
-      "content_sha256": "149e22c7308ef4bf360f39dd4138c48b1ff4a9b7fdd6d6580a61d54dfacedbd6",
+      "content_sha256": "79cb12c5b28bc5cdfa7ef2614dca6870819f43d68ba407664bfccd62d1051171",
       "http_status": 200,
       "missing_markers": [],
       "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
