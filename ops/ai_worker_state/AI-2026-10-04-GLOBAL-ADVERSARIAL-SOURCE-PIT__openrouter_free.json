@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "18d8d23cf1400ed1b7061a831bf4c979cb4f275c927689acde28afd448ae2b43",
   "context_fingerprint": "21b09ed5e0acf42b25403dd2963bcae798ddd104089622bbf9e10f9b62a084d2",
-  "observed_at_utc": "2026-12-20T05:39:15.926420Z",
+  "observed_at_utc": "2026-12-20T12:52:23.919731Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,11 +42,35 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "FAILED_PROVIDER",
-  "returncode": null,
-  "duration_seconds": 28.662,
-  "stdout": "",
-  "stderr": "OpenRouterFreeError: OpenRouter response contains no textual content.",
+  "status": "SUCCESS",
+  "returncode": 0,
+  "duration_seconds": 40.588,
+  "stdout": "**adversarial-source-pit-review-2026-10-04**\n{{\n  \"schema_version\": \"1.0\",\n  \"task_id\": \"AI-2026-10-04-GLOBAL-ADVERSARIAL-SOURCE-PIT\",\n  \"scope\": \"Provider-neutral adversarial review of source/PIT readiness across Q202-Q204 information-timing family and Q205 NLRB labor-representation channel\",\n  \"source\": \"AdversarialMethodsReviewer\",\n  \"review_date\": \"2026-12-20T08:23:24.548720+00:00\",\n  \"status\": \"REVIEW_COMPLETE_ON_EMBEDDED_ARTIFACTS\",\n  \"scientific_authority\": false,\n  \"performance_authorized\": false,\n  \"promotion_authorized\": false,\n  \"live_execution\": false,\n  \"candidates\": [\"Q202\", \"Q203\", \"Q204\", \"Q205\"],\n  \"core_finding\": \"Current endpoint/API probes, content has",
+  "stderr": "",
   "command_binary": "https-openrouter",
-  "api_model": "openrouter/free"
+  "api_model": "openrouter/free",
+  "response_id": "gen-1797771144-JvMEEvXKgF08tdh2Kmvw",
+  "usage": {
+    "prompt_tokens": 5999,
+    "completion_tokens": 3200,
+    "total_tokens": 9199,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2948,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
 }
