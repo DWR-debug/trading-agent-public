@@ -1,10 +1,10 @@
 # Trading Agent — Current Operational Status
 
-**Current operational snapshot:** `1cd7a2b68226bfb49903ec88d9528fc408ddeac6`
+**Current operational snapshot:** `6d564b49d8e3f9ff7514d40219b9554f18fb1857`
 
 > **BINDING PROJECT STATUTES:** `docs/TRADING_AGENT_PROJECT_STATUTES.md` — **Es darf keine künstliche Arbeit erzeugt werden. Es darf ausschließlich wertvolle und hilfreiche Rechenarbeit ausgeführt werden. Und das so viel wie möglich, kontinuierlich. Wir müssen immer besser werden.**
 
-**Generated (UTC):** `2026-12-20T22:01:21.544290+00:00`
+**Generated (UTC):** `2026-12-21T01:10:13.796744+00:00`
 
 **Repository:** `DWR-debug/trading-agent-public`
 
