@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "8a16f03fbf6636e6bce4717ff62799af6d74160e1d6c260efae632afe9880276",
   "context_fingerprint": "fca22e97174fa0dd40fa39fc32008874634bbf1ba71fb19e2e9e0c18592fd46d",
-  "observed_at_utc": "2026-12-21T14:55:55.623102Z",
+  "observed_at_utc": "2026-12-22T00:23:54.983941Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,24 +42,22 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "SUCCESS",
-  "returncode": 0,
-  "duration_seconds": 3.086,
-  "stdout": "**Worker Handoff – Q221 USAspending Clock Gate Review**\n\n| Section | Content |\n|---------|---------|\n| **Findings** | • The current clock gate (`q221_usaspending_public_clock_gate.py`) infers publication timing solely from the presence of key phrases in the *About‑the‑Data* PDF and the API docs. <br>• No immutable, dated snapshot of the PDF or API docs is captured; the code sets `historical_applicability_proven=False` and `historical_boundary_verified=False`. <br>• Award‑vs‑modification semantics, transaction‑class boundaries, R&D classification, competition fields, PSC stability, recipient‑to‑issuer mapping, and parent/subsidiary changes are **not** validated; the gate merely checks for the existence of certain strings. <br>• The risk that future production contracts (e.g., new award prefixes) are inadvertently treated as historical data is not addressed. |\n| **Counter‑arguments** | • Presence of a phrase (“CONTRACT OR MODIFICATION”, “WITHIN 30 DAYS”, etc.) does **not** guarantee that the PDF was published on the claimed date or that the semantics match the contract’s actual terms. <br>• The API docs may be updated independently of the PDF; a phrase may appear in a later revision but not reflect the historical boundary. <br>• Transaction‑class boundaries (e.g., “FPDS”, “DOD”) can change over time; the gate does not verify that the classes used in the historical period match the current definitions. <br>• PSC codes and competition fields have documented revisions; the gate does not check for stability or historical mapping. <br>• Recipient‑to‑issuer mapping is dynamic (e.g., corporate restructurings); the gate does not confirm that the mapping used for the historical period is still valid. <br>• No check is performed to ensure that award IDs that were later modified are correctly distinguished from new awards. <br>• The gate does not guard against future production contracts (e.g., new award prefixes) being mis‑classified as historical. |\n| **Minimal Deterministic Falsifiers** | 1. **Shift‑date test** – Take a known award published on 2025‑06‑15, shift the claimed publication date by ±1 day, and verify whether the gate still passes. <br>2. **Transaction‑class test** – Query a transaction class that was deprecated after 2024 (e.g., “FOO”) and confirm that the PDF and API docs still reference it; if not, the gate’s assumption about historical applicability fails. <br>3. **Award‑vs‑modification test** – Use an award that was later modified; check that the mapping in the PDF distinguishes the two events. <br>4. **PSC‑stability test** – Pick a PSC code that changed in 2023; verify that the PDF still uses the old code and that the gate does not flag a mismatch. <br>5. **Recipient‑to‑issuer mapping test** – Select a recipient that underwent a corporate split in 2024; confirm that the mapping used in the historical period is still present in the PDF. |\n| **Exact Missing Artifacts** | 1. Immutable, dated snapshot of the *About‑the‑Data* PDF (e.g., SHA‑256 hash + publication timestamp). <br>2. Immutable snapshot of the API documentation (same as above). <br>3. Official publication timestamp for the PDF (e.g., server log or metadata). <br>4. Formal mapping table of award vs. modification semantics (including field definitions). <br>5. Transaction‑class boundary logs for the period 2025‑01‑01 to 2026‑10‑05. <br>6. R&D classification mapping used by USAspending for the same period. <br>7. Competition field definitions and change history. <br>8. PSC code change log (including effective dates). <br>9. Recipient‑to‑issuer mapping history (including corporate restructurings). <br>10. Parent/subsidiary change log for all issuers in the universe. <br>11. Pre‑event capability proxy definitions (e.g., capability‑to‑award mapping). <br>12. Evidence that future production contracts (new award prefixes) are not included in the historical prefix (e.g., a list of prefixes reserved for future use). |\n| **Concrete Next Actions** | 1. **Artifact Request** – Submit a formal request to USAspending for the dated snapshots and logs listed above. <br>2. **Deterministic Test Harness** – Build a lightweight harness that: <br> • Loads the immutable snapshots. <br> • Verifies the presence of the required phrases **and** the exact publication timestamps. <br> • Cross‑checks award vs. modification semantics against the mapping table. <br> • Validates transaction‑class boundaries against the historical logs. <br> • Checks PSC stability and competition field definitions. <br> • Confirms recipient‑to‑issuer mapping and parent/subsidiary changes. <br>3. **Falsifier Execution** – Run the minimal falsifiers above against the harness to expose any gaps. <br>4. **Documentation Update** – If any gaps are found, update the candidate contract documentation to reflect the missing assumptions or to remove the candidate from the current wave. <br>5. **Governance Review** – Present findings to the research governance board for a decision on whether Q221 can proceed to the next gate. |\n| **Uncertainty** | • The current gate’s reliance on string presence may pass even when the underlying semantics are incorrect. <br>• The availability of the required immutable snapshots is uncertain; USAspending may not provide them in a form that can be hashed deterministically. <br>• Historical transaction‑class and PSC change logs may be incomplete or not publicly accessible. <br>• The mapping of award vs. modification semantics may be ambiguous without explicit documentation. <br>• The risk of future production contracts leaking into the historical prefix cannot be ruled out without a formal prefix‑reservation policy. |\n\n*No performance, ranking, tuning, holdout, or promotion decisions are made or implied.*",
-  "stderr": "",
+  "status": "RATE_LIMITED",
+  "returncode": 429,
+  "duration_seconds": 0.46,
+  "stdout": "",
+  "stderr": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5289, Requested 5159. Please try again in 18.36s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n",
   "command_binary": "https-groq",
   "api_model": "openai/gpt-oss-20b",
-  "response_id": "chatcmpl-86b85faa-329d-499e-b2f1-db16ee8e35e2",
-  "usage": {
-    "queue_time": 0.08048701,
-    "prompt_tokens": 5073,
-    "prompt_time": 0.372923731,
-    "completion_tokens": 2389,
-    "completion_time": 2.461488698,
-    "total_tokens": 7462,
-    "total_time": 2.834412429,
-    "completion_tokens_details": {
-      "reasoning_tokens": 1060
-    }
+  "response_id": null,
+  "usage": null,
+  "quota_block": {
+    "schema_version": 1,
+    "provider": "groq_free",
+    "blocked_at_utc": "2026-12-22T00:23:55.443585Z",
+    "blocked_until_utc": "2026-12-22T01:23:55.443585Z",
+    "reset_seconds": 3600,
+    "reason": "RESOURCE_EXHAUSTED",
+    "raw_error": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5289, Requested 5159. Please try again in 18.36s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
   }
 }\n
