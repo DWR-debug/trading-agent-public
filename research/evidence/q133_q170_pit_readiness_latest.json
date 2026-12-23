@@ -131,7 +131,7 @@
       "name": "Federal procurement shock × public contractor",
       "next_gate": "transaction/amendment and public dissemination timestamp contract",
       "performance_authorized": false,
-      "pit_status": "PIT_CONTRACT_UNRESOLVED",
+      "pit_status": "PIT_CONTRACT_DEFINED_PENDING_ARCHIVE",
       "required_contract_dimensions": {
         "archive": [
           "historical transaction reconstruction",
@@ -156,7 +156,7 @@
       ],
       "source_sample_statuses": {
         "SEC_EDGAR_SUBMISSIONS": "SOURCE_DATA_SAMPLE_REACHABLE",
-        "USA_SPENDING": "SOURCE_DATA_SAMPLE_REACHABLE"
+        "USA_SPENDING": "INFRA_ACCESS_BLOCKED"
       }
     },
     {
@@ -494,7 +494,7 @@
       "name": "Federal award concentration × contractor ecosystem",
       "next_gate": "transaction publication/amendment semantics and contractor graph",
       "performance_authorized": false,
-      "pit_status": "PIT_CONTRACT_UNRESOLVED",
+      "pit_status": "PIT_CONTRACT_DEFINED_PENDING_ARCHIVE",
       "required_contract_dimensions": {
         "archive": [
           "historical transaction reconstruction",
@@ -519,7 +519,7 @@
       ],
       "source_sample_statuses": {
         "SEC_EDGAR_SUBMISSIONS": "SOURCE_DATA_SAMPLE_REACHABLE",
-        "USA_SPENDING": "SOURCE_DATA_SAMPLE_REACHABLE"
+        "USA_SPENDING": "INFRA_ACCESS_BLOCKED"
       }
     },
     {
@@ -694,7 +694,7 @@
       }
     }
   ],
-  "receipt_fingerprint": "1211a417e6ea8dcd232a995cfd8aea641022bc477fca8e7903d2eabe1f355c1d",
+  "receipt_fingerprint": "7a172b28da8f0f4e76024a38748a9b3f806b0a8fb0a2be9665e079d169a9984a",
   "receipt_type": "q133_q170_pit_readiness_r1",
   "safety": {
     "AUTOMATIC_PROMOTION": false,
@@ -726,7 +726,7 @@
   },
   "source_results": {
     "BTS_FAF": {
-      "content_sha256": "6150c05ae23e61acbc605f01722050213abfb1627df770bbe658f46fb8df0339",
+      "content_sha256": "13d1d421315d0cbbe6543862a6658d88c395d9c6da72ad2235fc1a5e166e712c",
       "http_status": 200,
       "missing_markers": [],
       "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
@@ -734,7 +734,7 @@
       "url": "https://www.bts.gov/faf"
     },
     "CFTC_RELEASE": {
-      "content_sha256": "7aac2c56691ece6844761d406f3680eb1de0c3c57ec6c185792a30eee5fde09d",
+      "content_sha256": "840ff6ac8ba64fc219a609c4766fd3283fd057e60b065cfd98e9a2b9fae75215",
       "http_status": 200,
       "missing_markers": [],
       "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
@@ -742,7 +742,7 @@
       "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm"
     },
     "COURTLISTENER": {
-      "content_sha256": "48f75affdf739d31dcfa0a87d05161a053802e1a5026481f1081be4fcc98c708",
+      "content_sha256": "2847aef63ccde92030344d8d2cd72b0ce0012853370ed7a1551c0799c3aba848",
       "http_status": 200,
       "missing_markers": [],
       "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
@@ -750,7 +750,7 @@
       "url": "https://www.courtlistener.com/help/"
     },
     "CROSSREF_API": {
-      "content_sha256": "d4d8c6a1eb7a1ad4d9cd8e0d3dee4424861dcc65954f0821b1d4d69016d27d25",
+      "content_sha256": "272e296023a05877060fdb3800259533e7328ad52a85513fa99408dd8c96a93e",
       "http_status": 200,
       "missing_markers": [],
       "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
@@ -758,7 +758,7 @@
       "url": "https://api.crossref.org/works?filter=from-created-date:2025-01-01,until-created-date:2025-01-02&rows=1"
     },
     "DOJ_ANTITRUST": {
-      "content_sha256": "f406d48500e92f1d0040050fcd781b8f5be5329f414ee9d75ca80f2c2bff057a",
+      "content_sha256": "3dcac672bb72faaa71464a47580759ffaf606081bb98befb0790889a18f5dd47",
       "http_status": 404,
       "missing_markers": [
         "Press Releases",
@@ -769,7 +769,7 @@
       "url": "https://www.justice.gov/atr/press-releases"
     },
     "EIA_OPEN": {
-      "content_sha256": "6f04798bedd3a0c69c7ea154119e3919bacd6ba4b13e0425eb17d423bf20f79a",
+      "content_sha256": "d4dd9a80a91aa4a019fee89b10c04aac0099d3ebe55e0b8cb504a052b5b9ae55",
       "http_status": 200,
       "missing_markers": [],
       "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
@@ -795,7 +795,7 @@
       "url": "https://search.ftc.gov/policy-notices/open-government/data-sets"
     },
     "GOVINFO": {
-      "content_sha256": "46036f99a6da215f9783e40a61d8d949b475f7b7207ea5632824a48d83d836ca",
+      "content_sha256": "aff53a54382f10a4010bfd78492b59ba8913031497ea4870f860f898161b40c2",
       "http_status": 200,
       "missing_markers": [],
       "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
@@ -811,7 +811,7 @@
       "url": "https://lda.gov/api/tos/"
     },
     "NOAA_SWPC": {
-      "content_sha256": "3fb4290190dbcdb53ca8f8baa798d76367b705ff1c7bd6737275a514be170057",
+      "content_sha256": "d666f4afeeb2b0610c0223d00f4db5e4b0d97be81c7edd05e4e5d158131f65ad",
       "http_status": 200,
       "missing_markers": [],
       "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
@@ -851,7 +851,7 @@
       "url": "https://data.sec.gov/submissions/CIK0000320193.json"
     },
     "SEC_FOIA": {
-      "content_sha256": "b27197ea867627117eb862bc9a088c0587b23272921e177748519885c6c57b83",
+      "content_sha256": "57ba75cc8998fa06265f4ad99fcf928280f9b8133c75b8265a8f887b2ea9fcbf",
       "http_status": 200,
       "missing_markers": [],
       "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
@@ -859,15 +859,17 @@
       "url": "https://www.sec.gov/foia/frequently-requested-documents/foia-logs"
     },
     "USA_SPENDING": {
-      "content_sha256": "e21014603dff412328f9035eca2920d9aae5cd1dc171ed4877ab46e44035187c",
-      "http_status": 200,
-      "missing_markers": [],
-      "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
+      "content_sha256": "ae937890d6d00855f1c807476a9f8ee14b64f9f0c7fbaf49585536ba7eccd0fc",
+      "http_status": 599,
+      "missing_markers": [
+        "Endpoints do not currently require any authorization"
+      ],
+      "sample_status": "INFRA_ACCESS_BLOCKED",
       "source_id": "USA_SPENDING",
       "url": "https://api.usaspending.gov/docs/endpoints"
     },
     "USGS_EARTHQUAKE": {
-      "content_sha256": "4ca0b27f205b81e792b3f4f4758225882fb468842d13989e922c2fe09ee6479e",
+      "content_sha256": "c974f9f7ac31e167b75427dc10e63b27e917b27e8884c21204d24b78e94684f8",
       "http_status": 200,
       "missing_markers": [],
       "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
