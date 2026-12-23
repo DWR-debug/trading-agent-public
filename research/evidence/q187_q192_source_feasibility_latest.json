@@ -12,8 +12,8 @@
       ],
       "reachable": true,
       "all_urls_reachable": true,
-      "required_markers_present": false,
-      "probe_classification": "UNREACHABLE",
+      "required_markers_present": true,
+      "probe_classification": "PASS",
       "missing_markers": [],
       "attempts": [
         {
@@ -23,12 +23,20 @@
         }
       ],
       "clock_contract": "Award action date is distinct from the time the transaction record becomes publicly retrievable. Formal PIT must prove a public boundary or conservatively shift use to the next eligible session.",
-      "content_sha256": "cb404693504cb34e656d0bd55d9d3269eac7c946dc4368b5f3e6328c8cfa3e67",
+      "content_sha256": "afd56dfed11ad19dbde864c0360250611b5c19f8b6a3012d61cbee186cf05d20",
       "transaction_probe": {
         "url": "https://api.usaspending.gov/api/v2/search/spending_by_transaction/",
-        "http_status": 599,
+        "http_status": 200,
         "required_method": "POST",
-        "required_keys_present": false
+        "required_keys_present": true,
+        "result_keys": [
+          "Action Date",
+          "Award ID",
+          "Recipient Name",
+          "Transaction Amount",
+          "generated_internal_id",
+          "internal_id"
+        ]
       }
     },
     "FDA_SRLC": {
@@ -61,7 +69,7 @@
         }
       ],
       "clock_contract": "Supplement/date/update fields describe the labeling event and database state separately. Exact first-public observation and later corrections must be reconstructed before same-day use.",
-      "content_sha256": "d081c6dfd74186e44acc5f9fbecb0ba8a9abce8f23ebe33813bd63778bebbf04"
+      "content_sha256": "78325b2087545880afc9c05231c0e88dcbd1fea262667227d9eb5a5e9593e72e"
     },
     "CPSC_RECALLS": {
       "urls": [
@@ -95,7 +103,7 @@
         }
       ],
       "clock_contract": "Recall publication state is distinct from incident/manufacture dates. Historical public-observation timing and revisions/withdrawals must be kept separate.",
-      "content_sha256": "bbaf280375098f64a2db1aa84f72d4423299456afeb753ba81d9ee83bfcd4ca7"
+      "content_sha256": "202f750284b30b0e02aef8ed96d9316ec787ee408af293dae4b166439aed1e84"
     },
     "EPA_ECHO": {
       "urls": [
@@ -124,7 +132,7 @@
         }
       ],
       "clock_contract": "Facility/event dates are not interchangeable with the public ECHO refresh/extraction boundary. Historical PIT must use the documented refresh clock and prevent later refreshes from rewriting the prefix.",
-      "content_sha256": "5aedc56a428d6052847f94293253c187f97f5dca2ca466d9cfff47fd395d5342"
+      "content_sha256": "82744e75956dce121e2ee54bed3cd08b55445a57e5dc4d430b702ef5ab64ff7d"
     },
     "USPTO_PATENT": {
       "urls": [
@@ -178,7 +186,7 @@
         }
       ],
       "clock_contract": "Crossref deposit/publication metadata is not automatically an exact public-dissemination timestamp; historical stage ordering must be proven.",
-      "content_sha256": "d7b0e05fea9187eaace1ed4028f9d9798a96bc616c3ced20c8ee8d52b99b582b"
+      "content_sha256": "61091841d2569ea262d43cc5176b2911072ccb6fbebe087efbe2d3032c71a0ea"
     },
     "FDA_SHORTAGES": {
       "urls": [
@@ -228,13 +236,13 @@
         }
       ],
       "clock_contract": "Shortage start/resolution dates are distinct from first public observation. Historical daily-list state must be reconstructed without allowing current records to overwrite earlier prefixes.",
-      "content_sha256": "855899a5cf65e738e317a341de2709d4a37f6b501a2f5361e7506a6563bfa2b9"
+      "content_sha256": "929af85ef9a545c2f91aea42972e78e76072287dca345386f013ba01051a9af7"
     }
   },
   "candidate_results": [
     {
       "candidate_id": "Q187",
-      "status": "BLOCKED_SOURCE_PROBE",
+      "status": "SOURCE_PROBES_PASSED",
       "source_ids": [
         "USASPENDING"
       ]
@@ -301,5 +309,5 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "receipt_fingerprint": "ffe1a473ee5f0ed956cea897854a6c75c832b2b5ae2a46b23e29e1b5ba720940"
+  "receipt_fingerprint": "12a07879d41eeb6ba05c2202b0c89f05f674ce019366120de80defe001a25128"
 }
