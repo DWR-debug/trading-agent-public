@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "task_id": "Q-2026-10-04-Q187-Q192-PIT-READINESS-R1",
   "status": "PIT_READINESS_COMPILATION_COMPLETED",
-  "source_receipt_fingerprint": "b5fdb6767d9acf62d5556ac55e061becf070e6afbf894dc32a8aad6349530082",
+  "source_receipt_fingerprint": "ffe1a473ee5f0ed956cea897854a6c75c832b2b5ae2a46b23e29e1b5ba720940",
   "candidate_results": [
     {
       "candidate_id": "Q187",
-      "source_status": "SOURCE_PROBES_PASSED",
-      "pit_status": "PIT_CONTRACT_DEFINED_PENDING_HISTORICAL_PROOF",
+      "source_status": "BLOCKED_SOURCE_PROBE",
+      "pit_status": "PIT_READINESS_BLOCKED_BY_SOURCE",
       "required_proofs": {
         "historical_transaction_archive_reconstructed": false,
         "public_observation_boundary_proven": false,
@@ -16,7 +16,7 @@
         "revision_history_immutable_prefix_proven": false,
         "same_day_use_proven": false
       },
-      "next_gate": "Run fixed historical archive/clock/mapping/revision census; no performance access",
+      "next_gate": "Repair/source-probe gate before PIT work",
       "performance_authorized": false,
       "selection_allowed": false,
       "ranking_allowed": false,
@@ -138,5 +138,5 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "receipt_fingerprint": "ecb23ffdb0934795600b00d282667f01b8a2aebd86f6a7068dd6b4a449709171"
+  "receipt_fingerprint": "9d71605c1547db7c0e377bff4a76f2b1eba84aba7ce51822e62f61df5d36663b"
 }
