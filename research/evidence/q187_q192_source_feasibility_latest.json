@@ -12,8 +12,8 @@
       ],
       "reachable": true,
       "all_urls_reachable": true,
-      "required_markers_present": true,
-      "probe_classification": "PASS",
+      "required_markers_present": false,
+      "probe_classification": "UNREACHABLE",
       "missing_markers": [],
       "attempts": [
         {
@@ -23,20 +23,12 @@
         }
       ],
       "clock_contract": "Award action date is distinct from the time the transaction record becomes publicly retrievable. Formal PIT must prove a public boundary or conservatively shift use to the next eligible session.",
-      "content_sha256": "a5a780363e06a13b4cce9c623a26f5ae5ccc48ed55745d5d2a039aeaf45d400e",
+      "content_sha256": "cb404693504cb34e656d0bd55d9d3269eac7c946dc4368b5f3e6328c8cfa3e67",
       "transaction_probe": {
         "url": "https://api.usaspending.gov/api/v2/search/spending_by_transaction/",
-        "http_status": 200,
+        "http_status": 599,
         "required_method": "POST",
-        "required_keys_present": true,
-        "result_keys": [
-          "Action Date",
-          "Award ID",
-          "Recipient Name",
-          "Transaction Amount",
-          "generated_internal_id",
-          "internal_id"
-        ]
+        "required_keys_present": false
       }
     },
     "FDA_SRLC": {
@@ -69,7 +61,7 @@
         }
       ],
       "clock_contract": "Supplement/date/update fields describe the labeling event and database state separately. Exact first-public observation and later corrections must be reconstructed before same-day use.",
-      "content_sha256": "c3f3eaba9496ee3b819eda17b2335374dd9e516a0fd5fac895c1b202a0bea0da"
+      "content_sha256": "d081c6dfd74186e44acc5f9fbecb0ba8a9abce8f23ebe33813bd63778bebbf04"
     },
     "CPSC_RECALLS": {
       "urls": [
@@ -132,7 +124,7 @@
         }
       ],
       "clock_contract": "Facility/event dates are not interchangeable with the public ECHO refresh/extraction boundary. Historical PIT must use the documented refresh clock and prevent later refreshes from rewriting the prefix.",
-      "content_sha256": "5ee74161ec8a73e226587241b4926c01f019fbdf62e0d47b3f771d70df71cf29"
+      "content_sha256": "5aedc56a428d6052847f94293253c187f97f5dca2ca466d9cfff47fd395d5342"
     },
     "USPTO_PATENT": {
       "urls": [
@@ -186,7 +178,7 @@
         }
       ],
       "clock_contract": "Crossref deposit/publication metadata is not automatically an exact public-dissemination timestamp; historical stage ordering must be proven.",
-      "content_sha256": "6a1361c4103edfc10ea6fa9af999a34e44ca9271a52f0f047ae081b01a530d67"
+      "content_sha256": "d7b0e05fea9187eaace1ed4028f9d9798a96bc616c3ced20c8ee8d52b99b582b"
     },
     "FDA_SHORTAGES": {
       "urls": [
@@ -236,13 +228,13 @@
         }
       ],
       "clock_contract": "Shortage start/resolution dates are distinct from first public observation. Historical daily-list state must be reconstructed without allowing current records to overwrite earlier prefixes.",
-      "content_sha256": "f7aa4698760343231ecde458f5404669bbb271ee6355a9f901f2b63b5c27c59c"
+      "content_sha256": "855899a5cf65e738e317a341de2709d4a37f6b501a2f5361e7506a6563bfa2b9"
     }
   },
   "candidate_results": [
     {
       "candidate_id": "Q187",
-      "status": "SOURCE_PROBES_PASSED",
+      "status": "BLOCKED_SOURCE_PROBE",
       "source_ids": [
         "USASPENDING"
       ]
@@ -309,5 +301,5 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "receipt_fingerprint": "b5fdb6767d9acf62d5556ac55e061becf070e6afbf894dc32a8aad6349530082"
+  "receipt_fingerprint": "ffe1a473ee5f0ed956cea897854a6c75c832b2b5ae2a46b23e29e1b5ba720940"
 }
