@@ -131,7 +131,7 @@
       "name": "Federal procurement shock × public contractor",
       "next_gate": "transaction/amendment and public dissemination timestamp contract",
       "performance_authorized": false,
-      "pit_status": "PIT_CONTRACT_DEFINED_PENDING_ARCHIVE",
+      "pit_status": "PIT_CONTRACT_UNRESOLVED",
       "required_contract_dimensions": {
         "archive": [
           "historical transaction reconstruction",
@@ -156,7 +156,7 @@
       ],
       "source_sample_statuses": {
         "SEC_EDGAR_SUBMISSIONS": "SOURCE_DATA_SAMPLE_REACHABLE",
-        "USA_SPENDING": "INFRA_ACCESS_BLOCKED"
+        "USA_SPENDING": "SOURCE_DATA_SAMPLE_REACHABLE"
       }
     },
     {
@@ -494,7 +494,7 @@
       "name": "Federal award concentration × contractor ecosystem",
       "next_gate": "transaction publication/amendment semantics and contractor graph",
       "performance_authorized": false,
-      "pit_status": "PIT_CONTRACT_DEFINED_PENDING_ARCHIVE",
+      "pit_status": "PIT_CONTRACT_UNRESOLVED",
       "required_contract_dimensions": {
         "archive": [
           "historical transaction reconstruction",
@@ -519,7 +519,7 @@
       ],
       "source_sample_statuses": {
         "SEC_EDGAR_SUBMISSIONS": "SOURCE_DATA_SAMPLE_REACHABLE",
-        "USA_SPENDING": "INFRA_ACCESS_BLOCKED"
+        "USA_SPENDING": "SOURCE_DATA_SAMPLE_REACHABLE"
       }
     },
     {
@@ -694,7 +694,7 @@
       }
     }
   ],
-  "receipt_fingerprint": "7a172b28da8f0f4e76024a38748a9b3f806b0a8fb0a2be9665e079d169a9984a",
+  "receipt_fingerprint": "2bb78bfbffcd7f7baed572895daede01f5df4399d8e5014c47024951640060fd",
   "receipt_type": "q133_q170_pit_readiness_r1",
   "safety": {
     "AUTOMATIC_PROMOTION": false,
@@ -726,7 +726,7 @@
   },
   "source_results": {
     "BTS_FAF": {
-      "content_sha256": "13d1d421315d0cbbe6543862a6658d88c395d9c6da72ad2235fc1a5e166e712c",
+      "content_sha256": "85d9475250a5dbbb4ef2fe136f35a1a957b53edc1dd2b187ef92703e584b0959",
       "http_status": 200,
       "missing_markers": [],
       "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
@@ -734,7 +734,7 @@
       "url": "https://www.bts.gov/faf"
     },
     "CFTC_RELEASE": {
-      "content_sha256": "840ff6ac8ba64fc219a609c4766fd3283fd057e60b065cfd98e9a2b9fae75215",
+      "content_sha256": "f2c9e14b34be87ef71bb71db05e37c36314c82647e73098f5dad5b80903b8c94",
       "http_status": 200,
       "missing_markers": [],
       "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
@@ -742,7 +742,7 @@
       "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm"
     },
     "COURTLISTENER": {
-      "content_sha256": "2847aef63ccde92030344d8d2cd72b0ce0012853370ed7a1551c0799c3aba848",
+      "content_sha256": "a2c321785f26cb7aaa28dc0ef2f1a99bb92d4a0db34087bf03bee0ed2ca6cce5",
       "http_status": 200,
       "missing_markers": [],
       "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
@@ -750,7 +750,7 @@
       "url": "https://www.courtlistener.com/help/"
     },
     "CROSSREF_API": {
-      "content_sha256": "272e296023a05877060fdb3800259533e7328ad52a85513fa99408dd8c96a93e",
+      "content_sha256": "ba7a006a63cd6b306a8371e6d9916a976dd8f7b7f8ae385160defe82d3b03714",
       "http_status": 200,
       "missing_markers": [],
       "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
@@ -758,7 +758,7 @@
       "url": "https://api.crossref.org/works?filter=from-created-date:2025-01-01,until-created-date:2025-01-02&rows=1"
     },
     "DOJ_ANTITRUST": {
-      "content_sha256": "3dcac672bb72faaa71464a47580759ffaf606081bb98befb0790889a18f5dd47",
+      "content_sha256": "98f8e84380257e8be5dfadd1d940d61a859a50105ab33d2b013608563254cbc9",
       "http_status": 404,
       "missing_markers": [
         "Press Releases",
@@ -769,7 +769,7 @@
       "url": "https://www.justice.gov/atr/press-releases"
     },
     "EIA_OPEN": {
-      "content_sha256": "d4dd9a80a91aa4a019fee89b10c04aac0099d3ebe55e0b8cb504a052b5b9ae55",
+      "content_sha256": "666ebbc9a3618bfe98ab8c733cfa3480aafd884ebbb57b09db66a4aa7d2091bb",
       "http_status": 200,
       "missing_markers": [],
       "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
@@ -777,7 +777,7 @@
       "url": "https://www.eia.gov/opendata/"
     },
     "EPA_ENVIROFACTS": {
-      "content_sha256": "0703eff09d8739f2d0a4a414a1536fce7270a6fc8f8439615fe47ff519d79a0e",
+      "content_sha256": "0f05c7a3f9583bdce21b6176e8c52c4b28623570969ffe9c3265eff9b5add3f2",
       "http_status": 200,
       "missing_markers": [],
       "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
@@ -795,7 +795,7 @@
       "url": "https://search.ftc.gov/policy-notices/open-government/data-sets"
     },
     "GOVINFO": {
-      "content_sha256": "aff53a54382f10a4010bfd78492b59ba8913031497ea4870f860f898161b40c2",
+      "content_sha256": "246fbc8585f706eb8bbb6d8438b01f015a08181c5dcae2236ae9c00ef06e25fa",
       "http_status": 200,
       "missing_markers": [],
       "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
@@ -811,7 +811,7 @@
       "url": "https://lda.gov/api/tos/"
     },
     "NOAA_SWPC": {
-      "content_sha256": "d666f4afeeb2b0610c0223d00f4db5e4b0d97be81c7edd05e4e5d158131f65ad",
+      "content_sha256": "f7f4dff70c7b3d38ffcb818482f91437ffd32b085fc931cf0b69a367ae01fe83",
       "http_status": 200,
       "missing_markers": [],
       "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
@@ -851,7 +851,7 @@
       "url": "https://data.sec.gov/submissions/CIK0000320193.json"
     },
     "SEC_FOIA": {
-      "content_sha256": "57ba75cc8998fa06265f4ad99fcf928280f9b8133c75b8265a8f887b2ea9fcbf",
+      "content_sha256": "8497e6e3472a3802e5cab9127187b994c3d72dfb997828cddbc8db0ffff86667",
       "http_status": 200,
       "missing_markers": [],
       "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
@@ -859,17 +859,15 @@
       "url": "https://www.sec.gov/foia/frequently-requested-documents/foia-logs"
     },
     "USA_SPENDING": {
-      "content_sha256": "ae937890d6d00855f1c807476a9f8ee14b64f9f0c7fbaf49585536ba7eccd0fc",
-      "http_status": 599,
-      "missing_markers": [
-        "Endpoints do not currently require any authorization"
-      ],
-      "sample_status": "INFRA_ACCESS_BLOCKED",
+      "content_sha256": "4be4932c340cb878b400f71a27bb9330b41160b33ed2916dd76e4bd3f0830e8c",
+      "http_status": 200,
+      "missing_markers": [],
+      "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
       "source_id": "USA_SPENDING",
       "url": "https://api.usaspending.gov/docs/endpoints"
     },
     "USGS_EARTHQUAKE": {
-      "content_sha256": "c974f9f7ac31e167b75427dc10e63b27e917b27e8884c21204d24b78e94684f8",
+      "content_sha256": "926c1893fdf36b200a71f8d436c8ba39aec1fe249d8271731e6fd948f7adcba5",
       "http_status": 200,
       "missing_markers": [],
       "sample_status": "SOURCE_DATA_SAMPLE_REACHABLE",
