@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "260d883b1cf1f546683bdd6b17fca3c5b3ef7590e0a952d6f4d5f02c81259085",
   "context_fingerprint": "af33b9bd08de8c944f12d3a4cdc141f7abbbe4c1b589cdd91f1ff50ecf3ee0ec",
-  "observed_at_utc": "2026-12-23T13:35:07.849762Z",
+  "observed_at_utc": "2026-12-23T22:49:42.954518Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,24 +42,22 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "SUCCESS",
-  "returncode": 0,
-  "duration_seconds": 3.248,
-  "stdout": "**Worker Handoff – Q218 Adversarial Review**\n\n| # | Failure Mode | What to Test | Smallest Deterministic Falsifier | Artifact Needed |\n|---|--------------|--------------|----------------------------------|-----------------|\n| 1 | **Mis‑use of SEC acceptance timestamps** | Verify that the 10‑K and 8‑K pairings are based on *public acceptance* timestamps, not on filing or report dates. | Shift the 10‑K acceptance timestamp by +1 day (keeping the filing date fixed) and re‑run the pairing logic. If the 8‑K chosen changes, the algorithm is sensitive to the wrong clock. | A JSON snapshot of a single issuer’s 10‑K and 8‑K records with both filing and acceptance timestamps (e.g., `SEC_CIKS[\"AAPL\"]` from `sec_submission_census()` output). |\n| 2 | **Incorrect handling of filing amendments (10‑K/A, 8‑K/A)** | Ensure that amendments are paired with the *latest* 10‑K/8‑K *before* the amendment’s acceptance. | Replace an amendment’s acceptance timestamp with that of the preceding 10‑K (or 8‑K) and observe whether the algorithm still selects the amendment as the “latest eligible” 8‑K. | A pair of amendment filings (e.g., `10-K/A` and its preceding `10-K`) with their acceptance timestamps in a JSON receipt. |\n| 3 | **Report‑date vs event‑date ambiguity** | Confirm that the event clock uses the *filing* date (public observation) rather than the *report* date (internal event). | Swap the `filingDate` and `reportDate` fields for a 10‑K and re‑run the pairing. If the chosen 8‑K changes, the algorithm is using the wrong date. | A JSON record of a 10‑K with distinct `filingDate` and `reportDate` values. |\n| 4 | **False pairing of earnings releases** | Verify that the 8‑K selected is truly an earnings‑release (Item‑2.02/Exhibit‑99.1) and not a generic 8‑K. | Replace the 8‑K’s `items` list with a non‑earnings‑release item (e.g., Item‑7.01) and check if the algorithm still pairs it. | A minimal 8‑K JSON object containing `form: \"8-K\"`, `items: [\"Item‑2.02\"]` and an alternate object with `items: [\"Item‑7.01\"]`. |\n| 5 | **Voluntary‑vs‑mandatory channel misclassification** | Ensure that the candidate only uses *mandatory* 10‑K/8‑K filings for the pairing rule. | Tag a 10‑K as “voluntary” (e.g., by adding a `voluntary: true` flag) and confirm that the algorithm ignores it. | A 10‑K JSON record with a `voluntary` flag and its acceptance timestamp. |\n| 6 | **Issuer identity drift** | Confirm that the CIK‑to‑symbol mapping remains stable across the census window. | Manually alter the mapping for a single issuer (e.g., change `AAPL`’s CIK to a different number) and observe whether the pairing logic still finds the correct issuer. | The `SEC_CIKS` dictionary used by `sec_submission_census()` and a modified copy with one entry changed. |\n| 7 | **Semantic wedge collapse to length/complexity similarity** | Test whether the candidate’s “semantic wedge” (i.e., the pairing rule) can be reduced to a trivial length‑based similarity (e.g., longest common subsequence of filing dates). | Replace the pairing rule with a simple “choose the 8‑K with the closest filing date” heuristic and compare the resulting pairings. | The original `pairing_rule` string and a new rule string, plus the census output for a small set of issuers. |\n\n---\n\n### Findings\n\n1. **Clock Ambiguity** – The code currently uses `acceptance_datetime_found` for both 10‑K and 8‑K. If the acceptance timestamp is incorrectly parsed or if the SEC API returns a different timestamp than the filing date, pairings may be wrong.\n2. **Amendment Handling** – The algorithm’s “latest eligible” rule may inadvertently pair an amendment with an earlier 10‑K if the amendment’s acceptance timestamp is earlier than the preceding 10‑K’s acceptance.\n3. **Date Field Confusion** – The SEC JSON payload contains both `filingDate` and `reportDate`. The current logic does not explicitly enforce which field is used for the event clock.\n4. **Earnings‑Release Identification** – The code filters on `form` but not on the specific `items` list. Non‑earnings 8‑Ks could be incorrectly paired.\n5. **Voluntary Filings** – The census does not currently distinguish voluntary 10‑K/8‑K filings, potentially contaminating the mandatory channel.\n6. **Issuer Mapping Drift** – The static `SEC_CIKS` mapping is hard‑coded; any change in the SEC’s CIK‑to‑symbol mapping would break the pairing logic.\n7. **Semantic Wedge Validity** – The candidate’s rule may be reducible to a trivial similarity metric, undermining the claim of orthogonal information.\n\n---\n\n### Counterarguments\n\n- The current `sec_submission_census()` function explicitly checks that the 8‑K’s acceptance timestamp falls *after* the preceding 10‑K and *on or before* the target 10‑K. This guards against some clock misuse.\n- The census only includes filings whose `filingDate` is ≤ `FIXED_END`, which mitigates accidental inclusion of future data.\n- The `pairing_rule` string is documented in the code comments, suggesting intent to use acceptance timestamps.\n\nHowever, the above safeguards are not exhaustive and do not address the specific failure modes listed.\n\n---\n\n### Concrete Next Actions\n\n1. **Create a deterministic test harness** that loads a minimal JSON receipt for a single issuer (e.g., AAPL) with known 10‑K, 10‑K/A, 8‑K, and 8‑K/A filings, including all relevant timestamps and item lists.\n2. **Implement the falsifiers** listed in the table above as unit tests that modify the receipt in the prescribed way and assert that the pairing outcome changes (or does not change, as appropriate).\n3. **Document the expected vs. observed pairings** for each falsifier in a separate JSON artifact (`q218_falsifier_results.json`).\n4. **Add a mapping validation step** that cross‑checks the `SEC_CIKS` dictionary against an authoritative source (e.g., a frozen snapshot of the SEC CIK list) before running the census.\n5. **Introduce a voluntary‑filing flag** in the census data and update the pairing logic to skip any filings marked as voluntary.\n6. **Add a rule‑comparison module** that, given two pairing rules (original vs. length‑based), outputs the pairwise differences in issuer‑pairings. Store the comparison in `q218_rule_comparison.json`.\n\nAll artifacts must be immutable snapshots (e.g., stored with a commit hash or timestamp) to satisfy the “frozen historical artifact” requirement.\n\n---\n\n### Uncertainty\n\n- **Timestamp Granularity** – The SEC API may return timestamps with varying precision (seconds vs. milliseconds). It is unclear whether the census logic normalizes these.\n- **Amendment Acceptance Ordering** – The order of acceptance for amendments relative to the original filing is not guaranteed; the census may need to handle edge cases where an amendment is accepted before the original 10‑K.\n- **Voluntary Filing Identification** – The SEC does not provide an explicit “voluntary” flag; inferring it may require heuristic rules that could be brittle.\n- **Mapping Drift Frequency** – The rate at which the SEC updates CIK‑to‑symbol mappings is unknown; a periodic validation schedule may be required.\n\n---\n\n**End of Handoff**",
-  "stderr": "",
+  "status": "RATE_LIMITED",
+  "returncode": 429,
+  "duration_seconds": 1.076,
+  "stdout": "",
+  "stderr": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7159, Requested 6067. Please try again in 39.195s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n",
   "command_binary": "https-groq",
   "api_model": "openai/gpt-oss-20b",
-  "response_id": "chatcmpl-6c10cf94-1581-4f9a-b835-43ff52d42c1d",
-  "usage": {
-    "queue_time": 0.145760364,
-    "prompt_tokens": 5068,
-    "prompt_time": 0.301043015,
-    "completion_tokens": 2281,
-    "completion_time": 2.371161306,
-    "total_tokens": 7349,
-    "total_time": 2.672204321,
-    "completion_tokens_details": {
-      "reasoning_tokens": 553
-    }
+  "response_id": null,
+  "usage": null,
+  "quota_block": {
+    "schema_version": 1,
+    "provider": "groq_free",
+    "blocked_at_utc": "2026-12-23T22:49:44.030926Z",
+    "blocked_until_utc": "2026-12-23T23:49:44.030926Z",
+    "reset_seconds": 3600,
+    "reason": "RESOURCE_EXHAUSTED",
+    "raw_error": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7159, Requested 6067. Please try again in 39.195s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
   }
 }\n
