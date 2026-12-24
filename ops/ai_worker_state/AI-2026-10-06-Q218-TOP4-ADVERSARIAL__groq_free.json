@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "260d883b1cf1f546683bdd6b17fca3c5b3ef7590e0a952d6f4d5f02c81259085",
   "context_fingerprint": "af33b9bd08de8c944f12d3a4cdc141f7abbbe4c1b589cdd91f1ff50ecf3ee0ec",
-  "observed_at_utc": "2026-12-24T13:41:17.274491Z",
+  "observed_at_utc": "2026-12-24T22:45:20.798269Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,22 +42,24 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "RATE_LIMITED",
-  "returncode": 429,
-  "duration_seconds": 0.521,
-  "stdout": "",
-  "stderr": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5006, Requested 5302. Please try again in 17.31s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n",
+  "status": "SUCCESS",
+  "returncode": 0,
+  "duration_seconds": 2.942,
+  "stdout": "**Worker Handoff – Q218 Deterministic Pairing Review**\n\n| # | Failure Mode | Why it matters | Smallest Deterministic Falsifier | Artifact Needed (immutable snapshot) | Counter‑argument / Mitigation |\n|---|--------------|----------------|----------------------------------|--------------------------------------|--------------------------------|\n| 1 | **False pairing of earnings releases** | The rule “latest eligible Item‑2.02/Exhibit‑99.1‑style 8‑K” may match any 8‑K, not just earnings releases, leading to spurious event–outcome links. | A 10‑K followed by two 8‑Ks: one earnings release (Item‑2.02) and one non‑earnings (e.g., Item‑2.01). The algorithm should pick the earnings 8‑K, but if it picks the non‑earnings one, the rule fails. | `SEC_CIKS[\"AAPL\"]` 10‑K (2026‑01‑15) + 8‑K‑earnings (2026‑01‑20) + 8‑K‑non‑earnings (2026‑01‑22) – all in a single `CIK000032019.json` snapshot. | Explicitly filter 8‑Ks by `items` containing “Item‑2.02” or “Exhibit‑99.1” before selecting the latest. |\n| 2 | **Reliance on SEC acceptance timestamps** | Acceptance timestamps can be missing, delayed, or inconsistent across filings. If missing, the rule may fall back to filingDate, corrupting the event clock. | A 10‑K with `acceptanceDatetime` present, followed by an 8‑K with `acceptanceDatetime` missing. The algorithm should still pair correctly; if it fails, the rule is fragile. | `CIK000032019.json` where 8‑K entry has `acceptanceDatetime` omitted. | Add a guard: if `acceptanceDatetime` is missing, use `filingDate` but flag the pair as “timestamp‑fallback” for audit. |\n| 3 | **Handling of amendments (10‑K/A, 8‑K/A)** | Amendments may be treated as new filings, causing duplicate or mis‑ordered pairs. The rule should only pair the *original* 10‑K with the *original* 8‑K. | A 10‑K (2025‑12‑15) followed by a 10‑K/A (2026‑01‑10) and an 8‑K (2026‑01‑12). The algorithm should ignore the amendment when selecting the “latest eligible” 8‑K. | `CIK000032019.json` containing both 10‑K and 10‑K/A entries. | Exclude filings where `form` ends with “/A” from the candidate set. |\n| 4 | **Report‑date vs event‑date ambiguity** | The spec says “public observation boundary of the enforcement state”; using `filingDate` vs `reportDate` can shift the event clock by days. | A 10‑K where `filingDate` = 2026‑01‑15 but `reportDate` = 2026‑01‑14. The algorithm should use the correct date per the rule. | `CIK000032019.json` with differing `filingDate` and `reportDate`. | Clarify rule: use `reportDate` for event clock; if missing, fall back to `filingDate`. |\n| 5 | **Voluntary‑vs‑mandatory channel classification** | 8‑Ks are voluntary; pairing them with 10‑Ks (mandatory) may misclassify the information channel. The rule should annotate the pair as “voluntary‑to‑mandatory” and treat it separately. | A 10‑K followed by an 8‑K that is clearly voluntary (e.g., Item‑2.01). | Same as #1 but with a voluntary 8‑K. | Add metadata flag `channel_type: \"voluntary_to_mandatory\"`; downstream logic must respect it. |\n| 6 | **Issuer identity drift** | The static `SEC_CIKS` mapping may become stale if a symbol changes or a CIK is reassigned. The pairing logic may then pair the wrong issuer. | A symbol that has changed CIK between two filings (e.g., “XYZ” moved from CIK 123456 to 654321). | Two separate `CIK000123456.json` and `CIK000654321.json` snapshots, both containing a 10‑K and 8‑K for the same company name. | Use the `cik` field in the filing itself rather than a hard‑coded map; validate that the company name matches expected issuer. |\n| 7 | **Semantic wedge collapse to trivial similarity** | If the rule reduces to “pair the latest 8‑K after the latest 10‑K”, it may ignore the economic content and become a length‑based heuristic. | A 10‑K followed by two 8‑Ks where one is a press release (non‑material) and the other is a material earnings release. The rule should pick the material one; if it picks the press release, the wedge collapses. | `CIK000032019.json` with two 8‑Ks: one with `items` containing “Item‑2.02” and one without. | Enforce content‑based filtering (e.g., presence of “Item‑2.02” or “Exhibit‑99.1”) before selecting the latest. |\n\n---\n\n### Concrete Next Actions\n\n1. **Create deterministic test harness**  \n   * Pull the exact JSON snapshots listed above (freeze them in `research/evidence/`).  \n   * Run `sec_submission_census()` against each snapshot and capture the `issuer_results` mapping.  \n   * Verify that the pairing logic matches the expected pair per the counter‑argument column.\n\n2. **Add explicit guards in `sec_submission_census()`**  \n   * Exclude amended filings (`form` ending in “/A”).  \n   * Require `acceptanceDatetime` presence; otherwise flag and use `reportDate`.  \n   * Filter 8‑Ks by `items` containing “Item‑2.02” or “Exhibit‑99.1”.\n\n3. **Validate issuer identity mapping**  \n   * Replace hard‑coded `SEC_CIKS` with a lookup that cross‑checks the `cik` field inside each filing.  \n   * Add a sanity check that the company name matches the expected issuer.\n\n4. **Document channel classification**  \n   * In the census output, add a `channel_type` field for each pair.  \n   * Ensure downstream modules can branch on this flag.\n\n5. **Publish falsifier artifacts**  \n   * Store each falsifier JSON in `research/evidence/q218_falsifiers/`.  \n   * Tag them with a clear description and the rule they target.\n\n---\n\n### Uncertainty & Caveats\n\n* The current `sec_submission_census()` implementation is incomplete in the provided snippet; the exact filtering logic for `items` is not shown.  \n* Some SEC filings may have missing or malformed `items` arrays; the rule’s robustness to such cases is unknown.  \n* The mapping from `filingDate` to event clock is ambiguous in the spec; the chosen resolution (use `reportDate`) is a design decision that may need further justification.  \n* The test harness will only cover the specific snapshots; additional edge cases (e.g., multiple amendments, overlapping filing periods) may reveal further weaknesses.\n\n---",
+  "stderr": "",
   "command_binary": "https-groq",
   "api_model": "openai/gpt-oss-20b",
-  "response_id": null,
-  "usage": null,
-  "quota_block": {
-    "schema_version": 1,
-    "provider": "groq_free",
-    "blocked_at_utc": "2026-12-24T13:41:17.796010Z",
-    "blocked_until_utc": "2026-12-24T14:41:17.796010Z",
-    "reset_seconds": 3600,
-    "reason": "RESOURCE_EXHAUSTED",
-    "raw_error": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5006, Requested 5302. Please try again in 17.31s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
+  "response_id": "chatcmpl-09a24efe-c32c-41f2-9249-c234b649927f",
+  "usage": {
+    "queue_time": 0.220030833,
+    "prompt_tokens": 5066,
+    "prompt_time": 0.270588811,
+    "completion_tokens": 2219,
+    "completion_time": 2.278971673,
+    "total_tokens": 7285,
+    "total_time": 2.549560484,
+    "completion_tokens_details": {
+      "reasoning_tokens": 608
+    }
   }
 }\n
