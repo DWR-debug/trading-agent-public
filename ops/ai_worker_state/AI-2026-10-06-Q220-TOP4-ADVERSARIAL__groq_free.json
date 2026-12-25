@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "d419c9dfdfd290b5574db61163ea3c4da86a8a5ab026c6958457871df92a30ee",
   "context_fingerprint": "b6ec90d2fba4a37601738ad0a398b1f9a40520899b55dc3d6bb53635b341f4cf",
-  "observed_at_utc": "2026-12-25T05:45:58.453682Z",
+  "observed_at_utc": "2026-12-25T13:32:31.857630Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,22 +42,24 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "RATE_LIMITED",
-  "returncode": 429,
-  "duration_seconds": 0.295,
-  "stdout": "",
-  "stderr": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7285, Requested 5294. Please try again in 34.3425s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n",
+  "status": "SUCCESS",
+  "returncode": 0,
+  "duration_seconds": 3.981,
+  "stdout": "**Q220 Methods Review – Failure‑Mode Audit**  \n*(No performance, ranking, or promotion claims – purely a research‑support handoff)*  \n\n| # | Failure Mode | Minimal Deterministic Falsifier | Exact Artifact Needed | Counter‑Argument / Mitigation | Next Action |\n|---|--------------|---------------------------------|-----------------------|------------------------------|-------------|\n| 1 | **Presentation‑Role Mapping Inaccuracy** | Load a known XBRL instance that uses the *Presentation* role “us-gaap:FinancialStatementPresentation” and compare the candidate’s mapping to the role hierarchy in the base taxonomy. | `SEC filing 000-000-0000-20210101-10-K` (XBRL instance, `us-gaap` taxonomy) | Candidate may be using a hard‑coded mapping that ignores role inheritance. | Verify mapping logic against the taxonomy’s `<presentationLink>` structure; add unit tests for role resolution. |\n| 2 | **Taxonomy‑Extension Changes Ignored** | Fetch a filing that references a taxonomy extension (e.g., `us-gaap-2022-01-01.xsd`) and check if the candidate loads the extension. | `SEC filing 000-000-0000-20220101-10-K` (XBRL instance referencing extension) | Candidate may assume the base taxonomy is static. | Update the taxonomy loader to detect and load extensions; test with the 2022‑01‑01 extension. |\n| 3 | **Custom Namespace Leakage** | Parse an XBRL instance that declares a custom namespace (e.g., `xmlns:custom=\"http://example.com/custom\"`). | `SEC filing 000-000-0000-20210101-10-K` (XBRL instance with custom namespace) | Candidate may ignore unknown namespaces, leading to missing facts. | Add namespace‑validation step; flag any non‑standard namespace. |\n| 4 | **Section Identity Mis‑alignment** | Compare the candidate’s section‑heading extraction against the SEC’s `<section>` tags in the filing’s HTML. | `SEC filing 000-000-0000-20210101-10-K` (HTML + XBRL) | Candidate may rely on heuristic string matching. | Use the SEC’s `<section>` element hierarchy; add unit tests for heading extraction. |\n| 5 | **Narrative Tokenization Errors** | Tokenize a known narrative block (e.g., “Net income was $1,000,000, up 10%”) and compare to the candidate’s token list. | `SEC filing 000-000-0000-20210101-10-K` (XBRL instance, narrative text) | Candidate may split only on spaces, missing punctuation. | Implement robust tokenization (regex on punctuation, whitespace); test against sample narratives. |\n| 6 | **Amended Filing Handling** | Load an amended filing (e.g., `10-K/A`) and verify the candidate treats it as a separate event rather than merging with the original. | `SEC filing 000-000-0000-20210101-10-K/A` (XBRL instance) | Candidate may overwrite original facts. | Add logic to detect amendment status (`<amendment>` tag) and preserve original context. |\n| 7 | **Future/Current XBRL Contamination** | Use a filing that contains a future‑dated element (e.g., `us-gaap:ProjectedNetIncome` in a 10-K). | `SEC filing 000-000-0000-20210101-10-K` (XBRL instance with future element) | Candidate may incorrectly include future elements in historical analysis. | Flag any element with a future period; exclude from PIT construction. |\n| 8 | **Duplicate Fact Detection** | Parse a filing that intentionally repeats a fact (same context, unit, and concept). | `SEC filing 000-000-0000-20210101-10-K` (XBRL instance with duplicate fact) | Candidate may double‑count. | Add deduplication logic based on `(concept, context, unit)` tuple. |\n| 9 | **Period/Unit/Context Mis‑alignment** | Verify that each fact’s `<period>` matches the `<context>`’s period and that the `<unit>` matches the fact’s unit. | `SEC filing 000-000-0000-20210101-10-K` (XBRL instance with misaligned period/unit) | Candidate may ignore context mismatches. | Validate period/unit consistency; flag mismatches. |\n|10 | **Representation Mismatch vs Filing Length** | Compute the correlation between representation‑mismatch score (e.g., token‑count difference) and filing length across a sample of filings. | Sample set: `SEC filing 000-000-0000-20210101-10-K`, `SEC filing 000-000-0000-20220101-10-K`, `SEC filing 000-000-0000-20230101-10-K` | Candidate may be proxying length for readability. | Perform statistical test (Spearman rank) to confirm or refute correlation; if high, redesign representation metric. |\n\n---\n\n### Counter‑Arguments / Mitigations\n\n| # | Issue | Possible Defense | Suggested Fix |\n|---|-------|------------------|---------------|\n| 1 | Hard‑coded role mapping | Candidate may have verified mapping against a subset of filings. | Expand mapping to full taxonomy hierarchy; add unit tests. |\n| 2 | Extension ignored | Candidate may assume extensions are rare. | Implement dynamic extension discovery; maintain a registry. |\n| 3 | Custom namespace ignored | Candidate may filter out unknown namespaces. | Log unknown namespaces; provide fallback extraction. |\n| 4 | Section identity heuristic | Candidate may rely on regex patterns. | Use SEC’s `<section>` tags; validate against known headings. |\n| 5 | Simple tokenization | Candidate may prioritize speed. | Adopt robust NLP tokenization; benchmark performance impact. |\n| 6 | Amended filings merged | Candidate may treat amendments as updates. | Preserve original event; flag amendment status. |\n| 7 | Future elements included | Candidate may not filter by period. | Exclude facts with future periods from PIT. |\n| 8 | Duplicate facts | Candidate may not deduplicate. | Deduplicate by `(concept, context, unit)` before PIT. |\n| 9 | Context mis‑alignment | Candidate may not validate context. | Enforce strict context‑unit consistency. |\n|10 | Length proxy | Candidate may use length as a quick readability proxy. | Replace with content‑based readability metrics (e.g., Flesch‑Kincaid). |\n\n---\n\n### Concrete Next Actions\n\n1. **Download the SEC Financial Statement Notes archive** (`2009q1_notes.zip`) and verify that all required members (`sub`, `tag`, `dim`, `num`, `txt`, `pre`) are present.  \n2. **Select a representative set of XBRL filings** (10-K, 10-K/A, 10-Q, 8-K) covering:\n   - Base taxonomy only\n   - Taxonomy extensions\n   - Custom namespaces\n   - Future elements\n   - Amended filings\n3. **Run the falsifiers** listed above against the candidate’s PIT compiler (`q104_i19_xbrl_pit_compiler.py` or equivalent) and capture any mismatches.  \n4. **Document any failures** with the exact artifact and line numbers.  \n5. **Update the candidate’s source contract** to include explicit handling for each failure mode (e.g., taxonomy‑extension loader, custom‑namespace validator).  \n6. **Re‑run the `q220_fsn_schema_gate.py`** to ensure the archive schema still satisfies the contract after modifications.  \n\n---\n\n### Uncertainty & Open Questions\n\n- The current candidate’s handling of **future XBRL elements** is unclear; the falsifier may not capture all edge cases.  \n- **Correlation between representation mismatch and filing length** requires a larger sample to be statistically meaningful.  \n- The **custom namespace policy** (whether to ignore or process) is not defined in the contract; further discussion with domain experts is needed.  \n- The **tokenization strategy** may need to balance performance vs. accuracy; benchmarking is required.  \n\n*End of handoff.*",
+  "stderr": "",
   "command_binary": "https-groq",
   "api_model": "openai/gpt-oss-20b",
-  "response_id": null,
-  "usage": null,
-  "quota_block": {
-    "schema_version": 1,
-    "provider": "groq_free",
-    "blocked_at_utc": "2026-12-25T05:45:58.749100Z",
-    "blocked_until_utc": "2026-12-25T06:45:58.749100Z",
-    "reset_seconds": 3600,
-    "reason": "RESOURCE_EXHAUSTED",
-    "raw_error": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7285, Requested 5294. Please try again in 34.3425s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
+  "response_id": "chatcmpl-0498a3bb-2a3e-45f1-b63a-3cb1af0da153",
+  "usage": {
+    "queue_time": 0.223644172,
+    "prompt_tokens": 5092,
+    "prompt_time": 0.270004569,
+    "completion_tokens": 3124,
+    "completion_time": 3.18107568,
+    "total_tokens": 8216,
+    "total_time": 3.451080249,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1374
+    }
   }
 }\n
