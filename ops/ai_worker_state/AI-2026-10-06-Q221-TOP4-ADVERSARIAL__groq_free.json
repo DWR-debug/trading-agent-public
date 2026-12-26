@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "8a16f03fbf6636e6bce4717ff62799af6d74160e1d6c260efae632afe9880276",
   "context_fingerprint": "fca22e97174fa0dd40fa39fc32008874634bbf1ba71fb19e2e9e0c18592fd46d",
-  "observed_at_utc": "2026-12-26T05:40:09.182268Z",
+  "observed_at_utc": "2026-12-26T12:50:45.136712Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,22 +42,24 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "RATE_LIMITED",
-  "returncode": 429,
-  "duration_seconds": 0.987,
-  "stdout": "",
-  "stderr": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6769, Requested 5381. Please try again in 31.125s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n",
+  "status": "SUCCESS",
+  "returncode": 0,
+  "duration_seconds": 3.953,
+  "stdout": "**Worker Handoff – Q221 USAspending Clock & Data‑Integrity Review**\n\n| Section | Summary |\n|---------|---------|\n| **Findings** | • The current `q221_usaspending_public_clock_gate.py` only scans the *About‑the‑Data* PDF and the API docs for a handful of keyword phrases.  <br>• No actual timestamps, transaction IDs, or data payloads are examined.  <br>• Flags such as `historical_applicability_proven`, `transaction_class_clock_boundaries_verified`, `recipient_to_issuer_mapping_verified`, `psc_stability_verified`, `rd_classifier_versioned`, and `parent_subsidiary_changes_verified` are all set to `False` and never updated.  <br>• Award‑vs‑modification semantics, R&D classification, competition fields, PSC stability, and recipient‑to‑issuer mapping are **not** validated at all.  <br>• The code does not check that the “publication following morning” or “within five days” language applies to *each* transaction class (award, modification, contract, etc.).  <br>• There is no guard against future production contracts being inadvertently included in the historical prefix.  <br>• The PDF may be stale; the API may not reflect the latest data; and the presence of a phrase in the PDF does not guarantee that the data was actually published on the claimed date. |\n| **Counter‑arguments** | • Relying solely on keyword presence in a single PDF is insufficient for establishing a deterministic public‑observation clock.  <br>• The PDF is a *document* that can be updated without changing the underlying data; it does not encode the actual publication timestamps.  <br>• The API endpoint may return data that is out‑of‑sync with the PDF, especially for transaction classes that have different release schedules (e.g., award vs. modification).  <br>• Without parsing the actual transaction payloads, we cannot confirm that award dates precede modification dates, that R&D flags are set correctly, or that PSC codes are stable.  <br>• The risk of future production contracts leaking into the historical prefix is real if the data source does not enforce a hard cut‑off on contract start dates.  <br>• The current code does not verify that the “contract update within five days” clause applies to *all* transaction classes, nor does it confirm that the “three business days” rule for FPDS or the “within 30 days” FAR exception hold for each class. |\n| **Minimal Deterministic Falsifiers** | 1. **Award‑vs‑Modification Timing** – Fetch a known award and its subsequent modification via the API; assert that the modification timestamp is strictly after the award timestamp and that both fall within the claimed 5‑day window.  <br>2. **Transaction History Completeness** – For a sample transaction class (e.g., award), compare the count of records returned by the API against the count listed in the PDF’s “Transaction Summary” table.  <br>3. **R&D Classification** – Verify that the `R&D` field in the transaction payload matches the classification indicated in the PDF’s “R&D Expenditure” section.  <br>4. **Competition Fields** – Ensure that the `Competition` field is present and non‑null for all transactions in the sample set.  <br>5. **PSC Stability** – Cross‑check PSC codes for a set of contracts across two consecutive fiscal years; assert that the same PSC code maps to the same description.  <br>6. **Recipient‑to‑Issuer Mapping** – For each transaction, confirm that the `RecipientID` matches the `IssuerID` in the SEC filing metadata (or a trusted mapping table).  <br>7. **Parent/Subsidiary Changes** – Pull the corporate hierarchy for a sample issuer and verify that any parent changes are reflected in the transaction metadata.  <br>8. **Pre‑Event Capability Proxies** – Check that the `Capability` field is populated for all pre‑award transactions.  <br>9. **Historical Prefix Leakage** – For a set of contracts,",
+  "stderr": "",
   "command_binary": "https-groq",
   "api_model": "openai/gpt-oss-20b",
-  "response_id": null,
-  "usage": null,
-  "quota_block": {
-    "schema_version": 1,
-    "provider": "groq_free",
-    "blocked_at_utc": "2026-12-26T05:40:10.169609Z",
-    "blocked_until_utc": "2026-12-26T06:40:10.169609Z",
-    "reset_seconds": 3600,
-    "reason": "RESOURCE_EXHAUSTED",
-    "raw_error": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6769, Requested 5381. Please try again in 31.125s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
+  "response_id": "chatcmpl-00265732-c6e4-496b-aee9-ff5ea620a223",
+  "usage": {
+    "queue_time": 0.066281083,
+    "prompt_tokens": 5070,
+    "prompt_time": 0.308499496,
+    "completion_tokens": 3200,
+    "completion_time": 3.275037266,
+    "total_tokens": 8270,
+    "total_time": 3.583536762,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2313
+    }
   }
 }\n
