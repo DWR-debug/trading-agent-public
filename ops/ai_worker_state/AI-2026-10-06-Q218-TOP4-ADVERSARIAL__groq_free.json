@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "260d883b1cf1f546683bdd6b17fca3c5b3ef7590e0a952d6f4d5f02c81259085",
   "context_fingerprint": "af33b9bd08de8c944f12d3a4cdc141f7abbbe4c1b589cdd91f1ff50ecf3ee0ec",
-  "observed_at_utc": "2026-12-27T05:29:59.551031Z",
+  "observed_at_utc": "2026-12-27T13:00:24.787206Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,24 +42,22 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "SUCCESS",
-  "returncode": 0,
-  "duration_seconds": 3.754,
-  "stdout": "**Worker Handoff – Q218 Candidate Gate Review**\n\n| # | Failure Mode | Description | Smallest Deterministic Falsifier | Artifact Required |\n|---|--------------|-------------|----------------------------------|-------------------|\n| 1 | **Incorrect 10‑K → 8‑K pairing** | The compiler pairs the *latest* 8‑K whose SEC‑acceptance timestamp falls in the interval (prev‑10K acceptance, target‑10K acceptance]. If an 8‑K is omitted or a non‑Item‑2.02 8‑K is chosen, the pair is invalid. | A 10‑K with acceptance = 2026‑09‑15 10:00 UTC and an 8‑K with acceptance = 2026‑09‑10 12:00 UTC (outside the interval) that the compiler still selects. | JSON snippet from `CIK{padded}.json` showing `filingDate`, `reportDate`, `accessionNumber`, `primaryDocument`, `items`, and `acceptanceDatetime` for both filings. |\n| 2 | **Missing or mis‑parsed SEC‑acceptance timestamps** | The compiler relies on `acceptance_datetime_found`. If the timestamp is missing, incorrectly parsed, or derived from the filing date instead of the acceptance date, the event clock is wrong. | A filing where the SEC‑acceptance timestamp is `null` but the compiler treats it as present. | Raw SEC submission JSON for the filing, plus the compiler’s extracted `acceptance_datetime_found` flag. |\n| 3 | **Filing amendments mis‑treated as new events** | Amendments to 10‑K/8‑K (e.g., 10‑K/A, 8‑K/A) may be paired with the original filing, inflating pair counts. | A 10‑K/A dated 2026‑09‑20 paired with a 10‑K dated 2026‑09‑15, where the compiler counts the amendment as a separate “latest_10k”. | Amendment metadata (filingDate, reportDate, accessionNumber) and the original filing metadata. |\n| 4 | **Report‑date vs event‑date ambiguity** | The event clock should use the SEC‑acceptance timestamp, not the report or filing date. If the compiler uses the latter, the wedge collapses to a simple date shift. | A filing where `filingDate` = 2026‑09‑15, `reportDate` = 2026‑09‑14, but the compiler uses `reportDate` as the event time. | Full filing metadata and the compiler’s internal timestamp used for pairing. |\n| 5 | **False pairing of earnings releases** | The rule requires an Item‑2.02/Exhibit‑99.1‑style 8‑K. If the compiler accepts any 8‑K, earnings‑release signals are contaminated. | An 8‑K with `items` not containing `Item-2.02` that the compiler still flags as a valid earnings release. | The `items` array from the 8‑K JSON, plus the compiler’s `pairability_observed` flag. |\n| 6 | **Voluntary vs mandatory channel mis‑classification** | The candidate distinguishes between mandatory 8‑Ks (e.g., 8‑K/A) and voluntary 8‑Ks. If the compiler treats all 8‑Ks as mandatory, the semantic wedge is lost. | A voluntary 8‑K (e.g., 8‑K/A) that the compiler counts as mandatory in `pairable_report_period_count`. | Filing type metadata (`form` field) and the compiler’s classification logic. |\n| 7 | **Issuer identity drift** | The mapping from symbol → CIK may change over time. If the compiler uses a stale mapping, pairings may be assigned to the wrong issuer. | A symbol whose CIK changed between 2025‑01‑01 and 2026‑10‑05, but the compiler still uses the old CIK for pairing. | Historical CIK mapping file (e.g., `SEC_CIKS` dict) and the compiler’s lookup table. |\n| 8 | **Semantic wedge collapse to length/complexity/global similarity** | If the 8‑K is essentially a re‑file of the 10‑K (same content, same acceptance date), the wedge provides no new information. | A 10‑K and an 8‑K with identical `primaryDocument` and identical `acceptanceDatetime`. | Hashes of the `primaryDocument` files and the acceptance timestamps. |\n\n---\n\n### Counterarguments (what the current design claims)\n\n| # | Design Claim | Potential Defense |\n|---|--------------|-------------------|\n| 1 | The compiler explicitly filters `form` in `{10‑K,10‑K/A,8‑K,8‑K/A}` and checks `items` for `Item‑2.02`. | The code may already enforce this; the falsifier must show a real 8‑K that slips through. |\n| 2 | `acceptance_datetime_found` is set only when the SEC header contains a valid timestamp. | The timestamp extraction logic may be robust; the falsifier must demonstrate a header lacking the field. |\n| 3 | Amendments are treated as separate filings; the compiler only considers the *latest* 10‑K. | The compiler may ignore amendments in the pairing logic; the falsifier must show an amendment that is incorrectly counted. |\n| 4 | The event clock uses `acceptanceDatetime` extracted from the SEC header. | The compiler may default to `filingDate` if `acceptanceDatetime` is missing; the falsifier must show this fallback. |\n| 5 | `pairability_observed` is set only when an 8‑K meets the Item‑2.02 criteria. | The flag may be set incorrectly due to parsing errors; the falsifier must show a mismatch. |\n| 6 | Voluntary vs mandatory is inferred from `form` and `items`. | The compiler may not distinguish; the falsifier must show a voluntary 8‑K counted as mandatory. |\n| 7 | The CIK mapping is loaded from a static dict (`SEC_CIKS`). | The mapping may be outdated; the falsifier must show a symbol that changed CIK during the window. |\n| 8 | The wedge is defined by the time difference between 10‑K and 8‑K acceptance. | If the 8‑K is a re‑file, the time difference is zero; the falsifier must show identical timestamps. |\n\n---\n\n### Concrete Next Actions\n\n1. **Extract a minimal filing pair** that violates each rule:\n   - Pull the raw JSON for a 10‑K and an 8‑K that meet the falsifier conditions above.\n   - Store them in a dedicated folder `tests/q218_falsifiers/`.\n\n2. **Run the compiler on the falsifier set**:\n   - Capture the compiler’s output (`q218_sec_pair_census`) and compare against expected values.\n   - Verify that the compiler flags the failure (e.g., `pairability_observed` = false).\n\n3. **Validate timestamp extraction**:\n   - For each filing, manually parse the SEC header to confirm the acceptance timestamp.\n   - Compare with the compiler’s `acceptance_datetime_found` flag.\n\n4. **Check CIK mapping drift**:\n   - Query the SEC CIK change history for symbols in `SEC_CIKS`.\n   - Verify that the compiler uses the correct CIK for each filing.\n\n5. **Document the wedge collapse**:\n   - Compute the hash of the `primaryDocument` for a 10‑K/8‑K pair.\n   - If hashes match and timestamps are identical, record this as a wedge collapse case.\n\n6. **Prepare a report** summarizing:\n   - Which failure modes were observed.\n   - The exact artifacts used.\n   - The compiler’s behavior versus the expected behavior.\n\n---\n\n### Uncertainty & Open Questions\n\n- **Header parsing robustness**: The compiler’s acceptance‑datetime extraction may rely on fragile regexes; we cannot guarantee it works for all SEC header variants without inspecting the code paths.\n- **Amendment handling**: The current spec does not detail how amendments are treated; the falsifier may need to explore multiple amendment scenarios.\n- **Voluntary vs mandatory logic**: The compiler’s source may not expose a clear flag; we may need to infer from `form` and `items`.\n- **CIK drift detection**: The static `SEC_CIKS` dict may not reflect all changes; we need to confirm whether the compiler updates this mapping dynamically.\n- **Semantic wedge definition**: The wedge is defined implicitly by the event clock; without a formal specification, we must rely on empirical evidence of identical timestamps.\n\n---",
-  "stderr": "",
+  "status": "RATE_LIMITED",
+  "returncode": 429,
+  "duration_seconds": 0.44,
+  "stdout": "",
+  "stderr": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5115, Requested 5958. Please try again in 23.0475s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n",
   "command_binary": "https-groq",
   "api_model": "openai/gpt-oss-20b",
-  "response_id": "chatcmpl-fb6f9b97-92cc-405b-87cb-726e0f7bffe9",
-  "usage": {
-    "queue_time": 0.066246233,
-    "prompt_tokens": 5069,
-    "prompt_time": 0.296077381,
-    "completion_tokens": 3057,
-    "completion_time": 3.13673614,
-    "total_tokens": 8126,
-    "total_time": 3.432813521,
-    "completion_tokens_details": {
-      "reasoning_tokens": 1186
-    }
+  "response_id": null,
+  "usage": null,
+  "quota_block": {
+    "schema_version": 1,
+    "provider": "groq_free",
+    "blocked_at_utc": "2026-12-27T13:00:25.227717Z",
+    "blocked_until_utc": "2026-12-27T14:00:25.227717Z",
+    "reset_seconds": 3600,
+    "reason": "RESOURCE_EXHAUSTED",
+    "raw_error": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5115, Requested 5958. Please try again in 23.0475s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
   }
 }\n
