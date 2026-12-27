@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "8a16f03fbf6636e6bce4717ff62799af6d74160e1d6c260efae632afe9880276",
   "context_fingerprint": "fca22e97174fa0dd40fa39fc32008874634bbf1ba71fb19e2e9e0c18592fd46d",
-  "observed_at_utc": "2026-12-27T05:29:59.884469Z",
+  "observed_at_utc": "2026-12-27T13:00:23.913559Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,22 +42,24 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "RATE_LIMITED",
-  "returncode": 429,
-  "duration_seconds": 0.31,
-  "stdout": "",
-  "stderr": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5250, Requested 5323. Please try again in 19.2975s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n",
+  "status": "SUCCESS",
+  "returncode": 0,
+  "duration_seconds": 3.082,
+  "stdout": "**Worker Handoff – Q221 USAspending Clock & Data‑Integrity Review**\n\n| Section | Content |\n|---------|---------|\n| **Findings** | 1. **Publication‑Timing Claims** – The `q221_usaspending_public_clock_gate.py` script only searches the “About‑the‑Data” PDF for the phrase “FOLLOWING MORNING” and the presence of “MADE AVAILABLE TO USA SPENDING.GOV”.  No actual timestamp or audit trail is captured.  <br>2. **Award vs. Modification Semantics** – The script checks for the phrase “CONTRACT OR MODIFICATION” but does not distinguish between award‑only records and modification‑only records, nor does it verify that modification records are linked to an existing award.  <br>3. **Transaction History Verification** – The script records the HTTP status and content type of the API endpoint but does not download or parse any transaction data, so the claim that “transaction class clock boundaries are verified” is unsupported.  <br>4. **R&D Classification & PSC Stability** – No checks are performed against the R&D classification table or the PSC code list, so the claim that these fields are stable over the historical window is unsubstantiated.  <br>5. **Recipient‑to‑Issuer Mapping** – The script does not load or validate the mapping file that links recipients to issuers; the flag `recipient_to_issuer_mapping_verified` is hard‑coded to `False`.  <br>6. **Parent/Subsidiary Tracking** – There is no mechanism to detect changes in parent‑company relationships that could affect the mapping of award recipients to issuers.  <br>7. **Pre‑Event Capability Proxies** – The script does not check for the presence of pre‑event capability data (e.g., “Capability” or “Pre‑Award” fields) that could be used to infer future contracts.  <br>8. **Risk of Future Production Contracts Leaking** – The script does not filter the dataset by fiscal year or award date, so contracts awarded after the historical cutoff could be inadvertently included in the “historical” prefix. |\n| **Counterarguments** | • The presence of the phrase “FOLLOWING MORNING” in the PDF does not guarantee that the data was actually published on the next calendar day; the PDF may be updated later without changing the phrase.  <br>• The “CONTRACT OR MODIFICATION” phrase is generic; it does not prove that the API returns only award records or that modifications are properly linked.  <br>• HTTP status 200 for the API endpoint does not confirm that the returned payload respects the 3‑business‑day rule or that it contains only historical transactions.  <br>• PSC codes and R&D classifications have changed over time; without a versioned lookup table, the claim of stability is unsupported.  <br>• Recipient‑to‑issuer mapping can change with corporate restructurings; a static mapping file is insufficient.  <br>• Pre‑event capability data is often omitted from the public API; relying on its absence to prove no leakage is risky. |\n| **Concrete Next Actions** | 1. **Capture Publication Timestamps** – Download the “About‑the‑Data” PDF and any accompanying metadata (e.g., `Last-Modified` header, PDF creation date) and store the exact publication timestamp in a separate artifact (`q221_publication_timestamp.json`).  <br>2. **Award‑vs‑Modification Validation** – Pull a sample of award and modification records from the API, parse the `awardId` and `modificationId` fields, and verify that each modification references an existing award.  Store the sample and a validation script (`q221_award_mod_check.py`).  <br>3. **Transaction History Falsifier** – Download the full transaction dataset for the fiscal year covering the historical window, filter by `transactionClass` and `transactionDate`, and check that all transactions satisfy the 3‑business‑day rule relative to the award date.  If any violate the rule, record the offending record IDs.  <br>4. **PSC & R&D Classification Audit** – Obtain the official PSC code list and R&D classification table for each fiscal year in the window.  Cross‑reference all transaction records to ensure no code is missing or has changed meaning.  Store the audit report (`q221_psc_rnd_audit.json`).  <br>5. **Recipient‑to‑Issuer Mapping** – Download the official recipient‑to‑issuer mapping file (or construct it from the award data), then verify that each recipient in the transaction dataset maps to a valid issuer.  Store the mapping and a validation script (`q221_recipient_mapping.py`).  <br>6. **Parent/Subsidiary Change Log** – Acquire the parent‑company relationship history (e.g., from the SEC’s CIK‑to‑Parent mapping) and flag any changes that occur during the historical window.  Store the log (`q221_parent_change_log.json`).  <br>7. **Pre‑Event Capability Check** – Search the dataset for any fields labeled “Capability” or “Pre‑Award” and confirm that they are absent or correctly populated.  Store the findings (`q221_pre_event_check.json`).  <br>8. **Future Contract Leakage Filter** – Apply a strict filter that excludes any award or transaction whose `awardDate` or `transactionDate` falls after the defined historical cutoff (e.g., 2026‑10‑05).  Document the filtering logic and the number of records excluded.  <br>9. **Deterministic Falsifiers** – Create a small test harness that: <br>   a. Shifts the publication timestamp by +1 day and verifies that the “FOLLOWING MORNING” phrase still appears (falsifier: if the phrase disappears, the clock assumption fails). <br>   b. Introduces a transaction with a `transactionClass` that violates the 3‑business‑day rule and checks whether the validation script flags it. |\n| **Uncertainty** | • The “About‑the‑Data” PDF may be updated retroactively; without a versioned archive, we cannot guarantee that the captured timestamp reflects the original publication.  <br>• The API may return paginated data; sampling may miss edge cases.  <br>• PSC and R&D classification tables may have undocumented changes; a full audit requires exhaustive cross‑year comparison.  <br>• Recipient‑to‑issuer mapping may rely on external corporate data that is not publicly available.  <br>• Parent‑subsidiary changes may be recorded with delays, leading to mis‑alignment between award dates and corporate structure.  <br>• The presence of pre‑event capability data is not guaranteed; absence in the public API does not prove non‑existence.  <br>• Future contract leakage risk depends on the exact definition of the historical window; any ambiguity in the cutoff date can lead to inclusion of unintended records. |\n\n**Summary** – The current clock gate implementation for Q221 lacks concrete evidence of publication timing, award‑vs‑modification linkage, transaction class compliance, and several key data‑integrity checks. The above actions will produce deterministic artifacts that can be independently verified and will expose any violations of the claimed invariants. No performance, ranking, or promotion decisions should be made until these artifacts are reviewed.",
+  "stderr": "",
   "command_binary": "https-groq",
   "api_model": "openai/gpt-oss-20b",
-  "response_id": null,
-  "usage": null,
-  "quota_block": {
-    "schema_version": 1,
-    "provider": "groq_free",
-    "blocked_at_utc": "2026-12-27T05:30:00.194806Z",
-    "blocked_until_utc": "2026-12-27T06:30:00.194806Z",
-    "reset_seconds": 3600,
-    "reason": "RESOURCE_EXHAUSTED",
-    "raw_error": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5250, Requested 5323. Please try again in 19.2975s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
+  "response_id": "chatcmpl-f089909b-0fb6-4c52-a364-45c44537913c",
+  "usage": {
+    "queue_time": 0.142825475,
+    "prompt_tokens": 5071,
+    "prompt_time": 0.485123422,
+    "completion_tokens": 1974,
+    "completion_time": 2.049734513,
+    "total_tokens": 7045,
+    "total_time": 2.534857935,
+    "completion_tokens_details": {
+      "reasoning_tokens": 416
+    }
   }
 }\n
