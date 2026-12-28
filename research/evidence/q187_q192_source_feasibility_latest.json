@@ -8,28 +8,22 @@
         "https://api.usaspending.gov/docs/endpoints"
       ],
       "http_statuses": [
-        599
+        200
       ],
-      "reachable": false,
-      "all_urls_reachable": false,
-      "required_markers_present": false,
-      "probe_classification": "UNREACHABLE",
-      "missing_markers": [
-        "Endpoints do not currently require any authorization",
-        "spending_by_transaction"
-      ],
+      "reachable": true,
+      "all_urls_reachable": true,
+      "required_markers_present": true,
+      "probe_classification": "PASS",
+      "missing_markers": [],
       "attempts": [
         {
           "url": "https://api.usaspending.gov/docs/endpoints",
-          "http_status": 599,
-          "missing_markers": [
-            "Endpoints do not currently require any authorization",
-            "spending_by_transaction"
-          ]
+          "http_status": 200,
+          "missing_markers": []
         }
       ],
       "clock_contract": "Award action date is distinct from the time the transaction record becomes publicly retrievable. Formal PIT must prove a public boundary or conservatively shift use to the next eligible session.",
-      "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "afd56dfed11ad19dbde864c0360250611b5c19f8b6a3012d61cbee186cf05d20",
       "transaction_probe": {
         "url": "https://api.usaspending.gov/api/v2/search/spending_by_transaction/",
         "http_status": 200,
@@ -75,7 +69,7 @@
         }
       ],
       "clock_contract": "Supplement/date/update fields describe the labeling event and database state separately. Exact first-public observation and later corrections must be reconstructed before same-day use.",
-      "content_sha256": "c732ed755cb726b09367bd19725804e984b210f6d862ed39c84e30d7de323e32"
+      "content_sha256": "f68ee00c439d60f061a7b99ad5a381607c690a55fa296f6a28b027cdd97d7f70"
     },
     "CPSC_RECALLS": {
       "urls": [
@@ -109,7 +103,7 @@
         }
       ],
       "clock_contract": "Recall publication state is distinct from incident/manufacture dates. Historical public-observation timing and revisions/withdrawals must be kept separate.",
-      "content_sha256": "d59e842bad618addae2f082d3ce35ddf3643b826b9b79e38091ecdb0a49b5cf4"
+      "content_sha256": "c029f328c6707703b93c2a4d53866b01028cad91751fd158e772f7217766387d"
     },
     "EPA_ECHO": {
       "urls": [
@@ -138,7 +132,7 @@
         }
       ],
       "clock_contract": "Facility/event dates are not interchangeable with the public ECHO refresh/extraction boundary. Historical PIT must use the documented refresh clock and prevent later refreshes from rewriting the prefix.",
-      "content_sha256": "a74d5422961e89649d982a3e89d1faa3b7ba36e714be12ae559c33a85c9c9b57"
+      "content_sha256": "aba228b2096ab7291104e24d0e741dde4b6ed5bc84440ab311061e24a212c4ad"
     },
     "USPTO_PATENT": {
       "urls": [
@@ -170,7 +164,7 @@
         }
       ],
       "clock_contract": "Patent issue/publication date is distinct from later bulk-data refreshes. For Q191 the science-publication boundary must be separately proven and same-day ambiguous ordering must be excluded.",
-      "content_sha256": "2ce360ad025a500dbb97796b1a91acd785de3256ecd6e5d1d148f1586f5d36d6"
+      "content_sha256": "38348d54d0af8581a03dc315611ad92b6aa35ea774d61a3de7411f2171eeeb01"
     },
     "CROSSREF": {
       "urls": [
@@ -192,7 +186,7 @@
         }
       ],
       "clock_contract": "Crossref deposit/publication metadata is not automatically an exact public-dissemination timestamp; historical stage ordering must be proven.",
-      "content_sha256": "9b6d69c65afe846b05f603688767377bdde065c70a490bca0294f3dd2146e16c"
+      "content_sha256": "85f570f6760894ec6cd9df32ed08cc2c82fd24c15ab62504b77ab5ed43352f0f"
     },
     "FDA_SHORTAGES": {
       "urls": [
@@ -242,13 +236,13 @@
         }
       ],
       "clock_contract": "Shortage start/resolution dates are distinct from first public observation. Historical daily-list state must be reconstructed without allowing current records to overwrite earlier prefixes.",
-      "content_sha256": "23912eb719fcb9ff16e4771e9e34f49609d16ff36a0d9e4f6732402ac8142506"
+      "content_sha256": "b7444271d13cdce97a77a2889b319018e025c3adb3fa59aacbc8d520c6064728"
     }
   },
   "candidate_results": [
     {
       "candidate_id": "Q187",
-      "status": "BLOCKED_SOURCE_PROBE",
+      "status": "SOURCE_PROBES_PASSED",
       "source_ids": [
         "USASPENDING"
       ]
@@ -315,5 +309,5 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "receipt_fingerprint": "7d44defecbc8be372f432e78dec9c5ad408679bedcbe37a3ca8638901c076a5c"
+  "receipt_fingerprint": "95c7679df48763f232c5dccbc5c6874e3ffcef73f0eaa052161bbafafcedf1e8"
 }
