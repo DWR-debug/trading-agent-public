@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "e1dc3cf32dc8b72c6f74f8ad714a5091f70fed840c5bf9a8913b5829b0eaab84",
   "context_fingerprint": "8709b21376e7a2862431a57cf53db7fef981658131c2a41ab16a69f14ce60081",
-  "observed_at_utc": "2026-12-28T06:00:50.012128Z",
+  "observed_at_utc": "2026-12-28T16:19:41.172526Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,24 +42,22 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "SUCCESS",
-  "returncode": 0,
-  "duration_seconds": 3.348,
-  "stdout": "**Worker Handoff – Q219 Methods Review**\n\n| Section | Content |\n|---------|---------|\n| **Findings** | • **SEC Acceptance Clock** – The contract specifies “public observation boundary” but does not provide the actual acceptance timestamp for each filing.  <br>• **Option EOD Timestamp Semantics** – The source contract claims “4 PM ET end‑of‑day snapshot” but the Q129 release does not document the exact clock used for the parquet timestamps.  <br>• **Same‑Session Leakage** – The Q219 gate does not guard against the possibility that a filing and its associated option data are published on the same trading day, allowing the event to be observed before the market has processed the filing.  <br>• **Q129 Source Release & Contract Selection** – The Q129 contract lists a single “data‑v1” release, but the Q219 breadth gate pulls assets from a separate GitHub release (289029018) and an external “piekstra” repo.  No immutable snapshot of the Q129 release is stored in the repository.  <br>• **Option Contract / Calendar Roll Effects** – The parquet files contain only the raw option contract columns; there is no explicit mapping of contract expiration to the underlying calendar or roll schedule.  <br>• **Stale/Absent Implied‑Volatility Fields** – The required column set (`REQUIRED`) in `q129_options_pit_reproduction.py` does not include any implied‑volatility columns, yet many downstream modules rely on implied vol.  <br>• **Event‑Window Definitions** – The candidate contract’s `event_clock` is “public observation boundary”, but the actual window used for the excess‑return calculation is not defined (e.g., 1‑day vs. 5‑day).  <br>• **Cross‑Market Wedge Value** – The Q219 gate assumes that adding option data to the filing‑change wedge provides additional information, but there is no evidence that the option state is independent of the filing state. |\n| **Counterarguments** | • The “public observation boundary” may be sufficient if the filing’s acceptance timestamp is always later than the market close; however, without explicit timestamps this assumption is unverified.  <br>• The 4 PM ET snapshot claim could be true, but the parquet files may be generated at a different time (e.g., 5 PM ET) – the contract does not enforce this.  <br>• Same‑session leakage could be mitigated by a strict “next‑regular‑session” rule, but the contract does not enforce it.  <br>• The Q129 release may be stable, but the lack of a pinned SHA‑256 in the Q219 gate means the source could drift.  <br>• Calendar roll effects may be negligible if the option data is aggregated daily, but without roll mapping we cannot guarantee that the same underlying exposure is tracked.  <br>• Implied vol may be omitted intentionally if the wedge only uses price/volume; however, many option‑based signals rely on vol, so the absence is a potential blind spot.  <br>• The event window could be defined implicitly by the downstream backtester; still, the contract should explicitly state the window to avoid ambiguity.  <br>• The cross‑market wedge may not add information if the option state is fully determined by the filing state (e.g., all options are listed only after a filing). |\n| **Minimal Deterministic Falsifiers** | 1. **Shift SEC Acceptance Clock** – Move the acceptance timestamp forward by 1–5 trading sessions while keeping the filing date fixed; observe whether the wedge still produces a signal.  <br>2. **Shuffle Exposure Assignments** – Randomly re‑assign option contracts to underlying symbols within the frozen universe; check if the wedge’s outcome changes.  <br>3. **Replace Public Observation Time** – Use the actual filing occurrence time (if available) instead of the public observation boundary; test if the signal persists.  <br>4. **Option Roll Test** – Artificially roll option contracts to the next expiration date and recompute the wedge; verify whether the signal is sensitive to roll timing.  <br>5. **Drop Implied‑Volatility Columns** – Remove any implied‑volatility columns from the parquet files and run the wedge; if the signal disappears, implied vol is essential.  <br>6. **Same‑Session Leakage Test** – Force the filing and option data to be published on the same trading day and evaluate whether the wedge still respects the “next‑regular‑session” rule.  <br>7. **Event‑Window Shift** – Shift the event window by ±1 day and observe the effect on the wedge’s outcome. |\n| **Missing Artifacts / Documentation Needed** | • Immutable, dated snapshot of the Q129 release (SHA‑256, release tag, asset list).  <br>• Explicit acceptance timestamps for each filing (e.g., SEC’s `<ACCEPTANCE-TIME>`).  <br>• Documentation of the exact clock used for the 4 PM ET snapshot (e.g., UTC offset, daylight‑saving handling).  <br>• Calendar roll schedule mapping for each option contract (expiration → next contract).  <br>• Confirmation that implied‑volatility columns are present or intentionally omitted.  <br>• Formal definition of the event window (start, end, inclusion of boundary days).  <br>• Evidence that the option state is not fully determined by the filing state (e.g., option data exists before the filing). |\n| **Concrete Next Actions** | 1. **Request Immutable Snapshot** – Add a `Q129_RELEASE_SNAPSHOT.json` to the repo containing the exact SHA‑256 of the release assets.  <br>2. **Add Acceptance Timestamps** – Extend the Q129 contract to include a mapping of filing IDs to SEC acceptance timestamps.  <br>3. **Document EOD Semantics** – Create a `EOD_TIMESTAMP.md` explaining the clock used for the parquet timestamps.  <br>4. **Publish Roll Schedule** – Include a `ROLL_SCHEDULE.csv` mapping each option contract to its next expiration.  <br>5. **Validate Implied Vol** – Run a quick structural check on the parquet files to confirm the presence/absence of implied‑vol columns.  <br>6. **Define Event Window** – Add a `EVENT_WINDOW.md` specifying the exact window used for excess‑return calculation.  <br>7. **Implement Falsifiers** – Write lightweight scripts (e.g., `q219_falsifiers.py`) that perform the seven falsifiers above and output deterministic results.  <br>8. **Cross‑Market Wedge Analysis** – Conduct a simple correlation test between filing‑change signals and option‑only signals to quantify overlap (no performance claim, just descriptive stats). |\n| **Uncertainty** | • It is unclear whether the SEC acceptance timestamp is always later than the market close; without this, same‑session leakage may be possible.  <br>• The exact EOD snapshot time is not verified; a one‑hour shift could alter the wedge.  <br>• The Q129 release may drift if the external repo updates; the current gate does not enforce immutability.  <br>• The relationship between filing state and option state is not formally documented; the wedge may be redundant.  <br>• Implied‑volatility fields may be missing in some parquet files, potentially biasing any option‑based signal.  <br>• The event window definition is ambiguous, leading to potential mis‑alignment of outcome observation. |\n\n*All findings and next actions are strictly methodological; no performance claims or live‑trading authorizations are made.*",
-  "stderr": "",
+  "status": "RATE_LIMITED",
+  "returncode": 429,
+  "duration_seconds": 0.39,
+  "stdout": "",
+  "stderr": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5116, Requested 5592. Please try again in 20.31s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n",
   "command_binary": "https-groq",
   "api_model": "openai/gpt-oss-20b",
-  "response_id": "chatcmpl-a8de728f-0f31-4d28-97ab-cd78a2f0f28d",
-  "usage": {
-    "queue_time": 0.06760649,
-    "prompt_tokens": 5381,
-    "prompt_time": 0.377308018,
-    "completion_tokens": 2134,
-    "completion_time": 2.548575543,
-    "total_tokens": 7515,
-    "total_time": 2.925883561,
-    "completion_tokens_details": {
-      "reasoning_tokens": 482
-    }
+  "response_id": null,
+  "usage": null,
+  "quota_block": {
+    "schema_version": 1,
+    "provider": "groq_free",
+    "blocked_at_utc": "2026-12-28T16:19:41.562973Z",
+    "blocked_until_utc": "2026-12-28T17:19:41.562973Z",
+    "reset_seconds": 3600,
+    "reason": "RESOURCE_EXHAUSTED",
+    "raw_error": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5116, Requested 5592. Please try again in 20.31s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
   }
 }\n
