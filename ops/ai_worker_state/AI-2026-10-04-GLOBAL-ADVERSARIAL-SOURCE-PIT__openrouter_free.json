@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "18d8d23cf1400ed1b7061a831bf4c979cb4f275c927689acde28afd448ae2b43",
   "context_fingerprint": "21b09ed5e0acf42b25403dd2963bcae798ddd104089622bbf9e10f9b62a084d2",
-  "observed_at_utc": "2026-12-28T07:23:29.375449Z",
+  "observed_at_utc": "2026-12-28T22:59:14.506887Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,11 +42,35 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "FAILED_PROVIDER",
-  "returncode": null,
-  "duration_seconds": 15.522,
-  "stdout": "",
-  "stderr": "OpenRouterFreeError: OpenRouter response contains no textual content.",
+  "status": "SUCCESS",
+  "returncode": 0,
+  "duration_seconds": 42.96,
+  "stdout": "**Findings**  \n- **Q202, Q203, Q204** – The RECEIPTS list references `q202_q204_information_timing_feasibility_latest.json`. The guard classifies durability only if a receipt contains one of the DURABLE_KEYS (e.g., `immutable_historical_snapshot`, `snapshot_sha256`, `archive_fingerprint`). The content of those JSON files is not provided, so we cannot confirm the presence of any durable binding; they are therefore **PROVISIONAL_LIVE_PROBE_ONLY** until an immutable dated snapshot or frozen artifact is attached.  \n- **Q205 (NLRB labor‑representation certification)** – No receipt entry exists in the RECEIPTS mapping; the scope is marked “discovery‑only”. Without a documented immutable historical artifact, the channel is **NON_SOURCE_READY_STATE** and cannot be used for PIT readiness.  \n- **Current operational snapshot (`20b2910374dcedb6b8517358520f0b05a5db472c`)** – A hash of the present state, not a dated immutable snapshot. Any reliance on live endpoint probes, current hashes, or documentation pages is provisional and does not satisfy the durability requirement.  \n\n**Counterarguments**  \n- *Potential claim*: The “latest.json” files may be immutable because they are stored in a version‑controlled repository and their SHA‑256 hash is recorded in the receipt.  \n  *Rebuttal*: The guard explicitly requires an explicit durable key (e.g., `snapshot_sha256` that points to a frozen artifact). Absence of such a key means the receipt is still provisional, regardless of repository versioning.  \n- *Potential claim*: The “event_clock” definition can be satisfied by the next regular trading‑session boundary, which is already part of the candidate contract.  \n  *Rebuttal*: The contract still demands an **immutable historical snapshot** that anchors the public‑observation timestamp; a boundary date alone does not provide a frozen pre‑event exposure mapping, so the candidate remains blocked.  \n\n**Concrete Next Actions**  \n1. **Obtain the immutable dated snapshot for Q202‑Q204**  \n   - Retrieve the actual `q202_q204_information_timing_feasibility_latest.json` file.  \n   - Verify that it contains any DURABLE_KEY (e.g., `immutable_historical_snapshot` with a verifiable date and a matching `snapshot_sha256`).  \n   - If missing, request the specific immutable snapshot file (e.g., a dated archive entry) and its SHA‑256 hash; the missing artifact is the **immutable dated snapshot** (or its hash) bound to the receipt.  \n\n2. **Validate Q205 NLRB labor‑representation channel**  \n   - Locate the public NLRB filing/notice that constitutes the discovery record.  \n   - Secure an immutable dated snapshot (e.g., a PDF with a verifiable timestamp or a archived XML) that binds the certification to a specific date.  \n   - Confirm the receipt includes a DURABLE_KEY referencing that snapshot; otherwise the channel stays non‑source‑ready.  \n\n3. **Implement a cheap falsification test**  \n   - Write a deterministic script that iterates over each receipt, checks for any DURABLE_KEY, and validates that the associated `snapshot_sha256` matches a file in an immutable archive (e.g., a file whose name or metadata contains a fixed date).  \n   - The minimal deterministic falsifier is the **presence of a verifiable `snapshot_sha256` that points to a frozen, dated artifact**.  \n   - The missing artifact to be supplied is the **immutable dated snapshot file (or its hash)** for each candidate.  \n\n4. **Document classification outcomes**  \n   - For each candidate, record whether the receipt is **DURABLE_HISTORICAL_BOUND** (passes the guard) or **PROVISIONAL_LIVE_PROBE_ONLY** (fails).  \n   - Flag any candidate that remains provisional as **BLOCKED_SOURCE_COMPONENTS** until the required immutable artifact is attached.  \n\n**Uncertainty**  \n- The content of the `q202_q204_information_timing_feasibility_latest.json` files is not visible in the supplied context, so we cannot confirm the presence of durable keys; the assessment is provisional.  \n- No immutable historical artifact has been identified for Q205, and the discovery‑only status suggests that such an artifact may not yet exist.  \n\n---  \n**Action Handoff**  \n- Retrieve and inspect the `q202_q204_information_timing_feasibility_latest.json` files; add any missing immutable dated snapshot (file or hash) to the receipt.  \n- Secure an immutable dated snapshot for the Q205 NLRB labor‑representation certification and bind it to the discovery record.  \n- Deploy the deterministic falsification script to verify durability across all candidates; block any that remain provisional.  \n- Record the final durability classification for each candidate and report any remaining gaps.",
+  "stderr": "",
   "command_binary": "https-openrouter",
-  "api_model": "openrouter/free"
+  "api_model": "openrouter/free",
+  "response_id": "gen-1798498754-Py6EHajmbf6BrzwbjbCS",
+  "usage": {
+    "prompt_tokens": 6003,
+    "completion_tokens": 2692,
+    "total_tokens": 8695,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1520,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
 }
