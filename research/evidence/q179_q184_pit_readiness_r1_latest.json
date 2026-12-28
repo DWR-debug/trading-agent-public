@@ -16,21 +16,23 @@
       "http_status": 200,
       "classification": "SAMPLE_REACHABLE",
       "missing_markers": [],
-      "content_sha256": "25581ab55e09026693474e53a642cfa3ea0722a800f02870204d034546b1b3c4"
+      "content_sha256": "143f9b61b08c20643bb9117858e45b8216548e1023dbab796bad4a5786c9b2b1"
     },
     "https://api.nhtsa.gov/recalls/recallsByVehicle?make=acura&model=rdx&modelYear=2012": {
       "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=acura&model=rdx&modelYear=2012",
-      "http_status": 200,
-      "classification": "SAMPLE_REACHABLE",
-      "missing_markers": [],
-      "content_sha256": "6a40f82696ceec4e17d836c579abd86d27c7c2e5312ff690c6f99a9c522af6ed"
+      "http_status": 599,
+      "classification": "UNREACHABLE",
+      "missing_markers": [
+        "results"
+      ],
+      "content_sha256": "ae937890d6d00855f1c807476a9f8ee14b64f9f0c7fbaf49585536ba7eccd0fc"
     },
     "https://catalog.data.gov/dataset/dol-enforcement-data-inspection": {
       "url": "https://catalog.data.gov/dataset/dol-enforcement-data-inspection",
       "http_status": 200,
       "classification": "SAMPLE_REACHABLE",
       "missing_markers": [],
-      "content_sha256": "e8414fa3e08ef43de62be848752cb389d4577b928f70542ff11a9027407785c8"
+      "content_sha256": "1fc937360b167f42a7a104b608aa665810bbabd5888f62cf1c73c7898b736d9a"
     },
     "https://ferc.gov/what-elibrary": {
       "url": "https://ferc.gov/what-elibrary",
@@ -41,7 +43,7 @@
         "Documents received and issued by FERC",
         "download"
       ],
-      "content_sha256": "49e142044ae3774a0aa4546984a0ddf22099eb6c6d71aed22bd12027976d65c9"
+      "content_sha256": "42a3914e99c5a95d9c8c90c5bca50fe00ae949d71440e92c1c92d0eb6f2730ce"
     },
     "https://www.ferc.gov/about/what-ferc/frequently-asked-questions-faqs/documents-and-filing/elibrary": {
       "url": "https://www.ferc.gov/about/what-ferc/frequently-asked-questions-faqs/documents-and-filing/elibrary",
@@ -52,28 +54,28 @@
         "Documents received and issued by FERC",
         "download"
       ],
-      "content_sha256": "73af911bda3c69964663dff6c1b78e2c756e6510c29dfb5ffc4aa0ae53b6d78c"
+      "content_sha256": "c6461dd698b8adc8f80e39e2befe863ba420587756ff41b37f2fe045743a58e8"
     },
     "https://www.ntsb.gov/safety/data/Pages/Data_Stats.aspx": {
       "url": "https://www.ntsb.gov/safety/data/Pages/Data_Stats.aspx",
       "http_status": 200,
       "classification": "SAMPLE_REACHABLE",
       "missing_markers": [],
-      "content_sha256": "bbec00cf9b0b7d85f5439fe2977c191b136a3ead18d5d9b9230abdb238fd7161"
+      "content_sha256": "73a8bbdc4b2033f5f0b1f9674da74ec25cbf7c6ed6a3e1f9f1afb3ee4300cd13"
     },
     "https://www.ntsb.gov/Pages/CAROL-Data-Dictionary.aspx": {
       "url": "https://www.ntsb.gov/Pages/CAROL-Data-Dictionary.aspx",
       "http_status": 200,
       "classification": "SAMPLE_REACHABLE",
       "missing_markers": [],
-      "content_sha256": "48a076ecd81530340941df543a6510ecc9b3b30df271679ad692d393895f251c"
+      "content_sha256": "e25715e0f6c6ae43d6b5111cfddb210da6acd780f98dfd2138b65a2af536f3f2"
     },
     "https://opendata.fcc.gov/Wireless/FCC-Universal-Licensing-System-ULS-/x28i-i4z4": {
       "url": "https://opendata.fcc.gov/Wireless/FCC-Universal-Licensing-System-ULS-/x28i-i4z4",
       "http_status": 200,
       "classification": "SAMPLE_REACHABLE",
       "missing_markers": [],
-      "content_sha256": "f414057d40fa2748287ff79ad56d9fe0cae88283d15b46a3ce6de97f5e60a4b2"
+      "content_sha256": "4f2ac52aa87d371043ebc6b0341d91ceafd06e8254e77305373a87509f5cb2d2"
     }
   },
   "candidate_results": [
@@ -96,7 +98,7 @@
       "pit_status": "PIT_CONTRACT_DEFINED_PENDING_PUBLICATION_FIELD_AND_ISSUER_MAPPING",
       "probe_statuses": [
         "SAMPLE_REACHABLE",
-        "SAMPLE_REACHABLE"
+        "UNREACHABLE"
       ],
       "clock_contract": "NHTSA publication date and ET convention are documented; exact historical event-publication reconstruction is still required.",
       "revision_contract": "Flat-file/API revision and amendment semantics must be separated from the initial public state.",
@@ -191,5 +193,5 @@
     "ORDERS_ENABLED": false,
     "AUTOMATIC_PROMOTION": false
   },
-  "receipt_fingerprint": "b402ab09cd6adb12e05c50a23f8921eafcbe28058d3889c0017079354673fe07"
+  "receipt_fingerprint": "21e39aec0eb625f491c933af090c979026cac2df87f524d0e85d6ae92c8bfd74"
 }
