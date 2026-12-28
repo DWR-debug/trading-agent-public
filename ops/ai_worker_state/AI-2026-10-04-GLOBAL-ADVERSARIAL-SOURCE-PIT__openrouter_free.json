@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "18d8d23cf1400ed1b7061a831bf4c979cb4f275c927689acde28afd448ae2b43",
   "context_fingerprint": "21b09ed5e0acf42b25403dd2963bcae798ddd104089622bbf9e10f9b62a084d2",
-  "observed_at_utc": "2026-12-27T22:39:48.420969Z",
+  "observed_at_utc": "2026-12-28T07:23:29.375449Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,35 +42,11 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "SUCCESS",
-  "returncode": 0,
-  "duration_seconds": 37.14,
-  "stdout": "**ADVERSARIAL METHODS REVIEW: Q202–Q205 INFORMATION-TIMING & LABOR-REPRESENTATION FRONTIER**\n**Task:** AI-2026-10-04-GLOBAL-ADVERSARIAL-SOURCE-PIT\n**Role:** Independent adversarial second opinion; attack assumptions, seek confounds, propose cheap falsification tests. Preserve disagreement. Output is worker material only.\n\n---\n\n### 1. CANDIDATE-LEVEL SOURCE/PIT READINESS FINDINGS\n\n| Candidate | Mechanism (from scope/spec) | Current Durability Classification | Key Deficiency |\n|-----------|-----------------------------|-----------------------------------|----------------|\n| **Q202** | Information absence (timing gap between event and public dissemination) | `PROVISIONAL_LIVE_PROBE_ONLY` (per `source_readiness_snapshot_guard.py` classify logic; no `immutable_historical_snapshot`/`snapshot_sha256` binding) | No frozen pre-event entity/exposure mapping; event clock not bound to immutable snapshot |\n| **Q203** | Financing transmission (capital-flow response to regulatory/filing events) | `PROVISIONAL_LIVE_PROBE_ONLY` | Same-day/date-only leakage probable; revision/amendment lineage of financing documents not frozen |\n| **Q204** | Public-information latency (delay between private occurrence and EDGAR/SEC public observation) | `PROVISIONAL_LIVE_PROBE_ONLY` | Cross-publication source-field conflict (EDGAR `<FILING-DATE>` vs. submission HTTP metadata); no dated snapshot of original filing receipt |\n| **Q205** | NLRB labor-representation certification channel (union/representation election certification public notice) | `NON_SOURCE_READY_STATE` (discovery-only; no receipt file in guard scope; explicitly “not yet source/PIT validated”) | No event clock definition; no mapping lineage; no historical snapshot; quarantined status |\n\n**Adversarial Challenge Summary:** All four candidates fail the durable-binding test. Source-feasibility readiness is provisional because no receipt contains an immutable dated snapshot, vintage SHA256, or archive fingerprint that fixes the pre-event entity/exposure mapping and observation timestamp. Live endpoint probes, current documentation pages, and content hashes are treated as operational telemetry only.\n\n---\n\n### 2. ADVERSARIAL CHALLENGES (per task seven-point attack matrix)\n\n**(1) Current-endpoint drift and retrospective source-readiness changes**\n- Q202–Q204: Live EDGAR/API endpoints may return different SGML/SUBMISSION.FILING_DATE structures between probe time and historical event time. Without a frozen 2024/2025 EDGAR archive snapshot, retrospective clock assignment is unstable.\n- Q205: NLRB certification portal live response may reflect current docket composition, not the historical certification event’s docket state.\n\n**(2) Historical observation/publication timestamps**\n- Q202–Q204: The “event_clock” specification requires “earliest defensible public observation timestamp,” but no dated snapshot binds the original EDGAR XML/HTML filing to a specific SHA256-verified capture. Date-only (without time-of-day) creates same-day leakage risk across candidates.\n- Q205: NLRB certification dates are publicly listed but not time-stamped to a session boundary; using calendar dates alone risks conflating adjacent-election certification events.\n\n**(3) Revision/amendment/correction/QC/prosecution lineage**\n- Q202–Q204: SEC filings are amended via 13F/N-PORT restatements. No frozen pre-amendment receipt exists to anchor the original exposure mapping. QC corrections may retroactively change the information clock.\n- Q205: NLRB certification outcomes are subject to appeal, rerun, or withdrawal. No lineage artifact freezes the initial certification exposure.\n\n**(4) Frozen pre-event entity/exposure mappings**\n- Q202–Q204: Issuer/entity mapping to the information event is not immutably bound. Mapping revisions (CIK changes, ticker symbols) drift across the event window.\n- Q205: Union/employer mapping in NLRB certifications is not frozen; employer name changes, mergers, or docket reassignments occur post-certification.\n\n**(5) Same-day/date-only leakage**\n- Q202–Q204: If only a filing-date is available (no acceptance timestamp), the next-regular-trading-session boundary is used, but cross-candidate convergence on the same date creates confounding.",
-  "stderr": "",
+  "status": "FAILED_PROVIDER",
+  "returncode": null,
+  "duration_seconds": 15.522,
+  "stdout": "",
+  "stderr": "OpenRouterFreeError: OpenRouter response contains no textual content.",
   "command_binary": "https-openrouter",
-  "api_model": "openrouter/free",
-  "response_id": "gen-1798411188-hzb84dBtE0KxQWqe1Xpu",
-  "usage": {
-    "prompt_tokens": 6001,
-    "completion_tokens": 3200,
-    "total_tokens": 9201,
-    "cost": 0,
-    "is_byok": false,
-    "prompt_tokens_details": {
-      "cached_tokens": 0,
-      "cache_write_tokens": 0,
-      "audio_tokens": 0,
-      "video_tokens": 0
-    },
-    "cost_details": {
-      "upstream_inference_cost": 0,
-      "upstream_inference_prompt_cost": 0,
-      "upstream_inference_completions_cost": 0
-    },
-    "completion_tokens_details": {
-      "reasoning_tokens": 2196,
-      "image_tokens": 0,
-      "audio_tokens": 0
-    }
-  }
+  "api_model": "openrouter/free"
 }
