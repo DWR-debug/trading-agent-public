@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "8a16f03fbf6636e6bce4717ff62799af6d74160e1d6c260efae632afe9880276",
   "context_fingerprint": "fca22e97174fa0dd40fa39fc32008874634bbf1ba71fb19e2e9e0c18592fd46d",
-  "observed_at_utc": "2026-12-28T06:00:54.928399Z",
+  "observed_at_utc": "2026-12-28T16:19:40.204761Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,22 +42,24 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "RATE_LIMITED",
-  "returncode": 429,
-  "duration_seconds": 0.428,
-  "stdout": "",
-  "stderr": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6851, Requested 5225. Please try again in 30.569999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n",
+  "status": "SUCCESS",
+  "returncode": 0,
+  "duration_seconds": 3.993,
+  "stdout": "**Worker Handoff – Q221 USAspending Clock Gate Review**  \n*(No performance, ranking, tuning, hold‑out, or promotion claims – purely source‑feasibility work)*  \n\n| Section | Content |\n|---------|---------|\n| **Findings** | 1. **Clock‑source limited to a single PDF** – the gate only downloads the “About‑the‑Data” PDF and searches for a handful of phrases.  <br>2. **No actual publication‑date extraction** – the code never parses the PDF for a date stamp or checks that the PDF’s “publication date” matches the award date.  <br>3. **Missing transaction‑class validation** – the gate does not fetch or inspect any award or modification transaction records to confirm that the contract type (award vs modification) is correctly classified.  <br>4. **No R&D classification check** – the PDF contains no R&D‑specific fields; the gate never verifies that R&D‑related awards are present or correctly tagged.  <br>5. **PSC (Product Service Code) stability not verified** – the gate does not cross‑reference PSC codes against a historical PSC dictionary or check for code deprecation.  <br>6. **Recipient‑to‑issuer mapping absent** – the gate does not map the award’s recipient ID to the issuer (contractor) ID, so it cannot confirm that the mapping is still valid.  <br>7. **Parent/subsidiary changes not tracked** – the gate ignores corporate structure changes that could alter the issuer’s identity over time.  <br>8. **Pre‑event capability proxies not examined** – the gate does not look at pre‑award data (e.g., solicitation, award‑notice) that could serve as a pre‑event clock.  <br>9. **Risk of future production contracts leaking into the historical prefix** – the gate does not check that the dataset’s “historical” flag is respected; future contracts could be retro‑actively added if the data‑release process is not versioned.  <br>10. **Hard‑coded URLs and lack of error handling** – the gate uses a single PDF URL and a single API endpoint; any change in location or format will break the gate silently. |\n| **Counterarguments** | • The presence of phrases such as “CONTRACT OR MODIFICATION” or “FOLLOWING MORNING” does **not** guarantee that the award was published on the correct day or that the award is truly an award (vs. a modification).  <br>• The PDF’s text extraction is brittle; OCR or layout changes can remove the searched phrases without affecting the underlying data.  <br>• The gate’s “historical_applicability_proven” flag is hard‑coded to `False`; there is no evidence that the PDF’s content is valid for the entire historical period required by Q221.  <br>• The gate does not verify that the transaction class (e.g., “Award”, “Modification”, “Termination”) matches the contract type indicated in the PDF, so the clock could be mis‑aligned by an entire transaction class.  <br>• PSC codes have changed over time; without a historical PSC dictionary the gate cannot detect that a code used in a historical award is no longer valid.  <br>• Recipient‑to‑issuer mapping can change when a contractor reorganises; the gate does not check the current mapping tables.  <br>• Pre‑event data (solicitation, award‑notice) is often published days before the award; ignoring it may miss a more precise public‑observation boundary.  <br>• Future production contracts could be added to the “historical” dataset if the release process is not strictly versioned; the gate does not detect such back‑dating. |\n| **Minimal Deterministic Falsifiers** | 1. **Shift the publication date by +1 day** – fetch an older award PDF (e.g., from 2024‑01‑15) and verify that the “publication date” field is still present and matches the award date.  <br>2. **Compare award vs modification semantics** – download the JSON for a known award and its subsequent modification; confirm that the `contractType` field differs and that the PDF contains the phrase “CONTRACT OR MODIFICATION” only for the modification.  <br>3. **Transaction‑class boundary test** – retrieve the transaction history for a specific award and check that the `transactionClass` field matches the award’s contract type.  <br>4. **PSC stability test** – cross‑reference a PSC code used in a 2018 award against the 2018 PSC dictionary; confirm that the code existed and was not deprecated.  <br>5. **Recipient‑to‑issuer mapping test** – query the recipient‑to‑issuer mapping API for a historical award’s recipient ID; confirm that the mapping matches the issuer ID in the award record.  <br>6. **Parent/subsidiary change test** – look up the corporate structure for a contractor that issued an award in 2019; confirm that the parent company listed in the award matches the current parent.  <br>7. **Pre‑event capability proxy test** – download the solicitation PDF for a known award and verify that its publication date precedes the award date by the expected number of days.  <br>8. **Historical leakage test** – compare the award list for a given year with the dataset’s “historical” flag; confirm that no award dated after the year appears in the historical set. |\n| **Exact Missing Artifacts** | • **Award‑vs‑Modification semantics table** – a formal definition of how the system distinguishes an award from a modification, including field names and expected values.  <br>• **Transaction‑class dictionary** – mapping of `transactionClass` codes to contract types, with historical validity periods.  <br>• **PSC historical dictionary** – list of PSC codes with effective dates and deprecation dates.  <br>• **Recipient‑to‑issuer mapping file** – a versioned CSV/JSON that maps recipient IDs to issuer IDs for each fiscal year.  <br>• **Corporate structure history** – a record of parent/subsidiary relationships over time for all issuers.  <br>• **Pre‑event data archive** – a collection of solicitation and award‑notice PDFs with publication dates.  <br>• **Versioned historical dataset manifest** – a manifest that lists all awards included in the historical prefix, with timestamps of when each award was added.  <br>• **Publication‑date extraction routine** – a deterministic parser that extracts the publication date from the PDF’s metadata or content. |\n| **Concrete Next Actions** | 1. **Implement a PDF publication‑date extractor** that pulls the date from the PDF metadata or a known field (e.g., “Publication Date:”).  2. **Add a transaction‑class validation step** that fetches the award JSON and checks the `transactionClass` against the expected contract type.  3. **Integrate PSC dictionary lookup** to flag any PSC codes that are out‑of‑date for the award’s fiscal year.  4. **Add recipient‑to‑issuer mapping verification** using the official USAspending mapping API.  5. **Create a corporate‑structure lookup** that resolves parent/subsidiary changes for issuers.  6. **Download and index pre‑event solicitation PDFs** and compare their publication dates to the award dates.  7. **Build a historical‑dataset manifest** that records when each award was added to the historical prefix.  8. **Add unit tests** that run the falsifiers above against a small set of known awards.  9. **Document all new artifacts** (tables, manifests, parsers) in the repository under `",
+  "stderr": "",
   "command_binary": "https-groq",
   "api_model": "openai/gpt-oss-20b",
-  "response_id": null,
-  "usage": null,
-  "quota_block": {
-    "schema_version": 1,
-    "provider": "groq_free",
-    "blocked_at_utc": "2026-12-28T06:00:55.356457Z",
-    "blocked_until_utc": "2026-12-28T07:00:55.356457Z",
-    "reset_seconds": 3600,
-    "reason": "RESOURCE_EXHAUSTED",
-    "raw_error": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6851, Requested 5225. Please try again in 30.569999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
+  "response_id": "chatcmpl-cce0700f-7abc-41e3-980b-023ce5fd80d0",
+  "usage": {
+    "queue_time": 0.136396313,
+    "prompt_tokens": 5067,
+    "prompt_time": 0.273811986,
+    "completion_tokens": 3200,
+    "completion_time": 3.311899279,
+    "total_tokens": 8267,
+    "total_time": 3.585711265,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1536
+    }
   }
 }\n
