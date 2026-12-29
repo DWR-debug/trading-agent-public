@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "d419c9dfdfd290b5574db61163ea3c4da86a8a5ab026c6958457871df92a30ee",
   "context_fingerprint": "b6ec90d2fba4a37601738ad0a398b1f9a40520899b55dc3d6bb53635b341f4cf",
-  "observed_at_utc": "2026-12-28T16:19:42.045830Z",
+  "observed_at_utc": "2026-12-29T01:46:01.972385Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,22 +42,24 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "RATE_LIMITED",
-  "returncode": 429,
-  "duration_seconds": 0.119,
-  "stdout": "",
-  "stderr": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5039, Requested 5215. Please try again in 16.905s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n",
+  "status": "SUCCESS",
+  "returncode": 0,
+  "duration_seconds": 2.838,
+  "stdout": "**Worker Handoff – Q220 Methods Review (SEC Financial Statement Notes Archive)**  \n\n| # | Failure Mode | Minimal Deterministic Falsifier | Exact Artifact Needed | Counter‑Argument (why it might still pass) | Next Action |\n|---|--------------|---------------------------------|-----------------------|-------------------------------------------|-------------|\n| 1 | **As‑filed XBRL text‑block mapping** | Parse a known XBRL file from the archive and compare the extracted `<textBlock>` content to the raw XML string. | `2009q1_notes.zip → sub.txt` (or any file containing an `<xbrl>` element) | The extraction routine may be tolerant to whitespace or encoding differences. | Extract the XBRL file, run the extraction routine, and diff the output against the raw XML. |\n| 2 | **Presentation‑role mapping** | Verify that every `presentationRoleRef` in the XBRL files resolves to a role defined in the taxonomy. | Taxonomy file referenced by the XBRL (`us-gaap-2009-01-01.xsd` or similar) | The taxonomy may contain a superset of roles; missing roles might be ignored by the parser. | Load the taxonomy, build a set of role URIs, and check each `presentationRoleRef` in the archive. |\n| 3 | **Taxonomy‑extension changes** | Detect any namespace prefixes in the XBRL that are not declared in the taxonomy. | Same XBRL file as in #1 | Extensions may be optional and the parser may skip them. | Parse the XML namespace declarations and compare against the taxonomy’s declared namespaces. |\n| 4 | **Custom namespaces** | Same as #3 – confirm that all custom namespaces are declared and used consistently. | Same XBRL file | Custom namespaces may be used only for metadata and not for facts. | Extract all `xmlns:*` attributes and verify they appear in the taxonomy or are documented. |\n| 5 | **Section identity** | Map each `<section>` element to its narrative token list and verify that the section header matches the first token. | `sub.txt` (or `tag.txt` if sections are stored there) | Section headers might be optional or omitted in some filings. | Parse `<section>` elements, extract the header, and compare to the first token in the token list. |\n| 6 | **Narrative tokenization** | Run the tokenization routine on a sample narrative and compare the token list to a hand‑verified list. | A short narrative excerpt from `txt.txt` | Tokenization may be forgiving of punctuation; the test may falsely pass if the routine is lenient. | Manually create a gold‑standard token list for a 50‑word excerpt and run the tokenizer. |\n| 7 | **Amended filings** | Detect duplicate accession numbers with differing content hashes. | List of accession numbers extracted from `sub.txt` and corresponding file hashes | Amended filings may be stored under a different accession; the test may miss them. | Compute SHA‑256 of each filing file and compare hashes for identical accession numbers. |\n| 8 | **Future/current XBRL contamination** | Verify that all filing dates in the archive are ≤ the archive’s release date (2009‑01‑01). | `sub.txt` (contains `<filingDate>` elements) | Some filings may be back‑dated or contain future dates due to corrections. | Parse all `<filingDate>` values and flag any > 2009‑01‑01. |\n| 9 | **Duplicate facts** | Detect identical `<contextRef>` and `<unitRef>` pairs within a single filing. | Same XBRL file | Duplicate facts may be intentional (e.g., for different presentation roles). | Build a set of `(contextRef, unitRef)` tuples and check for duplicates. |\n| 10 | **Period/unit/context alignment** | Ensure that each `<context>`’s `<period>` matches the `<unit>` used in the fact. | Same XBRL file | Some facts may use a default unit; the test may incorrectly flag them. | Cross‑check each fact’s `unitRef` against the `<unit>` definition in its context. |\n| 11 | **Representation mismatch vs. filing length** | Compute a representation‑complexity metric (e.g., number of facts, contexts, units) and correlate with filing length (bytes). | `sub.txt` (file size) and the same XBRL file | Correlation may be spurious; the mismatch might be due to formatting. | Calculate Pearson’s r between complexity and file size for all filings. |\n\n---\n\n### Counter‑Arguments (Why the candidate might still be valid)\n\n* The archive is a **static snapshot**; any taxonomy or namespace changes post‑2009 are irrelevant to the data.\n* The extraction and parsing routines may be designed to **ignore non‑critical discrepancies** (e.g., missing presentation roles) and still produce a usable PIT.\n* Duplicate facts or amended filings could be **intentional** for multi‑presentation or multi‑period reporting; the candidate may have logic to de‑duplicate them.\n* The representation‑complexity metric may be **highly correlated** with filing length simply because larger filings contain more facts, not because of a semantic mismatch.\n\n---\n\n### Concrete Next Actions\n\n1. **Download the archive** (`2009q1_notes.zip`) and compute its SHA‑256 (`<artifact>`).  \n2. **Extract a representative XBRL file** (e.g., the first file in `sub.txt`) and run the 11 falsifiers above.  \n3. **Document any failures** with line numbers, offending elements, and the expected vs. actual outcome.  \n4. **Aggregate results** into a single JSON report that lists each failure mode, the number of occurrences, and the severity (e.g., “critical”, “warning”).  \n5. **Submit the report** to the research gatekeeper for review; do not proceed to performance or promotion steps.\n\n---\n\n### Uncertainty & Caveats\n\n* The archive contains **only 2009 data**; any taxonomy extensions or custom namespaces introduced after that date are not represented.  \n* The extraction routine’s behavior on malformed XML is unknown; some failures may be due to parser bugs rather than data issues.  \n* Correlation analyses (e.g., #11) are **statistical** and do not constitute deterministic validation.  \n* The archive’s member names (`sub`, `tag`, `dim`, `num`, `txt`, `pre`) are part of the source contract; any omission or mis‑naming could invalidate the entire candidate.\n\n---\n\n**End of Handoff**",
+  "stderr": "",
   "command_binary": "https-groq",
   "api_model": "openai/gpt-oss-20b",
-  "response_id": null,
-  "usage": null,
-  "quota_block": {
-    "schema_version": 1,
-    "provider": "groq_free",
-    "blocked_at_utc": "2026-12-28T16:19:42.164604Z",
-    "blocked_until_utc": "2026-12-28T17:19:42.164604Z",
-    "reset_seconds": 3600,
-    "reason": "RESOURCE_EXHAUSTED",
-    "raw_error": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5039, Requested 5215. Please try again in 16.905s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
+  "response_id": "chatcmpl-35924f15-d1cf-4e23-81b9-db7a5ed19a0a",
+  "usage": {
+    "queue_time": 0.179777308,
+    "prompt_tokens": 5093,
+    "prompt_time": 0.275796768,
+    "completion_tokens": 2121,
+    "completion_time": 2.177846449,
+    "total_tokens": 7214,
+    "total_time": 2.4536432169999998,
+    "completion_tokens_details": {
+      "reasoning_tokens": 728
+    }
   }
 }\n
