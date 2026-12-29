@@ -23,7 +23,7 @@
         }
       ],
       "clock_contract": "Award action date is distinct from the time the transaction record becomes publicly retrievable. Formal PIT must prove a public boundary or conservatively shift use to the next eligible session.",
-      "content_sha256": "c41251f6fba453e2b51087637e8b9fc1d61ae2c350b926741878adda5ffe5990",
+      "content_sha256": "c608d334aa2ef783405b9afdd8da0d321d5cc2e5886868558ea7d6acec93cd23",
       "transaction_probe": {
         "url": "https://api.usaspending.gov/api/v2/search/spending_by_transaction/",
         "http_status": 200,
@@ -69,7 +69,7 @@
         }
       ],
       "clock_contract": "Supplement/date/update fields describe the labeling event and database state separately. Exact first-public observation and later corrections must be reconstructed before same-day use.",
-      "content_sha256": "165e8aec8e8ea9bdf269bcea212640454a87b3337e137fa3b6bf9ec00fb253f1"
+      "content_sha256": "8c2bacbf7e36538a64ecce8dbbc62eec9a7bf371786529658b813b9fddaebb72"
     },
     "CPSC_RECALLS": {
       "urls": [
@@ -103,7 +103,7 @@
         }
       ],
       "clock_contract": "Recall publication state is distinct from incident/manufacture dates. Historical public-observation timing and revisions/withdrawals must be kept separate.",
-      "content_sha256": "4d613356e3f1dfb9424462069d2f5a20fc11d5698cacd9f9a98f457da39513b6"
+      "content_sha256": "cc550c0dfd0d089b0125ef7f298e0e042a8593b9c11fa95f398a90d319a44bad"
     },
     "EPA_ECHO": {
       "urls": [
@@ -132,7 +132,7 @@
         }
       ],
       "clock_contract": "Facility/event dates are not interchangeable with the public ECHO refresh/extraction boundary. Historical PIT must use the documented refresh clock and prevent later refreshes from rewriting the prefix.",
-      "content_sha256": "04ef36702972bf59124dd8395be4dae309ea1b69977429d0ba528d5796e88346"
+      "content_sha256": "d94a2d4ead1dd665e2fd1b74c3360ef0a9c05cc4edaab81de86a308f2bacce1f"
     },
     "USPTO_PATENT": {
       "urls": [
@@ -164,29 +164,32 @@
         }
       ],
       "clock_contract": "Patent issue/publication date is distinct from later bulk-data refreshes. For Q191 the science-publication boundary must be separately proven and same-day ambiguous ordering must be excluded.",
-      "content_sha256": "38348d54d0af8581a03dc315611ad92b6aa35ea774d61a3de7411f2171eeeb01"
+      "content_sha256": "4f4ce97c15cc5bfaa58d47eaa44f875e7eb6b18ca5b0bff2602409eacedd38bf"
     },
     "CROSSREF": {
       "urls": [
         "https://api.crossref.org/works?rows=1"
       ],
       "http_statuses": [
-        200
+        500
       ],
-      "reachable": true,
-      "all_urls_reachable": true,
-      "required_markers_present": true,
-      "probe_classification": "PASS",
-      "missing_markers": [],
+      "reachable": false,
+      "all_urls_reachable": false,
+      "required_markers_present": false,
+      "probe_classification": "UNREACHABLE",
+      "missing_markers": [
+        "message",
+        "status"
+      ],
       "attempts": [
         {
           "url": "https://api.crossref.org/works?rows=1",
-          "http_status": 200,
+          "http_status": 500,
           "missing_markers": []
         }
       ],
       "clock_contract": "Crossref deposit/publication metadata is not automatically an exact public-dissemination timestamp; historical stage ordering must be proven.",
-      "content_sha256": "06b752527d5d6ca3e2729d61b1609e7395cb16b10d87525fc29f810768d0ac9b"
+      "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "FDA_SHORTAGES": {
       "urls": [
@@ -236,7 +239,7 @@
         }
       ],
       "clock_contract": "Shortage start/resolution dates are distinct from first public observation. Historical daily-list state must be reconstructed without allowing current records to overwrite earlier prefixes.",
-      "content_sha256": "51d56db299eecb6e6b5cff7bfb3602e602542bac6429bb95d42380ef7901b99b"
+      "content_sha256": "416bd56b17dc0db79cb53a642e0f54c242b9e84f1b234c07b87552c765df1c26"
     }
   },
   "candidate_results": [
@@ -270,7 +273,7 @@
     },
     {
       "candidate_id": "Q191",
-      "status": "SOURCE_PROBES_PASSED",
+      "status": "BLOCKED_SOURCE_PROBE",
       "source_ids": [
         "USPTO_PATENT",
         "CROSSREF"
@@ -309,5 +312,5 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "receipt_fingerprint": "085e1fdaebe2a06a5fe11bdbb3fc58903850bf92b3da747fa7440a079564276c"
+  "receipt_fingerprint": "45b99fa9d23431d0db23ea621b0238068cfc5ae891d5a29adfb0da457b794582"
 }
