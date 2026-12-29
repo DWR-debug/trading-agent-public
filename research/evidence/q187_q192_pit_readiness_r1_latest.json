@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "task_id": "Q-2026-10-04-Q187-Q192-PIT-READINESS-R1",
   "status": "PIT_READINESS_COMPILATION_COMPLETED",
-  "source_receipt_fingerprint": "085e1fdaebe2a06a5fe11bdbb3fc58903850bf92b3da747fa7440a079564276c",
+  "source_receipt_fingerprint": "45b99fa9d23431d0db23ea621b0238068cfc5ae891d5a29adfb0da457b794582",
   "candidate_results": [
     {
       "candidate_id": "Q187",
@@ -82,8 +82,8 @@
     },
     {
       "candidate_id": "Q191",
-      "source_status": "SOURCE_PROBES_PASSED",
-      "pit_status": "PIT_CONTRACT_DEFINED_PENDING_HISTORICAL_PROOF",
+      "source_status": "BLOCKED_SOURCE_PROBE",
+      "pit_status": "PIT_READINESS_BLOCKED_BY_SOURCE",
       "required_proofs": {
         "historical_patent_publication_archive_reconstructed": false,
         "historical_science_publication_archive_reconstructed": false,
@@ -93,7 +93,7 @@
         "issuer_mapping_frozen": false,
         "same_day_ordering_proven": false
       },
-      "next_gate": "Run fixed historical archive/clock/mapping/revision census; no performance access",
+      "next_gate": "Repair/source-probe gate before PIT work",
       "performance_authorized": false,
       "selection_allowed": false,
       "ranking_allowed": false,
@@ -138,5 +138,5 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "receipt_fingerprint": "7d2bdff78cb22724147134ef564da0c10d423a2c6f840d2920dbd5c80825653f"
+  "receipt_fingerprint": "2313a0283450e83b2571c6021033206e5ab6499952fbcc11628784a69e248f01"
 }
