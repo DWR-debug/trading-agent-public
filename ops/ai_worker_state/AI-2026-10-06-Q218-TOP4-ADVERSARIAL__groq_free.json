@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "260d883b1cf1f546683bdd6b17fca3c5b3ef7590e0a952d6f4d5f02c81259085",
   "context_fingerprint": "af33b9bd08de8c944f12d3a4cdc141f7abbbe4c1b589cdd91f1ff50ecf3ee0ec",
-  "observed_at_utc": "2026-12-29T14:53:28.021021Z",
+  "observed_at_utc": "2026-12-29T23:26:22.080777Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,22 +42,24 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "RATE_LIMITED",
-  "returncode": 429,
-  "duration_seconds": 0.377,
-  "stdout": "",
-  "stderr": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5645, Requested 5291. Please try again in 22.02s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n",
+  "status": "SUCCESS",
+  "returncode": 0,
+  "duration_seconds": 2.629,
+  "stdout": "**Worker Handoff – Q218 Methodology Review**\n\n| # | Failure Mode | Smallest Deterministic Falsifier | Artifact Required | Key Observation |\n|---|--------------|----------------------------------|-------------------|-----------------|\n| 1 | **Acceptance‑timestamp vs. filing‑date mismatch** | A filing whose SEC‑accepted timestamp is > +3 days from the reported filing date (or < ‑3 days). | `CIK{padded}.json` for the issuer, with `filingDate`, `acceptanceDatetime` fields. | If the timestamp is not a reliable proxy for the event clock, the deterministic pairing rule collapses. |\n| 2 | **False pairing of earnings‑release 8‑K** | A 10‑K paired with an 8‑K whose `primaryDocument` contains no earnings‑release items (e.g., Item 2.02) but is still matched by the rule. | `CIK{padded}.json` + the 8‑K `primaryDocument` (e.g., `primaryDocument` field + `items` array). | The rule assumes “latest eligible Item‑2.02/Exhibit‑99.1‑style 8‑K”; a non‑earnings 8‑K would violate orthogonality. |\n| 3 | **Voluntary vs. mandatory channel mis‑classification** | A 10‑K that is *voluntary* (e.g., 10‑K/A) paired with an 8‑K that is *mandatory* (e.g., 8‑K/A) or vice‑versa. | `CIK{padded}.json` with `form` field for both filings. | The candidate’s “fixed exposure” assumption relies on consistent regulatory status. |\n| 4 | **Filing amendments altering event content** | A 10‑K that is later amended (e.g., 10‑K/A) after the 8‑K acceptance, but the pairing rule uses the original 10‑K. | `CIK{padded}.json` showing `amended` flag and `amendmentNumber` for the 10‑K, plus the 8‑K acceptance timestamp. | Amendments can change the economic content, breaking the deterministic mapping. |\n| 5 | **Report‑date vs. event‑date ambiguity** | A filing where `reportDate` differs from `filingDate` by > +1 day, yet the rule uses `filingDate` as the event clock. | `CIK{padded}.json` with `filingDate` and `reportDate`. | The candidate’s clock discipline may be invalid if the true event is the report date. |\n| 6 | **Issuer identity drift** | An issuer whose CIK or legal name changes between two consecutive filings, causing the pairing to link two distinct entities. | Historical CIK‑name mapping table (e.g., SEC’s `company_tickers.json`) and the two filings’ `cik`/`issuerName`. | Drift undermines the “issuer‑to‑entity mapping is immutable” assumption. |\n| 7 | **Semantic wedge collapse to length/complexity similarity** | A feature vector for Q218 that is linearly dependent on an existing price‑only feature (e.g., simple moving average). | Feature extraction script output for Q218 and a baseline price‑only feature set. | If the wedge collapses, Q218 is not truly orthogonal. |\n\n---\n\n### Findings\n\n1. **Timestamp Reliability** – Acceptance timestamps are not guaranteed to be within a narrow window of filing dates; SEC’s processing delays can introduce multi‑day gaps.\n2. **Earnings‑Release Identification** – The current rule only checks form type and acceptance window; it does not validate the presence of Item 2.02 or Exhibit 99.1 in the 8‑K.\n3. **Regulatory Status Consistency** – The pairing rule does not enforce that both filings share the same mandatory/voluntary status, risking exposure mis‑classification.\n4. **Amendment Handling** – Amendments are not considered; a later amendment can materially alter the 10‑K’s content while the 8‑K remains unchanged.\n5. **Event Clock Definition** – The rule uses `filingDate` as the event clock, but SEC’s own specification designates `reportDate` as the official filing date for certain forms.\n6. **Issuer Identity Drift** – CIK/name changes are common (e.g., mergers, re‑branding); the current mapping assumes static identity.\n7. **Orthogonality Verification** – No quantitative check is performed to ensure Q218’s feature space is not a linear combination of existing price‑only features.\n\n---\n\n### Counterarguments (what the current design claims)\n\n- **Deterministic Pairing** – The rule is deterministic and uses only publicly available timestamps, avoiding future information leakage.\n- **Fixed Exposure** – By pairing the latest eligible 8‑K within the acceptance window, the design aims to capture the same issuer exposure.\n- **Source‑Quality Gate** – The census step verifies that all required filings exist and are byte‑identical to the original receipt, implying data integrity.\n\n---\n\n### Concrete Next Actions\n\n| Action | Owner | Artifact to Produce | Deadline |\n|--------|-------|---------------------|----------|\n| 1 | Data Engineer | A list of all 10‑K/8‑K pairs where `acceptanceDatetime` differs from `filingDate` by > 3 days. | 2026‑12‑31 |\n| 2 | Researcher | For each pair, extract the 8‑K `primaryDocument` and confirm presence/absence of Item 2.02. | 2026‑12‑31 |\n| 3 | Compliance Analyst | Flag all 10‑K/8‑K pairs where one is mandatory and the other voluntary. | 2026‑12‑31 |\n| 4 | Data Engineer | Identify all 10‑K filings with `amended` flag set after the paired 8‑K acceptance. | 2026‑12‑31 |\n| 5 | Researcher | Compute the difference between `filingDate` and `reportDate` for all filings; flag > 1 day differences. | 2026‑12‑31 |\n| 6 | Data Engineer | Build a CIK‑name change log over the census period; map each filing to the correct issuer identity. | 2026‑12‑31 |\n| 7 | Researcher | Perform a linear‑algebraic similarity test between Q218 feature vectors and the baseline price‑only feature set. | 2026‑12‑31 |\n| 8 | Governance | Update the candidate contract to include explicit checks for each failure mode; document required artifacts. | 2027‑01‑15 |\n\n---\n\n### Uncertainty\n\n- **Timestamp Accuracy** – The extent to which acceptance timestamps deviate from filing dates varies by issuer and filing type; the chosen 3‑day threshold is arbitrary.\n- **Earnings‑Release Detection** – The presence of Item 2.02 may be omitted in some 8‑Ks that still relate to earnings; a stricter rule may over‑filter.\n- **Regulatory Status** – The classification of mandatory vs. voluntary may be ambiguous for certain amended filings; manual review may be required.\n- **Issuer Drift** – Some CIK/name changes are temporary (e.g., ticker changes); determining the “true” identity may need external corporate event data.\n- **Orthogonality Test** – Linear dependence does not guarantee semantic similarity; further qualitative analysis may be needed.\n\n---",
+  "stderr": "",
   "command_binary": "https-groq",
   "api_model": "openai/gpt-oss-20b",
-  "response_id": null,
-  "usage": null,
-  "quota_block": {
-    "schema_version": 1,
-    "provider": "groq_free",
-    "blocked_at_utc": "2026-12-29T14:53:28.398095Z",
-    "blocked_until_utc": "2026-12-29T15:53:28.398095Z",
-    "reset_seconds": 3600,
-    "reason": "RESOURCE_EXHAUSTED",
-    "raw_error": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5645, Requested 5291. Please try again in 22.02s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
+  "response_id": "chatcmpl-8ff6bd82-cc45-495f-ab24-de0655375908",
+  "usage": {
+    "queue_time": 0.066235737,
+    "prompt_tokens": 5067,
+    "prompt_time": 0.271979941,
+    "completion_tokens": 2079,
+    "completion_time": 2.1520255600000002,
+    "total_tokens": 7146,
+    "total_time": 2.424005501,
+    "completion_tokens_details": {
+      "reasoning_tokens": 473
+    }
   }
 }\n
