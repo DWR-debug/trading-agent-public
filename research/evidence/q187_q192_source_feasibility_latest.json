@@ -23,7 +23,7 @@
         }
       ],
       "clock_contract": "Award action date is distinct from the time the transaction record becomes publicly retrievable. Formal PIT must prove a public boundary or conservatively shift use to the next eligible session.",
-      "content_sha256": "069e4ba27bd00f6c0a2f99fa29bd0a43563b57d4ae095b81635561d1f77607db",
+      "content_sha256": "afd56dfed11ad19dbde864c0360250611b5c19f8b6a3012d61cbee186cf05d20",
       "transaction_probe": {
         "url": "https://api.usaspending.gov/api/v2/search/spending_by_transaction/",
         "http_status": 200,
@@ -69,7 +69,7 @@
         }
       ],
       "clock_contract": "Supplement/date/update fields describe the labeling event and database state separately. Exact first-public observation and later corrections must be reconstructed before same-day use.",
-      "content_sha256": "e575f1402b396b7f2d2c253213f46eebef29aef6e0692422e816fcb2795d2cac"
+      "content_sha256": "df9b2bfb111ec58bc3e782f79d2a1131efc7315e4483dd94c7bfd0679f8c6758"
     },
     "CPSC_RECALLS": {
       "urls": [
@@ -103,7 +103,7 @@
         }
       ],
       "clock_contract": "Recall publication state is distinct from incident/manufacture dates. Historical public-observation timing and revisions/withdrawals must be kept separate.",
-      "content_sha256": "180bc887db588f466b6f7be83e092855090cfec322df7054ce0c93eab546a5ab"
+      "content_sha256": "04f883f8004ebee7ccc381a364f1aeaa10c6134650ff5406b22690bc2f2d9d0d"
     },
     "EPA_ECHO": {
       "urls": [
@@ -111,28 +111,43 @@
         "https://echo.epa.gov/resources/echo-data/about-the-data"
       ],
       "http_statuses": [
-        200,
-        200
+        599,
+        599
       ],
-      "reachable": true,
-      "all_urls_reachable": true,
-      "required_markers_present": true,
-      "probe_classification": "PASS",
-      "missing_markers": [],
+      "reachable": false,
+      "all_urls_reachable": false,
+      "required_markers_present": false,
+      "probe_classification": "UNREACHABLE",
+      "missing_markers": [
+        "Data Downloads",
+        "monthly",
+        "compliance",
+        "enforcement"
+      ],
       "attempts": [
         {
           "url": "https://echo.epa.gov/tools/data-downloads",
-          "http_status": 200,
-          "missing_markers": []
+          "http_status": 599,
+          "missing_markers": [
+            "Data Downloads",
+            "monthly",
+            "compliance",
+            "enforcement"
+          ]
         },
         {
           "url": "https://echo.epa.gov/resources/echo-data/about-the-data",
-          "http_status": 200,
-          "missing_markers": []
+          "http_status": 599,
+          "missing_markers": [
+            "Data Downloads",
+            "monthly",
+            "compliance",
+            "enforcement"
+          ]
         }
       ],
       "clock_contract": "Facility/event dates are not interchangeable with the public ECHO refresh/extraction boundary. Historical PIT must use the documented refresh clock and prevent later refreshes from rewriting the prefix.",
-      "content_sha256": "a99ab20f951a64cb24a28febd8423bcf7351dc777345017f7cb642cccb7ed70e"
+      "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "USPTO_PATENT": {
       "urls": [
@@ -164,7 +179,7 @@
         }
       ],
       "clock_contract": "Patent issue/publication date is distinct from later bulk-data refreshes. For Q191 the science-publication boundary must be separately proven and same-day ambiguous ordering must be excluded.",
-      "content_sha256": "9b0f53ce99db7daa6fda0ab6c683e16d56bb4e1f069aa9f38d3ca8339b88a034"
+      "content_sha256": "7193cfe9c2566f4f1bd8be1166ed2d7986e0f6d34395231fe12f0687130c7faa"
     },
     "CROSSREF": {
       "urls": [
@@ -186,7 +201,7 @@
         }
       ],
       "clock_contract": "Crossref deposit/publication metadata is not automatically an exact public-dissemination timestamp; historical stage ordering must be proven.",
-      "content_sha256": "f47ef49dcf272dd5edf1ebe5f7ca1260e895528cfd476e5b09245b199061a439"
+      "content_sha256": "eae1a94a60b60d5f42d28df5a559f008aa7d4689213b3fe88db86de04e433bf9"
     },
     "FDA_SHORTAGES": {
       "urls": [
@@ -236,7 +251,7 @@
         }
       ],
       "clock_contract": "Shortage start/resolution dates are distinct from first public observation. Historical daily-list state must be reconstructed without allowing current records to overwrite earlier prefixes.",
-      "content_sha256": "f17da04e707d9db28907abd710ce5e334193b2e45509a937ce68e9a2f5c2ff62"
+      "content_sha256": "cc20572fc3fdc421d7b49c0121095b5347786848c35019b6fb056bc5e81fa3a6"
     }
   },
   "candidate_results": [
@@ -263,7 +278,7 @@
     },
     {
       "candidate_id": "Q190",
-      "status": "SOURCE_PROBES_PASSED",
+      "status": "BLOCKED_SOURCE_PROBE",
       "source_ids": [
         "EPA_ECHO"
       ]
@@ -309,5 +324,5 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "receipt_fingerprint": "dc57eb35e880f0c25658fd29a2d25b180df1362501aa53d1a7c095585f374fca"
+  "receipt_fingerprint": "aa8de1c95797fd73cbab4600d80e5fbdc3ca3a78c38e2f766b0ed5a2c58fb4db"
 }
