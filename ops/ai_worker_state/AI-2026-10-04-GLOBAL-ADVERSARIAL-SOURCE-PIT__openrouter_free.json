@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "18d8d23cf1400ed1b7061a831bf4c979cb4f275c927689acde28afd448ae2b43",
   "context_fingerprint": "21b09ed5e0acf42b25403dd2963bcae798ddd104089622bbf9e10f9b62a084d2",
-  "observed_at_utc": "2026-12-31T07:20:26.727515Z",
+  "observed_at_utc": "2026-12-31T20:13:11.826891Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,11 +42,35 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "FAILED_PROVIDER",
-  "returncode": null,
-  "duration_seconds": 13.386,
-  "stdout": "",
-  "stderr": "OpenRouterFreeError: OpenRouter response contains no textual content.",
+  "status": "SUCCESS",
+  "returncode": 0,
+  "duration_seconds": 74.376,
+  "stdout": "## Worker handoff — adversarial source/PIT review\n\n**Status:** worker material only; not scientific evidence, validation, ranking, or authorization.  \n**Evidence limit:** supplied context contains the source-readiness guard, next-gate compiler, candidate-spec excerpts, and prior Grok review, but no Q202–Q204 or Q205 source/PIT receipts. Findings below are therefore conditional and must be checked by deterministic project tooling.\n\n### Findings\n\n1. **Durability guard is presence-based, not proof-based.**  \n   `source_readiness_snapshot_guard.py` classifies a receipt as durable if a key such as `snapshot_sha256`, `archive_fingerprint`, or `vintage_sha256` is truthy. A hash or fingerprint without a dated immutable artifact, retrieval metadata, and lineage is still provisional. This is an architecture-review observation, not a gate change.\n\n2. **Q205 is not represented in the source-readiness or next-gate maps.**  \n   Q205 is absent from `RECEIPTS` and `NEXT_GATES`. That is consistent with discovery-only quarantine, but it means there is no supplied receipt path or candidate-specific PIT contract. Q205 cannot be treated as source-ready.\n\n3. **Q202–Q204 have a receipt path but no demonstrated durable binding in the supplied context.**  \n   The guard references `q202_q204_information_timing_feasibility_latest.json`, but the receipt contents are not supplied. Current endpoint probes, current documentation, HTTP markers, and current hashes remain provisional until bound to immutable dated snapshots/vintages.\n\n4. **Information-absence candidates are especially vulnerable to retrospective construction.**  \n   “Absence” at time *t* is not observable from a current source. It requires frozen negative-evidence artifacts: dated index/query snapshots, publication calendars, and evidence that the absence was publicly observable at the decision boundary.\n\n5. **Financing-transmission candidates require vintage and revision discipline.**  \n   Financing/credit/rate series often revise. A current series or current release page cannot establish what was public at the event boundary. Missing: release timestamps, vintage snapshots, revision lineage, and frozen issuer/exposure mappings.\n\n6. **Public-information-latency candidates require timestamp provenance.**  \n   Acceptance time, publication time, dissemination time, timezone, and date-only fields are not interchangeable. Same-day/date-only leakage remains a primary failure mode.\n\n7. **Q205 NLRB certification channel has administrative-lineage risk.**  \n   NLRB dockets can contain petitions, elections, certifications, objections, amendments, appeals, and posting-date changes. A current docket page is not a historical public-observation record. Missing: immutable dated docket snapshots, public posting timestamps, revision/amendment lineage, and frozen employer/unit/union-to-issuer mappings.\n\n8. **Cross-candidate overlap is unresolved.**  \n   Q202–Q204 may share source clocks or event records; Q205 may overlap with Q195 enforcement and Q202–Q204 latency mechanisms. Without a frozen event-ID and mapping-hash overlap matrix, convergence/confounding cannot be excluded.\n\n9. **Synthetic mutation tests must be candidate-specific.**  \n   A generic mutation test does not prove that a candidate compiler avoids post-event revisions, current mappings, or date-only leakage. The compiler must be tested against candidate-specific historical records and frozen mappings.\n\n### Counterarguments / preserved disagreement\n\n- If the Q202–Q204 receipt already contains an immutable dated snapshot with retrieval metadata and lineage, the provisional classification may be overturned by deterministic tooling.\n- Q205’s absence from the gate map may be intentional quarantine rather than an omission; it still cannot be treated as source-ready.\n- A stable archival API with versioned vintages could support durability, but only if the vintage is explicitly frozen and bound to the receipt.\n- The guard’s key-presence",
+  "stderr": "",
   "command_binary": "https-openrouter",
-  "api_model": "openrouter/free"
+  "api_model": "openrouter/free",
+  "response_id": "gen-1798747991-iWyh39qZRxMIeFfFEo1l",
+  "usage": {
+    "prompt_tokens": 5626,
+    "completion_tokens": 3200,
+    "total_tokens": 8826,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2384,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
 }
