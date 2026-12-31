@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "260d883b1cf1f546683bdd6b17fca3c5b3ef7590e0a952d6f4d5f02c81259085",
   "context_fingerprint": "af33b9bd08de8c944f12d3a4cdc141f7abbbe4c1b589cdd91f1ff50ecf3ee0ec",
-  "observed_at_utc": "2026-12-31T14:19:06.908061Z",
+  "observed_at_utc": "2026-12-31T23:26:23.248759Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,24 +42,22 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "SUCCESS",
-  "returncode": 0,
-  "duration_seconds": 3.996,
-  "stdout": "**Worker Handoff – Q218 Candidate Gate Review**  \n*(All findings are strictly observational; no performance claims or market‑data inference.)*  \n\n| # | Failure Mode | Smallest Deterministic Falsifier | Exact Artifact Required | Why it Falsifies |\n|---|--------------|----------------------------------|-------------------------|-----------------|\n| 1 | **Incorrect 10‑K → 8‑K pairing** (rule “latest eligible Item‑2.02/Exhibit‑99.1‑style 8‑K within (prev 10‑K, target 10‑K]”) | A single CIK that has: <br>• 10‑K A on 2026‑01‑15 (acceptance = 2026‑01‑20) <br>• 8‑K A on 2026‑01‑18 (acceptance = 2026‑01‑19) <br>• 8‑K B on 2026‑01‑19 (acceptance = 2026‑01‑21) <br>Algorithm should pair 10‑K A with 8‑K A, but due to “latest eligible” it picks 8‑K B. | `research/evidence/q218_falsifier_10k8k.json` – a JSON snapshot of the SEC submission for that CIK, containing the two 8‑K filings, the 10‑K, and all `filingDate`, `reportDate`, `acceptanceDatetime`, and `items` arrays. The file must be committed at a known hash (e.g. `a1b2c3d4`). | Demonstrates that the “latest eligible” rule can select a later 8‑K that is *outside* the intended window, violating the deterministic pairing intent. |\n| 2 | **Missing or mis‑parsed SEC acceptance timestamps** | A 10‑K filing whose `acceptanceDatetime` field is absent or malformed (e.g. `\"acceptanceDatetime\": null` or `\"acceptanceDatetime\": \"2026‑01‑XX\"`) while the 8‑K has a valid timestamp. | `research/evidence/q218_falsifier_missing_acceptance.json` – the SEC JSON for that CIK, with the 10‑K entry showing `acceptanceDatetime: null`. | The compiler sets `acceptance_datetime_found` to `False`; the algorithm may skip the 10‑K entirely, breaking the pairing logic. |\n| 3 | **Filing amendments (10‑K/A, 8‑K/A) treated as originals** | A 10‑K/A filing dated 2026‑02‑01 that is the *only* 10‑K in the window, but the algorithm treats it as a 10‑K and pairs it with an 8‑K that actually belongs to the prior 10‑K. | `research/evidence/q218_falsifier_amendment.json` – JSON snapshot showing a 10‑K/A and a 10‑K, with `form` fields correctly labeled. | The pairing rule does not explicitly exclude amendments; a falsifier shows that the algorithm can mis‑associate an amendment with the wrong earnings release. |\n| 4 | **Report‑date vs event‑date ambiguity** | A 10‑K with `filingDate` = 2026‑03‑10 but `reportDate` = 2026‑03‑08, and an 8‑K with `filingDate` = 2026‑03‑09. The algorithm uses `filingDate` for the window, but the true event (report) occurred earlier. | `research/evidence/q218_falsifier_report_vs_filing.json` – JSON containing the two filings with the mismatched dates. | Shows that the event clock may be mis‑aligned if the algorithm relies on `filingDate` instead of `reportDate`. |\n| 5 | **False pairing of earnings releases** | An 8‑K that is *not* an earnings release (no Item‑2.02) but contains an `Exhibit‑99.1` and is the *latest* 8‑K in the window. | `research/evidence/q218_falsifier_non_earnings_8k.json` – JSON with the 8‑K lacking Item‑2.02 but having Exhibit‑99.1. | The rule’s “latest eligible Item‑2.02/Exhibit‑99.1‑style 8‑K” can be satisfied by a non‑earnings release, leading to a false pairing. |\n| 6 | **Voluntary vs mandatory channel mis‑classification** | An 8‑K that is voluntary (e.g. a “material event” filing) but the algorithm flags it as mandatory because it contains Item‑2.02. | `research/evidence/q218_falsifier_voluntary_mandatory.json` – JSON of the 8‑K with a voluntary filing type but with Item‑2.02. | Demonstrates that the algorithm’s binary “mandatory” flag can be set incorrectly, affecting downstream gating. |\n| 7 | **Issuer identity drift** | A symbol‑to‑CIK mapping that changes between the census build and the gate compilation (e.g. `AAPL` → `320193` in the census, but the source JSON uses `320194`). | `research/evidence/q218_falsifier_identity_drift.json` – a minimal JSON containing the mapping used at census time and the mapping used at gate time, with a hash mismatch. | Shows that a static mapping can cause the compiler to look up the wrong issuer, breaking the pairing logic. |\n| 8 | **Semantic wedge collapse to length/complexity similarity** | A pair of 10‑K and 8‑K filings that are *identical* in length and complexity but unrelated in content (e.g. a 10‑K for Company X and an 8‑K for Company Y that happen to have the same number of pages and similar word counts). |",
-  "stderr": "",
+  "status": "RATE_LIMITED",
+  "returncode": 429,
+  "duration_seconds": 0.461,
+  "stdout": "",
+  "stderr": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5173, Requested 5434. Please try again in 19.5525s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n",
   "command_binary": "https-groq",
   "api_model": "openai/gpt-oss-20b",
-  "response_id": "chatcmpl-ae995fb3-6f9d-46da-80c9-edd066344e8a",
-  "usage": {
-    "queue_time": 0.136634144,
-    "prompt_tokens": 5069,
-    "prompt_time": 0.271475838,
-    "completion_tokens": 3200,
-    "completion_time": 3.276347251,
-    "total_tokens": 8269,
-    "total_time": 3.547823089,
-    "completion_tokens_details": {
-      "reasoning_tokens": 1913
-    }
+  "response_id": null,
+  "usage": null,
+  "quota_block": {
+    "schema_version": 1,
+    "provider": "groq_free",
+    "blocked_at_utc": "2026-12-31T23:26:23.710233Z",
+    "blocked_until_utc": "2027-01-01T00:26:23.710233Z",
+    "reset_seconds": 3600,
+    "reason": "RESOURCE_EXHAUSTED",
+    "raw_error": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5173, Requested 5434. Please try again in 19.5525s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
   }
 }\n
