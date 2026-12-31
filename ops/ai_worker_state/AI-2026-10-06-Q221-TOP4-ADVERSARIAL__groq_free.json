@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "8a16f03fbf6636e6bce4717ff62799af6d74160e1d6c260efae632afe9880276",
   "context_fingerprint": "fca22e97174fa0dd40fa39fc32008874634bbf1ba71fb19e2e9e0c18592fd46d",
-  "observed_at_utc": "2026-12-31T06:01:29.271013Z",
+  "observed_at_utc": "2026-12-31T14:19:08.227578Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,24 +42,22 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "SUCCESS",
-  "returncode": 0,
-  "duration_seconds": 3.15,
-  "stdout": "**Worker Handoff – Q221 USAspending Clock Gate Review**\n\n| Section | Content |\n|---------|---------|\n| **Findings** | • The current gate (`q221_usaspending_public_clock_gate.py`) only checks for the presence of a handful of keywords in the About‑the‑Data PDF and the API docs. <br>• No extraction or verification of actual publication timestamps is performed. <br>• Award vs. modification semantics are not distinguished; the gate merely looks for the phrase “CONTRACT OR MODIFICATION”. <br>• Transaction history, R&D classification, PSC stability, recipient‑to‑issuer mapping, and parent/subsidiary changes are not examined. <br>• The gate does not guard against future‑dated production contracts leaking into the historical prefix. |\n| **Counterarguments** | • Keyword presence does not guarantee that the contract update occurred within five days or that the data were published the following morning for *all* transaction classes. <br>• The PDF may be outdated; the API may expose a different set of transaction types than those used in the historical data. <br>• Without explicit mapping of award vs. modification transaction types, the gate cannot confirm that the correct semantics are applied. <br>• PSC codes and R&D classifications can change over time; absence of a check means the gate may accept stale or incorrect codes. <br>• Recipient‑to‑issuer mapping is required for any downstream analysis; its omission introduces a blind spot. <br>• Parent/subsidiary changes can affect the interpretation of award data; the gate does not track these. <br>• No audit trail exists to prove that future‑dated production contracts are excluded from the historical prefix. |\n| **Minimal Deterministic Falsifiers** | 1. **PDF Publication Date** – Parse the PDF for a clear “Last Updated” or “Publication Date” field and compare it to the timestamp of the most recent award in the historical prefix. <br>2. **Award vs. Modification Mapping** – Build a lookup table of transaction type codes (e.g., “AWARD”, “MODIFICATION”) and verify that each award in the sample set is correctly classified. <br>3. **Transaction History Coverage** – Retrieve the full transaction history for a representative set of awards and confirm that all expected transaction classes (e.g., “AWARD”, “MODIFICATION”, “CANCEL”, “RENEWAL”) are present. <br>4. **R&D Classification Presence** – Check that each award record contains a non‑null R&D classification field and that the value matches the official R&D code list. <br>5. **PSC Stability Test** – For a set of PSC codes, verify that the code definitions have not changed between the earliest and latest dates in the historical prefix. <br>6. **Recipient‑to‑Issuer Mapping** – Cross‑reference the recipient ID in each award with the issuer ID in the same record; flag any mismatches. <br>7. **Parent/Subsidiary Change Detection** – Query the parent/subsidiary relationship table for each issuer and confirm that no changes occurred between the award date and the current date. <br>8. **Pre‑Event Capability Proxy** – Simulate a pre‑event award by inserting a dummy award with a future effective date and ensure it is excluded from the historical prefix. <br>9. **Future‑Production Contract Leak Check** – Scan the historical prefix for any award whose effective date is later than the current date; any hit falsifies the gate. |\n| **Exact Missing Artifacts** | • Dated snapshot of the About‑the‑Data PDF (with clear publication timestamp). <br>• Official transaction type code list (award vs. modification). <br>• Full transaction history logs for a sample of awards. <br>• R&D classification definition file. <br>• PSC code definition history. <br>• Recipient‑to‑issuer mapping file. <br>• Parent/subsidiary relationship history. <br>• Documentation of pre‑event capability proxies. <br>• Audit trail of contract updates (including dates). <br>• Evidence that the historical prefix contains no future‑dated production contracts. |\n| **Concrete Next Actions** | 1. **Acquire and freeze** the About‑the‑Data PDF and extract its publication date. <br>2. **Create a transaction type mapping** table and validate against the API and historical data. <br>3. **Download transaction history** for a statistically representative sample of awards and run coverage checks. <br>4. **Validate R&D classification** by cross‑checking each award record against the official list. <br>5. **Audit PSC code stability** over the full date range of the historical prefix. <br>6. **Generate and verify recipient‑to‑issuer mapping** for all awards. <br>7. **Document parent/subsidiary changes** for each issuer in the sample. <br>8. **Build a pre‑event capability proxy test harness** and run it against the historical prefix. <br>9. **Scan for future‑dated contracts** in the historical prefix and document any findings. <br>10. **Update the gate** to incorporate the above checks and produce a deterministic, reproducible report. |\n| **Uncertainty** | • The PDF may lack a machine‑readable publication date. <br>• The API may not expose all transaction classes; some may be hidden or deprecated. <br>• Award vs. modification semantics can be ambiguous if transaction type codes are reused. <br>• PSC definitions may have changed; historical records may use obsolete codes. <br>• Recipient‑to‑issuer mapping may be incomplete if issuers have multiple recipients. <br>• Parent/subsidiary changes may not be fully recorded in the available data. <br>• Pre‑event capability proxies are not formally defined in the current documentation. <br>• Future‑dated production contracts may be embedded in the historical prefix if the data ingestion pipeline is not correctly filtered. |\n\n*All findings, counterarguments, falsifiers, missing artifacts, next actions, and uncertainties are provided for independent verification and must be reproduced by deterministic tooling before any further research decisions are taken.*",
-  "stderr": "",
+  "status": "RATE_LIMITED",
+  "returncode": 429,
+  "duration_seconds": 0.223,
+  "stdout": "",
+  "stderr": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5130, Requested 7863. Please try again in 37.4475s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n",
   "command_binary": "https-groq",
   "api_model": "openai/gpt-oss-20b",
-  "response_id": "chatcmpl-dce17a99-ba24-45cd-b7bc-600994c031d5",
-  "usage": {
-    "queue_time": 0.169961562,
-    "prompt_tokens": 5068,
-    "prompt_time": 0.313369378,
-    "completion_tokens": 2253,
-    "completion_time": 2.329550525,
-    "total_tokens": 7321,
-    "total_time": 2.642919903,
-    "completion_tokens_details": {
-      "reasoning_tokens": 937
-    }
+  "response_id": null,
+  "usage": null,
+  "quota_block": {
+    "schema_version": 1,
+    "provider": "groq_free",
+    "blocked_at_utc": "2026-12-31T14:19:08.450922Z",
+    "blocked_until_utc": "2026-12-31T15:19:08.450922Z",
+    "reset_seconds": 3600,
+    "reason": "RESOURCE_EXHAUSTED",
+    "raw_error": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5130, Requested 7863. Please try again in 37.4475s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
   }
 }\n
