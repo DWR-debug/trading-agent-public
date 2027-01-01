@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "18d8d23cf1400ed1b7061a831bf4c979cb4f275c927689acde28afd448ae2b43",
   "context_fingerprint": "21b09ed5e0acf42b25403dd2963bcae798ddd104089622bbf9e10f9b62a084d2",
-  "observed_at_utc": "2027-01-01T07:38:37.226578Z",
+  "observed_at_utc": "2027-01-01T20:29:45.647159Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,11 +42,35 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "FAILED_PROVIDER",
-  "returncode": null,
-  "duration_seconds": 51.039,
-  "stdout": "",
-  "stderr": "OpenRouterFreeError: OpenRouter response contains no textual content.",
+  "status": "SUCCESS",
+  "returncode": 0,
+  "duration_seconds": 27.828,
+  "stdout": "**Candidate Readiness Assessment**\n\n| Candidate | Receipt Path (as listed) | Status (from source_readiness_snapshot_guard) | Durable Binding? | Event‑Clock Validation | Frozen Mapping / Exposure | Revision / Lineage Evidence |\n|-----------|--------------------------|----------------------------------------------|------------------|------------------------|---------------------------|-----------------------------|\n| **Q202** | `research/evidence/q202_q204_information_timing_feasibility_latest.json` | *Not inspected* – classification unknown | **Unclear** – need to confirm presence of `immutable_historical_snapshot*` or `snapshot_sha256` in the JSON. | Must show a **public‑observation boundary** (earliest defensible timestamp) rather than raw filing date. | Mapping of “information‑timing event” to issuer must be frozen before the outcome is observed. | No explicit lineage field visible in the schema; need to verify that the receipt references an immutable source version (e.g., a dated PDF or archived filing). |\n| **Q203** | Same as Q202 | *Not inspected* – classification unknown | **Unclear** – same checks as Q202 required. | Same requirement for a dated public‑observation timestamp. | Same frozen‑mapping requirement. | Same need for revision‑lineage evidence. |\n| **Q204** | Same as Q202 | *Not inspected* – classification unknown | **Unclear** – same checks as Q202 required. | Same requirement for a dated public‑observation timestamp. | Same frozen‑mapping requirement. | Same need for revision‑lineage evidence. |\n| **Q205** (NLRB labor‑representation) | *No entry in RECEIPTS* – discovery‑only, not yet source/PIT validated. | **Not applicable** – no receipt to classify. | **No durable binding** – no receipt exists. | No event‑clock defined; must locate a public NLRB filing (e.g., certification docket) with a verifiable timestamp. | Issuer‑to‑facility exposure must be frozen; currently unknown. | No revision/lineage record available. |\n\n**Key Failure Modes (adversarial view)**  \n\n1. **Live‑endpoint / current‑hash reliance** – The “latest.json” files may still reference live APIs or freshly‑generated hashes, which are *provisional* per the guard. Without an immutable dated snapshot (e.g., a PDF with a verifiable timestamp or an archived filing that is cryptographically pinned), the source‑feasibility claim is not durable.  \n\n2. **Temporal drift** – If the event clock is based on the filing date rather than the earliest public‑observation timestamp, the candidate may suffer same‑day/date‑only leakage (failure (5)).  \n\n3. **Revision / amendment lineage** – The receipts must explicitly bind to the *original* source version (e.g., a dated PDF) and record any subsequent amendments. Absence of a clear lineage (failure (3)) undermines frozen pre‑event mappings (failure (4)).  \n\n4. **Cross‑candidate confounding** – Q202‑Q204 belong to the “information‑timing” family; they may share the same underlying data source (e.g., the same SEC filing) and thus conflate distinct mechanisms (failure (6)).  \n\n5. **Synthetic mutation validity** – The cheap falsifiers listed for Q194‑Q199 (forward shift, shuffle exposure, replace clock with occurrence time, historical mutation) must be tested *in the compiler that Q202‑Q204 use*. If the compiler differs (different parsing rules, different handling of “information‑timing” fields), the mutation tests may be invalid (failure (7)).  \n\n**Required Durable Artifacts**  \n\n- An **immutable dated snapshot** (e.g., a PDF of the SEC filing, a docket‑stamped NLRB certification, or an archived XML/JSON file) whose SHA‑256 hash is recorded in the receipt and satisfies one of the durable keys (`immutable_historical_snapshot`, `snapshot_sha256`, `vintage_sha256`, etc.).  \n\n- A **clear event‑clock definition** that references a public‑observation boundary (earliest timestamp) rather than the raw filing date, with the timestamp itself anchored to a dated artifact.  \n\n- **Frozen entity/exposure mappings** that are explicitly version‑locked (e.g., a mapping file with a immutable hash) and that are not subject to same‑day date changes.  \n\n- **Revision/lineage evidence** showing that the source data used for the candidate is the *original* version, with any amendments captured in a separate, dated record.  \n\n- **Candidate‑specific compiler validation** confirming that the synthetic mutation tests remain semantically equivalent under the compiler used for Q202‑Q204.  \n\n**Concrete Next Actions**  \n\n1. **Retrieve and inspect the actual JSON receipts** for Q202, Q203, and Q204.  \n   - Verify that the receipt contains a durable key (`immutable_historical_snapshot`, `snapshot_sha256`, etc.).  \n   - If any durable key is missing, request the **immutable dated snapshot** (e.g., the original SEC filing or NLRB docket) that the receipt should bind to, and obtain its SHA‑256 hash.  \n\n2. **Validate the event‑clock** for each candidate:  \n   - Confirm that the receipt specifies the *earliest public‑observation timestamp* (e.g., the date the shortage was first reported, the date the enforcement action was announced, or the date the NLRB certification was published).  \n   - Ensure that this timestamp is anchored to a dated artifact (e.g., a PDF with a verifiable print‑date or a docket number).  \n\n3. **Check frozen mappings and exposure**:  \n   - Extract the issuer‑to‑product or issuer‑to‑facility mapping from the receipt (or from a separate immutable mapping file).  \n   - Verify that the mapping hash is present and that the mapping is declared “frozen before outcome observation.”  \n\n4. **Audit revision/lineage**:  \n   - Look for a field indicating the *source version ID* (e.g., a filing accession number) and a record of any subsequent amendments.  \n   - If amendments exist, ensure they are themselves bound to immutable dated snapshots.  \n\n5. **Run cheap falsification tests** (as defined for Q194‑Q199) on the candidate‑specific compiler:  \n   - Shift the event availability forward by 1‑5 trading sessions",
+  "stderr": "",
   "command_binary": "https-openrouter",
-  "api_model": "openrouter/free"
+  "api_model": "openrouter/free",
+  "response_id": "gen-1798835386-VEVWDigLZafmjk5OOKEq",
+  "usage": {
+    "prompt_tokens": 6003,
+    "completion_tokens": 3200,
+    "total_tokens": 9203,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1712,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
 }
