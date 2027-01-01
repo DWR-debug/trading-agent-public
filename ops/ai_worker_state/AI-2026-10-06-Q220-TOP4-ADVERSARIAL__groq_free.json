@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "d419c9dfdfd290b5574db61163ea3c4da86a8a5ab026c6958457871df92a30ee",
   "context_fingerprint": "b6ec90d2fba4a37601738ad0a398b1f9a40520899b55dc3d6bb53635b341f4cf",
-  "observed_at_utc": "2026-12-31T23:26:23.080029Z",
+  "observed_at_utc": "2027-01-01T06:35:09.772516Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,24 +42,22 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "SUCCESS",
-  "returncode": 0,
-  "duration_seconds": 3.996,
-  "stdout": "**Worker Handoff – Q220 (SEC Financial Statement Notes Archive) – Methods Review**\n\n| # | Failure Mode | Minimal Deterministic Falsifier | Exact Artifact Needed | Counter‑Argument (why the gate might still “pass”) | Concrete Next Action | Uncertainty |\n|---|--------------|---------------------------------|-----------------------|---------------------------------------------------|----------------------|-------------|\n| 1 | **Member‑name case sensitivity / missing required tables** | ZIP containing `SUB.txt` (upper‑case) instead of `sub.txt` | `case_mismatch_Q220.zip` | Gate lower‑cases names (`lower = {n.lower(): n for n in names}`) → still passes | Add explicit case‑sensitive check; require exact names in `required` | Medium – SEC may change case in future releases |\n| 2 | **Delimiter mismatch** | `sub.txt` uses commas instead of tabs | `comma_delim_Q220.zip` | Gate reads first 262 kB, splits on `\\t`; commas produce wrong column count but header still present → gate still passes | Validate that each row splits into same number of columns as header; reject if not | High – many data sources use CSV |\n| 3 | **Missing or malformed header row** | `sub.txt` starts with data row (no header) | `no_header_Q220.zip` | Gate still records `header = rows[0]` → header becomes first data row → gate passes | Require header to contain at least one XBRL‑style element name (e.g., `us-gaap:Assets`) | Medium – some archives may omit headers |\n| 4 | **Duplicate or invalid column names** | `sub.txt` header contains duplicate `us-gaap:Assets` | `dup_col_Q220.zip` | Gate records header but does not check uniqueness → passes | Enforce unique column names; flag duplicates | Low – unlikely in official SEC archives |\n| 5 | **Custom namespace prefixes** | `sub.txt` header contains `custom:NetIncomeLoss` | `custom_ns_Q220.zip` | Gate does not validate namespace → passes | Add whitelist of allowed namespaces; reject unknown prefixes | Medium",
-  "stderr": "",
+  "status": "RATE_LIMITED",
+  "returncode": 429,
+  "duration_seconds": 0.462,
+  "stdout": "",
+  "stderr": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7829, Requested 5661. Please try again in 41.175s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n",
   "command_binary": "https-groq",
   "api_model": "openai/gpt-oss-20b",
-  "response_id": "chatcmpl-b259a2ac-760c-4a38-8025-a350e91b6a14",
-  "usage": {
-    "queue_time": 0.230721586,
-    "prompt_tokens": 5097,
-    "prompt_time": 0.27471602,
-    "completion_tokens": 3200,
-    "completion_time": 3.348707536,
-    "total_tokens": 8297,
-    "total_time": 3.623423556,
-    "completion_tokens_details": {
-      "reasoning_tokens": 2742
-    }
+  "response_id": null,
+  "usage": null,
+  "quota_block": {
+    "schema_version": 1,
+    "provider": "groq_free",
+    "blocked_at_utc": "2027-01-01T06:35:10.234805Z",
+    "blocked_until_utc": "2027-01-01T07:35:10.234805Z",
+    "reset_seconds": 3600,
+    "reason": "RESOURCE_EXHAUSTED",
+    "raw_error": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7829, Requested 5661. Please try again in 41.175s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
   }
 }\n
