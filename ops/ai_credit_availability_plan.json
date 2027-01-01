@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2027-01-01T03:42:47.754273Z",
+  "generated_at_utc": "2027-01-01T12:32:42.473285Z",
   "provider_availability": {
     "openrouter_free": {
       "eligible": true,
@@ -12,8 +12,8 @@
     },
     "gemini_api": {
       "eligible": false,
-      "next_available_at": "2027-01-01T08:00:00Z",
-      "next_reset_at": "2027-01-01T08:00:00Z",
+      "next_available_at": "2027-01-02T08:00:00Z",
+      "next_reset_at": "2027-01-02T08:00:00Z",
       "confidence": "exact_policy",
       "reason": "Gemini daily quota reset boundary is documented at midnight Pacific Time, but remaining balance is unknown; require live preflight before admission",
       "reserve_status": "preflight_required"
@@ -27,12 +27,12 @@
       "reserve_status": "preflight_required"
     },
     "copilot_free": {
-      "eligible": false,
-      "next_available_at": "2027-02-01T00:00:00Z",
+      "eligible": true,
+      "next_available_at": null,
       "next_reset_at": "2027-02-01T00:00:00Z",
       "confidence": "exact_policy",
-      "reason": "protected project Copilot reservation is exhausted",
-      "reserve_status": "reservation_exhausted"
+      "reason": "protected Copilot reservation budget has capacity",
+      "reserve_status": "reservation_available"
     },
     "gemini_cli": {
       "eligible": false,
@@ -84,5 +84,5 @@
   "policy_is_non_authorizing": true,
   "paid_usage_allowed": false,
   "scientific_evidence_created": false,
-  "decision_fingerprint": "96798bc7e3d7796071e073d9134e5af7b910b3647ca6ef726c0abf807fb36e82"
+  "decision_fingerprint": "f457d30474f5281de3bf72f54ef6760c34f3235058847e0b15b328fb0f412b8a"
 }
