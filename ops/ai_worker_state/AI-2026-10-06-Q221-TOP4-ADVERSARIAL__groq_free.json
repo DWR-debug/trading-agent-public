@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "8a16f03fbf6636e6bce4717ff62799af6d74160e1d6c260efae632afe9880276",
   "context_fingerprint": "fca22e97174fa0dd40fa39fc32008874634bbf1ba71fb19e2e9e0c18592fd46d",
-  "observed_at_utc": "2027-01-01T19:44:24.811854Z",
+  "observed_at_utc": "2027-01-02T05:53:23.692839Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,24 +42,22 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "SUCCESS",
-  "returncode": 0,
-  "duration_seconds": 2.726,
-  "stdout": "**Worker Handoff – Q221 USAspending Clock & Data Integrity Review**\n\n| Section | Content |\n|---------|---------|\n| **Findings** | 1. The current `q221_usaspending_public_clock_gate.py` only inspects the *current* About‑the‑Data PDF and the API docs for the presence of a handful of phrases (e.g., “WITHIN FIVE DAYS”, “FOLLOWING MORNING”, “CONTRACT OR MODIFICATION”).  <br>2. All historical‑applicability flags are hard‑coded to `False`; no verification of past release documents or transaction‑class boundaries is performed.  <br>3. Award‑vs‑modification semantics are not validated against the actual award/contract JSON payloads; the script merely checks for the existence of the phrase “CONTRACT OR MODIFICATION” in the PDF.  <br>4. No checks are performed on R&D classification, competition fields, PSC stability, recipient‑to‑issuer mapping, parent/subsidiary changes, or pre‑event capability proxies.  <br>5. The script does not detect whether future production contracts (e.g., “Award” records that later become “Modification”) are incorrectly included in the historical prefix. |\n| **Counterarguments / Challenges** | • The About‑the‑Data PDF is a *current* document; its language may have changed for earlier releases.  <br>• The “WITHIN FIVE DAYS” clause may apply only to certain transaction classes (e.g., “Award”) and not to others (e.g., “Modification”, “Transaction”).  <br>• The “FOLLOWING MORNING” phrase is ambiguous: it could refer to the *publication* of the data set or the *availability* of the award record; the script conflates the two.  <br>• PSC codes and competition fields have evolved; a single snapshot cannot guarantee stability across the 2025‑2026 window.  <br>• Recipient‑to‑issuer mapping is dynamic; the script does not verify that the mapping used for the award record matches the official mapping for that period.  <br>• Parent/subsidiary changes can alter the issuer identity; the script does not account for corporate restructurings that occurred between the award date and the publication date. |\n| **Minimal Deterministic Falsifiers** | 1. **Historical PDF Test** – Download the About‑the‑Data PDF for the 2025‑01‑01 release (or the earliest release in the window).  Parse it and assert that the same key phrases (“WITHIN FIVE DAYS”, “FOLLOWING MORNING”, “CONTRACT OR MODIFICATION”) appear in the same context.  <br>2. **Transaction Class Boundary Test** – For a known award (e.g., award ID `CONT_AWD_N0003019F5005_9700_N0003017G0050_9700`), fetch the award JSON and the subsequent modification JSON.  Verify that the award’s `awardDate` is ≤ the modification’s `modificationDate` and that the modification’s `modificationType` is correctly classified.  <br>3. **PSC Stability Test** – Pull the PSC code list for each release in the window and compute the intersection.  Assert that the set of PSC codes used in the award record is present in all releases.  <br>4. **Recipient‑to‑Issuer Mapping Test** – Retrieve the official recipient‑to‑issuer mapping for the award’s fiscal year.  Assert that the award’s `recipientId` maps to the same `issuerId` as recorded in the mapping.  <br>5. **Parent/Subsidiary Change Test** – For the award’s `recipientId`, query the parent‑subsidiary change log for the period 2025‑01‑01 to 2026‑10‑05.  Assert that no change occurred that would alter the issuer identity between award date and publication date.  <br>6. **Future Production Contract Leakage Test** – Identify any award that later appears as a modification in a subsequent release.  Assert that the modification is *not* included in the historical prefix of the original award’s release. |\n| **Missing Artifacts** | • Historical About‑the‑Data PDFs for each release in the 2025‑01‑01 → 2026‑10‑05 window.  <br>• Transaction‑class‑specific release notes or change logs that document the publication cadence for “Award”, “Modification”, and “Transaction” records.  <br>• Official PSC code list snapshots for each release.  <br>• Recipient‑to‑issuer mapping tables (with effective dates) for the same period.  <br>• Parent/subsidiary change logs (effective dates, entity IDs).  <br>• R&D classification mapping (e.g., `R&D` vs `Non‑R&D` tags) for each award.  <br>• Competition field definitions and their evolution over time.  <br>• Documentation of pre‑event capability proxies (e.g., “Capability” records that precede an award).  <br>• Audit trail or version history of the award JSON schema to detect future contract leakage. |\n| **Next Actions** | 1. **Collect Historical PDFs** – Use the USAspending API or FTP to download the About‑the‑Data PDF for each release in the window.  <br>2. **Implement Falsifier Scripts** – Extend the current clock gate to run the six falsifiers above, producing a deterministic report.  <br>3. **Validate PSC & Mapping Snapshots** – Pull PSC and recipient‑to‑issuer snapshots from the official data portal and store them in the evidence repository.  <br>4. **Document Findings** – Record any discrepancies found (e.g., missing phrases, mismatched dates, PSC code drift) in a structured JSON artifact.  <br>5. **Flag Uncertainty** – If any falsifier fails, flag the candidate as “historical clock gate incomplete” and recommend a gate redesign.  <br>6. **Schedule Review** – Present the falsifier results to the research governance board for a formal assessment of Q221’s clock validity. |\n| **Uncertainty** | • The availability of historical PDFs and mapping snapshots may be limited; if not publicly accessible, the falsifiers cannot be executed.  <br>• The exact wording of the About‑the‑Data PDF may vary across releases; a simple phrase search may produce false positives/negatives.  <br>• PSC code changes may be subtle (e.g., deprecation of a code) and require semantic comparison beyond set intersection.  <br>• Recipient‑to‑issuer mapping may involve multiple layers (e.g., parent, subsidiary, NAICS); mapping errors could be subtle.  <br>• The definition of “future production contract leakage” is ambiguous; a rigorous test may require domain‑specific knowledge of contract lifecycle. |\n\n*No performance, ranking, tuning, holdout, or promotion decisions are made or implied.*",
-  "stderr": "",
+  "status": "RATE_LIMITED",
+  "returncode": 429,
+  "duration_seconds": 0.215,
+  "stdout": "",
+  "stderr": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5244, Requested 5838. Please try again in 23.115s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n",
   "command_binary": "https-groq",
   "api_model": "openai/gpt-oss-20b",
-  "response_id": "chatcmpl-f3b4ed35-cf7b-437a-8042-5faa3f334d5f",
-  "usage": {
-    "queue_time": 0.096089103,
-    "prompt_tokens": 5074,
-    "prompt_time": 0.265691315,
-    "completion_tokens": 2104,
-    "completion_time": 2.236792346,
-    "total_tokens": 7178,
-    "total_time": 2.502483661,
-    "completion_tokens_details": {
-      "reasoning_tokens": 612
-    }
+  "response_id": null,
+  "usage": null,
+  "quota_block": {
+    "schema_version": 1,
+    "provider": "groq_free",
+    "blocked_at_utc": "2027-01-02T05:53:23.907462Z",
+    "blocked_until_utc": "2027-01-02T06:53:23.907462Z",
+    "reset_seconds": 3600,
+    "reason": "RESOURCE_EXHAUSTED",
+    "raw_error": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5244, Requested 5838. Please try again in 23.115s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
   }
 }\n
