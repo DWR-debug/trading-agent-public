@@ -34,7 +34,7 @@
   "litellm_transport_enabled": false,
   "task_fingerprint": "d419c9dfdfd290b5574db61163ea3c4da86a8a5ab026c6958457871df92a30ee",
   "context_fingerprint": "b6ec90d2fba4a37601738ad0a398b1f9a40520899b55dc3d6bb53635b341f4cf",
-  "observed_at_utc": "2027-01-01T19:44:29.787586Z",
+  "observed_at_utc": "2027-01-02T05:53:23.307709Z",
   "worker_output_is_scientific_evidence": false,
   "safety": {
     "paper_only": true,
@@ -42,22 +42,24 @@
     "orders_enabled": false,
     "automatic_promotion": false
   },
-  "status": "RATE_LIMITED",
-  "returncode": 429,
-  "duration_seconds": 0.244,
-  "stdout": "",
-  "stderr": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6500, Requested 5317. Please try again in 28.6275s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n",
+  "status": "SUCCESS",
+  "returncode": 0,
+  "duration_seconds": 3.577,
+  "stdout": "**Q220 Methods Review – Adversarial Source/PIT Review**  \n*(Worker handoff – no performance claims, no promotion, no live‑trading authorization)*  \n\n| # | Failure Mode | Description | Minimal Deterministic Falsifier | Exact Artifact Needed |\n|---|--------------|-------------|---------------------------------|-----------------------|\n| 1 | **As‑filed XBRL text‑block mapping** | The `txt` member is assumed to contain the exact XBRL `<textBlock>` content as filed. | Provide a filing whose XBRL `<textBlock>` contains a known non‑ASCII character or a line‑break pattern that differs from the `txt` sample. | 1) `2009q1_notes.zip` (full archive) <br>2) The original XBRL file for a filing in the archive (e.g., `2009q1_notes/2009q1_001.xml`). |\n| 2 | **Presentation‑role mapping** | The `pre` member is assumed to encode the presentation‑role hierarchy exactly as in the taxonomy. | Supply a filing that uses a custom presentation role not present in the `pre` file and verify that the role is missing or mis‑ordered. | 1) `2009q1_notes.zip` <br>2) XBRL file with a custom presentation role (e.g., `2009q1_002.xml`). |\n| 3 | **Taxonomy‑extension changes** | The archive is assumed to use a fixed set of taxonomy extensions. | Use a filing that references a taxonomy extension added after 2009q1 (e.g., `us-gaap-2020-01-01.xsd`) and check that the extension is absent from the `tag`/`dim` tables. | 1) `2009q1_notes.zip` <br>2) Filing with a newer taxonomy extension (e.g., `2020q1_001.xml`). |\n| 4 | **Custom namespaces** | Custom namespaces are assumed to be stable across filings. | Provide a filing that declares a new namespace prefix not present in any `tag` entry and confirm that the prefix is missing. | 1) `2009q1_notes.zip` <br>2) Filing with a new namespace (e.g., `2021q1_001.xml`). |\n| 5 | **Section identity** | Section names in `sub` are assumed to map one‑to‑one to XBRL sections. | Create a filing that splits a section into two parts (e.g., “Management Discussion” split into “MD&A – Part 1” and “MD&A – Part 2”) and verify that the split is not reflected in `sub`. | 1) `2009q1_notes.zip` <br>2) Filing with split sections (e.g., `2022q1_001.xml`). |\n| 6 | **Narrative tokenization** | Narrative text is tokenized consistently (e.g., by whitespace). | Use a filing that contains a token spanning a line‑break or a non‑standard delimiter and check that the tokenization in `txt` differs. | 1) `2009q1_notes.zip` <br>2) Filing with unusual tokenization (e.g., `2009q1_003.xml`). |\n| 7 | **Amended filings** | Amended filings are assumed to be represented as a single entry. | Provide an amended filing where the amendment adds a new section; verify that the archive contains only the original section. | 1) `2009q1_notes.zip` <br>2) Original filing + amendment pair (e.g., `2009q1_004.xml` and `2009q1_004A.xml`). |\n| 8 | **Future/current XBRL contamination** | Future filings are assumed not to contaminate current representation. | Use a filing that references a taxonomy version newer than the archive’s timestamp and confirm that the newer taxonomy is not present in the archive tables. | 1) `2009q1_notes.zip` <br>2) Filing with future taxonomy (e.g., `2023q1_001.xml`). |\n| 9 | **Duplicate facts** | Facts are assumed unique per context. | Provide a filing that repeats a fact (same context, same tag, same unit) twice and check that the duplicate appears twice in the `num` table. | 1) `2009q1_notes.zip` <br>2) Filing with duplicate fact (e.g., `2009q1_005.xml`). |\n|10 | **Period/unit/context alignment** | Period and unit contexts are assumed to align correctly. | Use a filing where a fact’s period is outside the declared context period and verify that the archive still lists the fact under the wrong period. | 1) `2009q1_notes.zip` <br>2) Filing with mis‑aligned period (e.g., `2009q1_006.xml`). |\n|11 | **Representation mismatch proxies filing length/readability** | The archive may simply reflect filing length or generic readability rather than true XBRL structure. | Compare a filing that is extremely short (few KB) with one that is very long (hundreds of KB) and check whether the `txt` and `num` tables differ only in size, not in structural content. | 1) `2009q1_notes.zip` <br>2) Two filings of extreme length (e.g., `2009q1_007.xml` and `2009q1_008.xml`). |\n\n### Counterarguments (possible defenses)\n\n- The archive may have been generated with a deterministic pipeline that normalizes all XBRL content, so apparent mismatches could be artifacts of normalization rather than true errors.  \n- Custom namespaces and taxonomy extensions may be intentionally omitted from the archive to keep the dataset lightweight; the missing entries would then be a design choice, not a failure.  \n- Duplicate facts or mis‑aligned contexts could be filtered out during preprocessing; the gate script only verifies presence, not correctness.  \n- The `sub`, `tag`, `dim`, `num`, `txt`, `pre` naming convention is part of the source contract; any deviation would be a contract breach rather than a failure mode.\n\n### Concrete Next Actions\n\n1. **Download the full `2009q1_notes.zip`** (artifact #1).  \n2. **Select a set of filings** covering the edge cases above (artifacts #2–#8).  \n3. **Run a deterministic comparison script** that:  \n   - Parses the XBRL files, extracts `<textBlock>`, presentation roles, taxonomy extensions, namespaces, sections, tokens, amendments, periods, units, and facts.  \n   - Maps these to the corresponding rows in the archive tables (`sub`, `tag`, `dim`, `num`, `txt`, `pre`).  \n   - Flags any mismatches identified by the falsifiers.  \n4. **Document each mismatch** with a reproducible test case (filing ID, line numbers, expected vs. observed values).  \n5. **Report findings** in a structured JSON file that lists:  \n   - Failure mode ID  \n   - Test case ID  \n   - Artifact(s) used  \n   - Deterministic falsifier outcome (pass/fail)  \n   - Suggested gate adjustment or contract clarification.  \n\n### Uncertainty\n\n- The archive may have been updated after the snapshot `78b8345cb5fea5d0b7f54f3824125e7f120e18a1`; without a frozen snapshot we cannot guarantee that the artifacts used in the tests match the source contract.  \n- The mapping between XBRL elements and archive tables is not formally documented; assumptions about column semantics may be incorrect.  \n- Some failure modes (e.g., future XBRL contamination) depend on the temporal ordering of filings, which may not be fully captured in the archive.  \n\n*End of handoff.*",
+  "stderr": "",
   "command_binary": "https-groq",
   "api_model": "openai/gpt-oss-20b",
-  "response_id": null,
-  "usage": null,
-  "quota_block": {
-    "schema_version": 1,
-    "provider": "groq_free",
-    "blocked_at_utc": "2027-01-01T19:44:30.031322Z",
-    "blocked_until_utc": "2027-01-01T20:44:30.031322Z",
-    "reset_seconds": 3600,
-    "reason": "RESOURCE_EXHAUSTED",
-    "raw_error": "Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m44070ctekd8fwrv6k27td1x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6500, Requested 5317. Please try again in 28.6275s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
+  "response_id": "chatcmpl-36dd346c-7e99-418c-a334-dc923bd812b3",
+  "usage": {
+    "queue_time": 0.06642986,
+    "prompt_tokens": 5096,
+    "prompt_time": 0.274337133,
+    "completion_tokens": 2950,
+    "completion_time": 3.042265161,
+    "total_tokens": 8046,
+    "total_time": 3.316602294,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1272
+    }
   }
 }\n
